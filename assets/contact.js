@@ -204,6 +204,21 @@ function unfoldLetter(origin, ghost) {
   );
   for (const child of email.querySelectorAll(".close,.actions,h2"))
     animate(child, [{ opacity: 0 }, { opacity: 1 }], 210, 795);
+  animate(
+    email.querySelector(".postmark-city"),
+    [
+      { opacity: 0, transform: "scale(1.3)" },
+      { opacity: 1, transform: "scale(1)" },
+    ],
+    180,
+    755,
+  );
+  animate(
+    email.querySelector(".postmark-lines"),
+    [{ clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0)" }],
+    380,
+    855,
+  );
 }
 
 function openPanel(trigger) {

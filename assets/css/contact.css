@@ -653,6 +653,43 @@ dialog button.close:focus-visible {
   height: var(--pocket);
   overflow: hidden;
 }
+.postmark {
+  position: absolute;
+  right: 4%;
+  bottom: calc(6% - 11px);
+  width: 23%;
+  aspect-ratio: 1;
+  color: #123e71;
+  transform: rotate(-12deg);
+  opacity: 0.62;
+  pointer-events: none;
+  user-select: none;
+}
+.postmark-city {
+  position: absolute;
+  inset: 3px 0 auto;
+  color: #526175;
+  width: 100%;
+}
+.postmark-lines {
+  position: absolute;
+  right: 96%;
+  top: 28%;
+  width: 104%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 60%);
+  mask-image: linear-gradient(90deg, transparent, black 60%);
+}
+@media (max-height: 540px) {
+  .postmark {
+    width: 17%;
+    bottom: 6px;
+  }
+}
+@media (max-height: 350px) {
+  .postmark {
+    width: 14%;
+  }
+}
 .slot {
   position: absolute;
   inset: -30px 0 0;
