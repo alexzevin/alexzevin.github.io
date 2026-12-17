@@ -183,6 +183,24 @@ function openPanel(trigger) {
     });
     animate(ghost, [{ opacity: 1 }, { opacity: 0 }], 85).onfinish = () => ghost.remove();
     expandCard(panel, origin);
+    if (panel.id === "github") {
+      animate(
+        panel.querySelector(".icon"),
+        [
+          { transform: "none", easing: "cubic-bezier(.2,.65,.32,1)" },
+          {
+            transform: "translateY(-5px) rotate(-12deg) scale(1.09)",
+            offset: 0.35,
+            easing: "cubic-bezier(.48,0,.26,1)",
+          },
+          { transform: "translateY(1px) rotate(5deg) scale(.985)", offset: 0.7, easing: "ease-out" },
+          { transform: "none" },
+        ],
+        490,
+        240,
+        "linear",
+      );
+    }
   }
 }
 
