@@ -269,16 +269,13 @@ dialog button.close:focus-visible {
     0 0 0 1px #16396114;
 }
 .badge + .badge {
-  margin-left: -5px;
+  margin-left: -3px;
 }
 .amazon {
   background: #ff6700;
 }
 .amazon img {
   width: 28px;
-}
-.amazon + .uconn {
-  margin-left: -3px;
 }
 .uconn {
   background: #071934;
