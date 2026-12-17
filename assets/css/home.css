@@ -95,14 +95,17 @@ h1 {
   text-shadow: 8px 8px 15px #0009;
 }
 nav {
+  width: fit-content;
+  margin-inline: auto;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1.105em;
-  margin-top: 1.9875em;
+  gap: 1.5em;
+  margin-top: calc(1.9875em + 6px);
   padding-bottom: 0.4875em;
 }
 .trigger {
+  position: relative;
   border-radius: 50%;
   border: 1px solid currentColor;
   display: grid;
@@ -114,8 +117,39 @@ nav {
   font-size: 1.75em;
   filter: drop-shadow(8px 8px 7px #0009);
 }
+.profile-icon {
+  width: 2.68em;
+  height: 2.68em;
+  overflow: visible;
+}
+.trigger .profile-icon {
+  filter: drop-shadow(7px 7px 6px #0007);
+}
+.trigger-label {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+  padding-top: 13px;
+  font: 500 14px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  text-shadow: 0 1px 4px #0d234f;
+}
+@media (hover: hover) and (pointer: fine) {
+  .trigger-label {
+    opacity: 0.82;
+  }
+  .trigger:hover .trigger-label,
+  nav:not(:has(.trigger:hover)) .trigger:focus-visible .trigger-label {
+    opacity: 1;
+  }
+}
 .trigger:hover {
   background: #ffffff3d;
+}
+@media (hover: none) {
+  .trigger:hover {
+    background: transparent;
+  }
 }
 .trigger:active {
   background: #ffffff59;
@@ -124,6 +158,13 @@ nav {
   outline: 3px solid white;
   outline-offset: 3px;
   box-shadow: 0 0 0 7px #102d51;
+}
+.trigger.launching {
+  border-color: transparent;
+  background: transparent;
+}
+.trigger.launching svg {
+  visibility: hidden;
 }
 @media (max-width: 1680px) {
   main {
@@ -139,6 +180,10 @@ nav {
   main {
     font-size: 0.916667rem;
   }
+  nav {
+    gap: 1.4em;
+    margin-top: calc(1.9875em + 4px);
+  }
   h1 {
     font-size: 3em;
   }
@@ -148,7 +193,7 @@ nav {
     padding-block: 1.5em 2.5em;
   }
   nav {
-    margin-top: calc(5px + 0.4875em);
+    margin-top: calc(7px + 0.4875em);
   }
 }
 
@@ -182,5 +227,15 @@ nav {
   }
   .trigger:nth-child(3) {
     animation-delay: 2.25s;
+  }
+  .trigger-label {
+    animation: fade 0.3s ease-out 2.67s backwards;
+    transition: opacity 0.26s ease-in-out;
+  }
+  .trigger:nth-child(2) .trigger-label {
+    animation-delay: 2.792s;
+  }
+  .trigger:nth-child(3) .trigger-label {
+    animation-delay: 2.914s;
   }
 }

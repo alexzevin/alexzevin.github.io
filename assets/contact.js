@@ -207,6 +207,7 @@ function unfoldLetter(origin, ghost) {
 }
 
 function openPanel(trigger) {
+  finishEntrance();
   if (dialog.open) return;
   const panel = document.getElementById(trigger.dataset.panel);
   active = { trigger, panel };
@@ -224,7 +225,7 @@ function openPanel(trigger) {
   ghost.append(trigger.querySelector("svg").cloneNode(true));
   ghost.style.fontSize = getComputedStyle(trigger.querySelector("svg")).fontSize;
   dialog.append(ghost);
-  trigger.style.opacity = "0";
+  trigger.classList.add("launching");
   animate(shade, [{ opacity: 0 }, { opacity: 1 }], panel === email ? 410 : 350);
   if (panel === email) unfoldLetter(origin, ghost);
   else {
@@ -237,28 +238,6 @@ function openPanel(trigger) {
     animate(ghost, [{ opacity: 1 }, { opacity: 0 }], 85).onfinish = () => ghost.remove();
     expandCard(panel, origin);
     if (panel.id === "linkedin") animateEmployers();
-    if (panel.id === "github") {
-      animate(
-        panel.querySelector(".icon"),
-        [
-          { transform: "none", easing: "cubic-bezier(.2,.65,.32,1)" },
-          {
-            transform: "translateY(-5px) rotate(-12deg) scale(1.09)",
-            offset: 0.35,
-            easing: "cubic-bezier(.48,0,.26,1)",
-          },
-          {
-            transform: "translateY(1px) rotate(5deg) scale(.985)",
-            offset: 0.7,
-            easing: "ease-out",
-          },
-          { transform: "none" },
-        ],
-        490,
-        240,
-        "linear",
-      );
-    }
   }
 }
 
@@ -269,7 +248,7 @@ function finishClose() {
   panel.querySelector("h2").autofocus = false;
   panel.hidden = true;
   if (panel.id === "linkedin") setEmployersExpanded(false);
-  trigger.style.opacity = "";
+  trigger.classList.remove("launching");
   trigger.focus({ preventScroll: true });
   active = null;
   closing = false;
@@ -292,7 +271,7 @@ function closePanel() {
   const target = trigger.getBoundingClientRect();
   const x = target.left + target.width / 2 - box.left - box.width / 2;
   const y = target.top + target.height / 2 - box.top - box.height / 2;
-  trigger.style.opacity = "";
+  trigger.classList.remove("launching");
   animate(shade, [{ opacity: dim }, { opacity: 0 }], 280);
   animate(
     panel,
@@ -324,11 +303,58 @@ dialog.onkeydown = (e) => {
 window.addEventListener("resize", stopMotion);
 reduced.addEventListener?.("change", stopMotion);
 
-document.querySelector("nav").addEventListener("focusin", () => {
+function traceProfile() {
+  const icon = document.querySelector(".profile-icon");
+  if (reduced.matches || !icon.animate) return;
+
+  function write(path, delay, duration, opacity) {
+    const ink = path.cloneNode();
+    const length = path.getTotalLength() + 2;
+    ink.style.opacity = "0";
+    path.after(ink);
+    path.animate(
+      [{ opacity: 1 }, { opacity, offset: 0.18 }, { opacity, offset: 0.81 }, { opacity: 1 }],
+      { delay, duration: duration + 125, easing: "ease-in-out" },
+    );
+    ink.style.strokeDasharray = String(length);
+    const stroke = ink.animate(
+      [
+        { strokeDashoffset: length, opacity: 1, easing: "ease-in-out" },
+        { strokeDashoffset: 0, opacity: 1, offset: duration / (duration + 65) },
+        { strokeDashoffset: 0, opacity: 0 },
+      ],
+      { delay: delay + 78, duration: duration + 65 },
+    );
+    stroke.onfinish = stroke.oncancel = () => ink.remove();
+  }
+
+  const start = 3150;
+  const [outline, ...lines] = icon.querySelectorAll("path");
+  write(outline, start, 570, 0.37);
+  lines.forEach((line, i) => write(line, start + 178 + i * 100, 175, 0.12));
+  const badge = icon.querySelector("use");
+  badge.style.transformOrigin = "34.5px 34px";
+  badge.animate(
+    [
+      { transform: "scale(1)" },
+      { transform: "scale(.88)", offset: 0.29 },
+      { transform: "scale(1.055)", offset: 0.76 },
+      { transform: "scale(1)" },
+    ],
+    { delay: start, duration: 690, easing: "ease-in-out" },
+  );
+}
+
+function finishEntrance() {
   for (const animation of document.querySelector("main").getAnimations?.({ subtree: true }) ?? []) {
     if (animation.animationName) animation.finish();
+    else if (animation.effect?.target?.closest(".profile-icon")) animation.cancel();
   }
-});
+}
+
+traceProfile();
+reduced.addEventListener?.("change", finishEntrance);
+document.querySelector("nav").addEventListener("focusin", finishEntrance);
 for (const trigger of document.querySelectorAll("[data-panel]")) {
   trigger.hidden = false;
   if (!dialog.showModal) {

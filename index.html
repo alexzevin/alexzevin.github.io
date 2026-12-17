@@ -28,15 +28,22 @@
         <nav aria-label="Contact">
           <a
             class="trigger"
-            aria-label="LinkedIn"
+            aria-label="Profile and LinkedIn"
             href="https://www.linkedin.com/in/alexzevin/"
             target="_blank"
             rel="noopener"
             data-panel="linkedin"
           >
-            <svg aria-hidden="true" class="icon">
-              <use href="assets/contact/icons.svg#linkedin" />
+            <svg aria-hidden="true" class="profile-icon" viewBox="0 0 48 48" fill="currentColor">
+              <g fill="none" stroke="currentColor" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 41H13Q9 41 9 37V10Q9 6 13 6H28L37 15V19M27 7V14Q27 16 29 16H36" />
+                <path d="M15 21H25" />
+                <path d="M15 27H19" />
+                <path d="M15 33H19" />
+              </g>
+              <use href="assets/contact/icons.svg#linkedin" x="24" y="22" width="21" height="24" />
             </svg>
+            <span class="trigger-label">Profile</span>
           </a>
           <a
             class="trigger"
@@ -47,9 +54,11 @@
             data-panel="github"
           >
             <svg aria-hidden="true" class="icon"><use href="assets/contact/icons.svg#github" /></svg>
+            <span class="trigger-label">GitHub</span>
           </a>
           <button class="trigger" data-panel="email" aria-label="Email Alex Zevin" hidden>
             <svg aria-hidden="true" class="icon"><use href="assets/contact/icons.svg#envelope" /></svg>
+            <span class="trigger-label">Email</span>
           </button>
         </nav>
         <noscript>Enable JavaScript for email.</noscript>
