@@ -377,6 +377,7 @@ function traceProfile() {
 }
 
 function finishEntrance() {
+  for (const animation of preferences.getAnimations?.() ?? []) animation.finish();
   for (const animation of document.querySelector("main").getAnimations?.({ subtree: true }) ?? []) {
     if (animation.animationName) animation.finish();
     else if (animation.effect?.target?.closest(".profile-icon")) animation.cancel();
@@ -443,7 +444,8 @@ document.addEventListener("pointerdown", dismissSettings);
 document.addEventListener("focusin", dismissSettings);
 systemMotion.addEventListener?.("change", updateMotion);
 syncMotion();
-preferences.hidden = false;
+preferences.addEventListener("focusin", finishEntrance);
+disclosure.hidden = false;
 
 traceProfile();
 document.querySelector("nav").addEventListener("focusin", finishEntrance);

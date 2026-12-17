@@ -216,7 +216,8 @@ nav {
   main {
     animation: fade 0.75s backwards;
   }
-  main::before {
+  main::before,
+  .accessibility {
     animation: fade 1s 1s backwards;
   }
   header {
@@ -244,7 +245,7 @@ nav {
   }
 }
 
-:is(.reduce-motion, .entered) :is(main, header, .trigger, .trigger-label),
+:is(.reduce-motion, .entered) :is(main, header, .trigger, .trigger-label, .accessibility),
 :is(.reduce-motion, .entered) main::before {
   animation: none;
 }
