@@ -59,8 +59,8 @@ dialog :is(button, a, input):focus-visible {
 }
 .close {
   position: absolute;
-  top: 5px;
-  right: 5px;
+  top: 6px;
+  right: 6px;
   width: 44px;
   display: grid;
   place-items: center;
@@ -125,10 +125,6 @@ dialog button.close:focus-visible {
   border-radius: 21px;
   overflow: hidden;
   padding: 0 var(--pad) 20px;
-}
-.card .close {
-  right: 6px;
-  top: 6px;
 }
 .card .close svg {
   background: white;
@@ -225,7 +221,7 @@ dialog button.close:focus-visible {
 }
 .oak svg {
   color: #000e2f;
-  height: 32px;
+  height: 28px;
 }
 @media (max-width: 410px) {
   .card {
@@ -342,7 +338,7 @@ dialog button.close:focus-visible {
     height: 30px;
   }
   .oak svg {
-    height: 27px;
+    height: 24px;
   }
   .linkedin .primary {
     grid-column: 1/3;
