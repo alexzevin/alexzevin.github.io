@@ -152,6 +152,10 @@ dialog button.close:focus-visible {
 .linkedin {
   width: min(100%, 405px);
   --pad: 25px;
+  --paper: white;
+  --muted: #516076;
+  --accent: #0864ae;
+  --wash: #e8f2fe;
 }
 .banner {
   display: block;
@@ -185,9 +189,13 @@ dialog button.close:focus-visible {
   align-items: center;
   gap: 6px;
 }
-.job {
+.experience .job {
+  gap: 0;
   border-bottom: 1px solid #dde4ec;
-  padding-bottom: var(--space);
+  padding-bottom: 9px;
+}
+.job .mark {
+  margin-bottom: 6px;
 }
 .experience strong {
   display: block;
@@ -195,11 +203,11 @@ dialog button.close:focus-visible {
   font-size: 0.9375rem;
   margin-bottom: 1px;
 }
-.experience span {
+.experience div > span {
   display: block;
   color: #516076;
 }
-.experience span:last-child {
+.experience div > span:last-child {
   font-size: 0.8125rem;
   color: #58697c;
   line-height: 1.4;
@@ -223,6 +231,182 @@ dialog button.close:focus-visible {
   color: #000e2f;
   height: 28px;
 }
+.previous {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  gap: 6px;
+  padding: 0 10px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+.linkedin .previous:focus-visible {
+  outline-width: 2px;
+  outline-offset: 0;
+}
+.previous:is(:focus-visible, [aria-expanded="true"]) {
+  color: var(--accent);
+}
+.badges {
+  display: flex;
+  margin-left: 3px;
+}
+.badge {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  overflow: hidden;
+  isolation: isolate;
+  background: white;
+  box-shadow:
+    0 1px 3px #11284421,
+    0 0 0 1px #16396114;
+}
+.badge + .badge {
+  margin-left: -5px;
+}
+.amazon {
+  background: #ff6700;
+}
+.amazon img {
+  width: 28px;
+  transform: translateX(-1px);
+}
+.uconn {
+  background: #071934;
+}
+.uconn img {
+  width: 19px;
+  filter: brightness(0) invert(1);
+}
+.collins {
+  background: #c94715;
+}
+.collins img {
+  width: 24px;
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+.utc {
+  background: var(--paper);
+  border: 0;
+  color: #21368c;
+}
+.utc::before {
+  content: "";
+  width: 23px;
+  height: 23px;
+  background: currentColor;
+  -webkit-mask: url("../contact/utc.svg") center / contain no-repeat;
+  mask: url("../contact/utc.svg") center / contain no-repeat;
+}
+.toggle {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 50%;
+  background: #899bb01c;
+}
+.previous:is(:focus-visible, [aria-expanded="true"]) .toggle {
+  background: var(--wash);
+}
+.previous[aria-expanded="true"] .vertical {
+  opacity: 0;
+}
+#employers {
+  display: grid;
+  grid-template-rows: 0fr;
+  width: 100%;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  text-wrap: balance;
+}
+#employers > div {
+  overflow: hidden;
+  min-height: 0;
+}
+#employers p:last-child {
+  padding-bottom: 5px;
+}
+#employers[aria-hidden="false"] {
+  grid-template-rows: 1fr;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .previous {
+    transition: color 0.2s;
+  }
+  .toggle {
+    transition: background-color 0.24s;
+  }
+  .vertical {
+    transition: opacity 0.13s ease-out;
+  }
+  #employers {
+    transition: grid-template-rows 0.31s cubic-bezier(0.22, 0.68, 0.24, 1);
+  }
+  #employers p {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+      opacity 0.15s,
+      transform 0.24s;
+  }
+  #employers[aria-hidden="false"] p {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.08s;
+  }
+  #employers[aria-hidden="false"] p + p {
+    transition-delay: 0.12s;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .linkedin {
+    color-scheme: dark;
+    --paper: #202124;
+    --accent: #84c1ff;
+    --muted: #bbc9db;
+    --wash: #30455c;
+    background: var(--paper);
+    color: #e4edf9;
+  }
+  .linkedin .city,
+  .linkedin .experience div > span {
+    color: var(--muted);
+  }
+  .linkedin .avatar,
+  .experience,
+  .linkedin .job {
+    border-color: #394351;
+  }
+  .mark .icon,
+  .oak svg {
+    color: #f2f5fa;
+  }
+  .utc {
+    color: #abb8ef;
+    box-shadow: none;
+  }
+  .linkedin .close svg {
+    background: #24272b;
+  }
+  .linkedin .primary {
+    background: #78bdfc;
+    color: #11243d;
+  }
+  .linkedin :focus-visible,
+  .linkedin .close:focus-visible svg {
+    outline-color: var(--accent);
+  }
+}
+
 @media (max-width: 410px) {
   .card {
     --pad: 16px;
@@ -255,6 +439,14 @@ dialog button.close:focus-visible {
   }
 }
 @media (max-width: 355px) {
+  .previous {
+    padding: 0;
+    gap: 3px;
+    font-size: 0.75rem;
+  }
+  #employers {
+    font-size: 0.75rem;
+  }
   .linkedin {
     --pad: 15px;
   }
@@ -263,13 +455,13 @@ dialog button.close:focus-visible {
   .experience {
     margin: 12px 0;
   }
-  .experience span:last-child {
+  .experience div > span:last-child {
     margin: 0;
   }
 }
 @media (max-height: 600px) {
   .experience,
-  .experience span:last-child {
+  .experience div > span:last-child {
     line-height: 1.24;
   }
   .avatar {
@@ -300,7 +492,7 @@ dialog button.close:focus-visible {
   .experience {
     padding: 12px 0;
   }
-  .experience span:last-child {
+  .experience div > span:last-child {
     font-size: 0.75rem;
     line-height: 1.14;
   }
@@ -325,9 +517,7 @@ dialog button.close:focus-visible {
   .experience strong {
     margin: 0;
   }
-  .job {
-    padding-bottom: 3px;
-  }
+
   .linkedin {
     padding-bottom: 6px;
   }
@@ -514,6 +704,12 @@ dialog button.close:focus-visible {
   }
 }
 @media (forced-colors: active) {
+  .badge {
+    forced-color-adjust: none;
+  }
+  .previous {
+    border: 1px solid ButtonText;
+  }
   .primary,
   .copy,
   .close,

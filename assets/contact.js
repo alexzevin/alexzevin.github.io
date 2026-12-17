@@ -6,6 +6,9 @@ const copy = email.querySelector(".copy");
 const manual = email.querySelector("#manual");
 const address = manual.querySelector("input");
 const status = email.querySelector("[role=status]");
+const previous = dialog.querySelector(".previous");
+const employers = dialog.querySelector("#employers");
+const toggle = previous.querySelector(".toggle");
 let active;
 let closing = false;
 let copyTimeout;
@@ -92,13 +95,63 @@ function expandCard(card, origin) {
     card,
     [
       { borderRadius: "50%", backgroundColor: "#ffffff14", boxShadow: "inset 0 0 0 5px white" },
-      { borderRadius: "21px", backgroundColor: "white", boxShadow: "inset 0 0 0 0 transparent" },
+      {
+        borderRadius: "21px",
+        backgroundColor: getComputedStyle(card).backgroundColor,
+        boxShadow: "inset 0 0 0 0 transparent",
+      },
     ],
     110,
     0,
     easing,
   );
   for (const child of card.children) animate(child, [{ opacity: 0 }, { opacity: 1 }], 100, 30);
+}
+
+function setEmployersExpanded(expanded) {
+  previous.setAttribute("aria-expanded", expanded);
+  employers.setAttribute("aria-hidden", !expanded);
+}
+
+previous.onclick = () => {
+  toggle.getAnimations?.().forEach((animation) => animation.cancel());
+  setEmployersExpanded(previous.getAttribute("aria-expanded") !== "true");
+};
+
+function animateEmployers() {
+  const easing = "cubic-bezier(.2,.72,.25,1)";
+  const badges = previous.querySelectorAll(".badge");
+  const step = badges[1].offsetLeft - badges[0].offsetLeft;
+  badges.forEach((badge, index) => {
+    const distance = index - (badges.length - 1) / 2;
+    animate(
+      badge,
+      [
+        { transform: `translateX(${-distance * step}px) scale(.7)`, opacity: 0 },
+        { transform: `translate(${distance * 2}px,-3px) scale(1.04)`, opacity: 1, offset: 0.68 },
+        { transform: "none", opacity: 1 },
+      ],
+      585,
+      245 + index * 45,
+      easing,
+    );
+  });
+  animate(
+    toggle,
+    [
+      { transform: "scale(1) rotate(0deg)" },
+      {
+        transform: "scale(1.18) rotate(100deg)",
+        color: "var(--accent)",
+        backgroundColor: "var(--wash)",
+        offset: 0.48,
+      },
+      { transform: "scale(1) rotate(180deg)" },
+    ],
+    550,
+    795,
+    easing,
+  );
 }
 
 function unfoldLetter(origin, ghost) {
@@ -183,6 +236,7 @@ function openPanel(trigger) {
     });
     animate(ghost, [{ opacity: 1 }, { opacity: 0 }], 85).onfinish = () => ghost.remove();
     expandCard(panel, origin);
+    if (panel.id === "linkedin") animateEmployers();
     if (panel.id === "github") {
       animate(
         panel.querySelector(".icon"),
@@ -193,7 +247,11 @@ function openPanel(trigger) {
             offset: 0.35,
             easing: "cubic-bezier(.48,0,.26,1)",
           },
-          { transform: "translateY(1px) rotate(5deg) scale(.985)", offset: 0.7, easing: "ease-out" },
+          {
+            transform: "translateY(1px) rotate(5deg) scale(.985)",
+            offset: 0.7,
+            easing: "ease-out",
+          },
           { transform: "none" },
         ],
         490,
@@ -210,6 +268,7 @@ function finishClose() {
   dialog.close();
   panel.querySelector("h2").autofocus = false;
   panel.hidden = true;
+  if (panel.id === "linkedin") setEmployersExpanded(false);
   trigger.style.opacity = "";
   trigger.focus({ preventScroll: true });
   active = null;
