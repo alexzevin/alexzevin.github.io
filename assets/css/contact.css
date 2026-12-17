@@ -223,7 +223,8 @@ dialog button.close:focus-visible {
 .shield img {
   height: 35px;
 }
-.oak img {
+.oak svg {
+  color: #000e2f;
   height: 32px;
 }
 @media (max-width: 410px) {
@@ -340,7 +341,7 @@ dialog button.close:focus-visible {
   .shield img {
     height: 30px;
   }
-  .oak img {
+  .oak svg {
     height: 27px;
   }
   .linkedin .primary {
