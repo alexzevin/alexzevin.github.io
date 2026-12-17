@@ -49,6 +49,10 @@ a {
   white-space: nowrap;
 }
 
+body,
+main {
+  background-color: #1d3f6f;
+}
 main {
   display: grid;
   place-items: center;
@@ -57,7 +61,6 @@ main {
   min-height: 100vh;
   min-height: 100dvh;
   padding: 1em 0 3em;
-  background: #1d3f6f;
   color: white;
   text-align: center;
   font:
