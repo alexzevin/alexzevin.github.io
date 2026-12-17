@@ -476,3 +476,22 @@
 			}
 
 	}
+
+#header nav a:focus-visible {
+	outline: 3px solid white;
+	outline-offset: 3px;
+	box-shadow: 0 0 0 7px #102d51;
+	border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#wrapper, #bg, #overlay, #header, #header nav li {
+		animation: none;
+		opacity: 1;
+		transform: none;
+	}
+
+	#header nav a, #header nav a:before {
+		transition: none;
+	}
+}
