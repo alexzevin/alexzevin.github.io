@@ -656,7 +656,7 @@ dialog button.close:focus-visible {
 .postmark {
   position: absolute;
   right: 4%;
-  bottom: calc(6% - 11px);
+  bottom: calc(6% - 6px);
   width: 23%;
   aspect-ratio: 1;
   color: #123e71;
