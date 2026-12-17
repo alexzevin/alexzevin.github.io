@@ -220,6 +220,7 @@ dialog button.close:focus-visible {
   height: 35px;
 }
 .oak svg {
+  transform: translateY(-5px);
   color: #000e2f;
   height: 28px;
 }
