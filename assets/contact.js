@@ -1,6 +1,6 @@
 const dialog = document.querySelector("#contact");
 const shade = dialog.querySelector(".shade");
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const systemMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const email = document.querySelector("#email");
 const copy = email.querySelector(".copy");
 const manual = email.querySelector("#manual");
@@ -249,7 +249,7 @@ function openPanel(trigger) {
   dialog.showModal();
   panel.querySelector("h2").focus({ preventScroll: true });
   dialog.scrollTop = 0;
-  if (reduced.matches || !panel.animate) return;
+  if (reduceMotion() || !panel.animate) return;
   const origin = trigger.getBoundingClientRect();
   const ghost = document.createElement("div");
   ghost.className = "ghost";
@@ -291,7 +291,7 @@ function closePanel() {
   if (closing || !active) return;
   closing = true;
   const { trigger, panel } = active;
-  if (reduced.matches || !panel.animate) {
+  if (reduceMotion() || !panel.animate) {
     finishClose();
     return;
   }
@@ -333,11 +333,10 @@ dialog.onkeydown = (e) => {
   if (e.key === "Tab") stopMotion();
 };
 window.addEventListener("resize", stopMotion);
-reduced.addEventListener?.("change", stopMotion);
 
 function traceProfile() {
   const icon = document.querySelector(".profile-icon");
-  if (reduced.matches || !icon.animate) return;
+  if (reduceMotion() || !icon.animate) return;
 
   function write(path, delay, duration, opacity) {
     const ink = path.cloneNode();
@@ -384,8 +383,69 @@ function finishEntrance() {
   }
 }
 
+const preferences = document.querySelector(".accessibility");
+const disclosure = preferences.querySelector("button");
+const settings = document.getElementById("motion-settings");
+const motionSwitch = settings.querySelector("button");
+const motionNote = document.getElementById("motion-note");
+const root = document.documentElement;
+let siteMotionReduced = root.classList.contains("reduce-motion");
+
+function reduceMotion() {
+  return systemMotion.matches || siteMotionReduced;
+}
+
+function syncMotion() {
+  const reduce = reduceMotion();
+  root.classList.toggle("reduce-motion", reduce);
+  motionSwitch.setAttribute("aria-checked", reduce);
+  motionSwitch.setAttribute("aria-disabled", systemMotion.matches);
+  motionNote.hidden = !systemMotion.matches;
+  if (systemMotion.matches) motionSwitch.setAttribute("aria-describedby", motionNote.id);
+  else motionSwitch.removeAttribute("aria-describedby");
+}
+
+function updateMotion() {
+  finishEntrance();
+  stopMotion();
+  root.classList.add("entered");
+  syncMotion();
+}
+
+function showSettings(open) {
+  settings.hidden = !open;
+  disclosure.setAttribute("aria-expanded", open);
+  if (open) motionSwitch.focus({ preventScroll: true });
+}
+
+disclosure.onclick = () => showSettings(settings.hidden);
+motionSwitch.onclick = () => {
+  if (systemMotion.matches) return;
+  siteMotionReduced = !siteMotionReduced;
+  updateMotion();
+  try {
+    if (siteMotionReduced) localStorage.setItem("reduceMotion", "true");
+    else localStorage.removeItem("reduceMotion");
+  } catch {}
+};
+preferences.onkeydown = (event) => {
+  if (event.key === "Escape" && !settings.hidden) {
+    showSettings(false);
+    disclosure.focus({ preventScroll: true });
+  }
+};
+
+function dismissSettings(event) {
+  if (!settings.hidden && !preferences.contains(event.target)) showSettings(false);
+}
+
+document.addEventListener("pointerdown", dismissSettings);
+document.addEventListener("focusin", dismissSettings);
+systemMotion.addEventListener?.("change", updateMotion);
+syncMotion();
+preferences.hidden = false;
+
 traceProfile();
-reduced.addEventListener?.("change", finishEntrance);
 document.querySelector("nav").addEventListener("focusin", finishEntrance);
 for (const trigger of document.querySelectorAll("[data-panel]")) {
   trigger.hidden = false;

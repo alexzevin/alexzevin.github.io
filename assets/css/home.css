@@ -49,6 +49,9 @@ a {
   white-space: nowrap;
 }
 
+body {
+  position: relative;
+}
 body,
 main {
   background-color: #1d3f6f;
@@ -60,7 +63,8 @@ main {
   isolation: isolate;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: 1em 0 3em;
+  --clearance: max(62px, 2.25rem);
+  padding: calc(1em + var(--clearance)) 0 calc(3em + var(--clearance));
   color: white;
   text-align: center;
   font:
@@ -190,7 +194,7 @@ nav {
 }
 @media (max-height: 485px) {
   main {
-    padding-block: 1.5em 2.5em;
+    padding-block: calc(1.5em + var(--clearance)) calc(2.5em + var(--clearance));
   }
   nav {
     margin-top: calc(7px + 0.4875em);
@@ -237,5 +241,116 @@ nav {
   }
   .trigger:nth-child(3) .trigger-label {
     animation-delay: 2.914s;
+  }
+}
+
+:is(.reduce-motion, .entered) :is(main, header, .trigger, .trigger-label),
+:is(.reduce-motion, .entered) main::before {
+  animation: none;
+}
+.reduce-motion .trigger,
+.reduce-motion .trigger-label {
+  transition: none;
+}
+
+.accessibility {
+  position: absolute;
+  right: max(23px, env(safe-area-inset-right));
+  bottom: max(17px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  isolation: isolate;
+  max-width: calc(100% - 48px);
+  color: white;
+  font: 500 0.875rem/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  letter-spacing: -0.01em;
+}
+.accessibility button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 30px;
+}
+.accessibility button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #0b284e;
+}
+.accessibility [aria-expanded="true"] {
+  background: #ffffff14;
+}
+#motion-settings::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  z-index: -1;
+  border: 1px solid #ffffff55;
+  border-radius: 44px;
+  background: #112e50f5;
+  box-shadow: 0 4px 20px #0a28462e;
+}
+#motion-settings button {
+  gap: 16px;
+  padding: 0 14px;
+}
+#motion-settings [aria-disabled="true"] {
+  cursor: default;
+}
+.track {
+  display: flex;
+  flex: none;
+  align-items: center;
+  width: 34px;
+  height: 20px;
+  border: 1px solid;
+  padding: 2px;
+  border-radius: 20px;
+}
+.track::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: white;
+}
+[aria-checked="true"] .track {
+  justify-content: flex-end;
+  background: white;
+}
+[aria-checked="true"] .track::before {
+  background: #13345e;
+}
+#motion-note {
+  position: absolute;
+  bottom: 58px;
+  right: 0;
+  width: 100%;
+  padding: 10px 14px;
+  background: #132f51;
+  border-radius: 12px;
+  font-size: 0.8125rem;
+}
+@media (max-width: 500px) {
+  .accessibility {
+    right: max(13px, env(safe-area-inset-right));
+    bottom: max(13px, env(safe-area-inset-bottom));
+    max-width: calc(100% - 32px);
+  }
+}
+@media (max-height: 400px) {
+  .accessibility {
+    bottom: max(7px, env(safe-area-inset-bottom));
+  }
+}
+@media (forced-colors: active) {
+  .track::before,
+  [aria-checked="true"] .track::before {
+    background: ButtonText;
+  }
+  .accessibility button:focus-visible {
+    outline-color: Highlight;
   }
 }

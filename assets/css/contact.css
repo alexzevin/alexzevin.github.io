@@ -867,3 +867,13 @@ dialog button.close:focus-visible {
     overflow-wrap: anywhere;
   }
 }
+
+.reduce-motion .shade {
+  background: #071c3a96;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.reduce-motion #contact * {
+  transition: none;
+  animation: none;
+}
