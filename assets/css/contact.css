@@ -276,13 +276,17 @@ dialog button.close:focus-visible {
 }
 .amazon img {
   width: 28px;
-  transform: translateX(-1px);
+}
+.amazon + .uconn {
+  margin-left: -3px;
 }
 .uconn {
   background: #071934;
 }
 .uconn img {
-  width: 19px;
+  width: 20px;
+  height: 20px;
+  transform: scaleX(0.95);
   filter: brightness(0) invert(1);
 }
 .collins {
@@ -300,8 +304,9 @@ dialog button.close:focus-visible {
 }
 .utc::before {
   content: "";
-  width: 23px;
-  height: 23px;
+  width: 24px;
+  height: 24px;
+  transform: scale(0.95833333);
   background: currentColor;
   -webkit-mask: url("../contact/utc.svg") center / contain no-repeat;
   mask: url("../contact/utc.svg") center / contain no-repeat;
