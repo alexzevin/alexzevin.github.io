@@ -696,6 +696,7 @@ dialog button.close:focus-visible {
 .slot {
   position: absolute;
   inset: -30px 0 0;
+  clip-path: inset(0 0 6px);
   overflow: hidden;
   pointer-events: none;
 }

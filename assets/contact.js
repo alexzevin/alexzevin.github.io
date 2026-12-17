@@ -156,51 +156,68 @@ function animateEmployers() {
 
 function unfoldLetter(origin, ghost) {
   const back = email.querySelector(".back").getBoundingClientRect();
+  const from = transformBetween(origin, back);
+  const pivot = "50% calc(100% - var(--pocket) / 2)";
+  const duration = 445;
+  const easing = "cubic-bezier(.26,.64,.22,1)";
+  const corners = [{ borderRadius: "50%" }, { borderRadius: "0 0 8px 8px" }];
+
   Object.assign(ghost.style, {
     width: back.width + "px",
     height: back.height + "px",
     top: back.top + "px",
     left: back.left + "px",
-    borderRadius: "8px",
-    background: "#a8ccef",
-    color: "transparent",
+    opacity: "0",
   });
   animate(
     ghost,
     [
-      {
-        transform: transformBetween(origin, back),
-        borderRadius: "50%",
-        backgroundColor: "#ffffff12",
-        color: "white",
-      },
-      { transform: "none", borderRadius: "8px", backgroundColor: "#a8ccef", color: "transparent" },
+      { ...corners[0], transform: from, backgroundColor: "#ffffff12", color: "white" },
+      { ...corners[1], transform: "none", backgroundColor: "#a8ccef", color: "transparent" },
     ],
-    410,
+    duration,
+    0,
+    easing,
   );
-  animate(ghost, [{ opacity: 1 }, { opacity: 0 }], 110, 305).onfinish = () => ghost.remove();
-  animate(email, [{ opacity: 0 }, { opacity: 1 }], 115, 280);
-  // Switch flap faces at the hinge before lifting the letter through the pocket.
+  animate(ghost, [{ opacity: 1 }, { opacity: 0 }], 250, 75, "ease-in-out").onfinish = () => ghost.remove();
+
+  // Align the expanding envelope with the pocket while the letter is tucked inside.
+  animate(
+    email,
+    [
+      { transform: from, transformOrigin: pivot },
+      { transform: "none", transformOrigin: pivot },
+    ],
+    duration,
+    0,
+    easing,
+  );
+  animate(email, [{ opacity: 0 }, { opacity: 1 }], 210, 65, "ease-in-out");
+  for (const part of email.querySelectorAll(".back, .front, .outer")) {
+    animate(part, corners, duration, 0, easing);
+  }
+
+  const edge = { transform: "perspective(1100px) rotateX(90deg)" };
   animate(
     email.querySelector(".outer"),
-    [{ transform: "scaleY(1)" }, { transform: "scaleY(0)" }],
-    135,
-    422,
-    "ease-in",
+    [{ transform: "perspective(1100px) rotateX(0deg)" }, edge],
+    211,
+    350,
+    "cubic-bezier(.42,0,.78,.65)",
   );
   animate(
     email.querySelector(".inner"),
-    [{ transform: "scaleY(0)" }, { transform: "scaleY(-1)" }],
-    145,
-    557,
-    "ease-out",
+    [edge, { transform: "perspective(1100px) rotateX(180deg)" }],
+    221,
+    561,
+    "cubic-bezier(.22,.36,.48,1)",
   );
   animate(
     email.querySelector(".letter"),
-    [{ transform: "translateY(calc(var(--lip) + 10px))" }, { transform: "none" }],
-    480,
-    645,
-    "cubic-bezier(.32,.05,.15,1)",
+    [{ transform: "translateY(calc(var(--lip) + var(--pocket) * .42))" }, { transform: "none" }],
+    565,
+    522,
+    "cubic-bezier(.36,.02,.18,1)",
   );
   for (const child of email.querySelectorAll(".close,.actions,h2"))
     animate(child, [{ opacity: 0 }, { opacity: 1 }], 210, 795);
