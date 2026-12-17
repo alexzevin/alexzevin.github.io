@@ -1,0 +1,183 @@
+/* Based on Aerial by HTML5 UP (html5up.net/license). */
+@font-face {
+  font-family: "Source Sans Pro";
+  src: url("../webfonts/source-sans-pro-light.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+button,
+a {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+a {
+  text-decoration: none;
+}
+.icon {
+  display: block;
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+main {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 1em 0 3em;
+  background: #1d3f6f;
+  color: white;
+  text-align: center;
+  font:
+    300 1.25rem/1 "Source Sans Pro",
+    Helvetica,
+    sans-serif;
+}
+main::before,
+main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+main::before {
+  background:
+    url("images/overlay-pattern.png"),
+    url("images/overlay.svg") center / max(104vw, 104vh) max(104vw, 104vh) no-repeat;
+}
+main::after {
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.125) 75%);
+  height: 6em;
+  top: auto;
+}
+header {
+  width: 100%;
+}
+h1 {
+  font: inherit;
+  font-size: 4.6em;
+  letter-spacing: -0.01em;
+  text-shadow: 8px 8px 15px #0009;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.105em;
+  margin-top: 1.9875em;
+  padding-bottom: 0.4875em;
+}
+.trigger {
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  display: grid;
+  place-items: center;
+  width: 4.375em;
+  height: 4.375em;
+}
+.trigger .icon {
+  font-size: 1.75em;
+  filter: drop-shadow(8px 8px 7px #0009);
+}
+.trigger:hover {
+  background: #ffffff3d;
+}
+.trigger:active {
+  background: #ffffff59;
+}
+.trigger:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px #102d51;
+}
+@media (max-width: 1680px) {
+  main {
+    font-size: 1.083333rem;
+  }
+}
+@media (max-width: 1280px) {
+  main {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 736px) {
+  main {
+    font-size: 0.916667rem;
+  }
+  h1 {
+    font-size: 3em;
+  }
+}
+@media (max-height: 485px) {
+  main {
+    padding-block: 1.5em 2.5em;
+  }
+  nav {
+    margin-top: calc(5px + 0.4875em);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1em);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  main {
+    animation: fade 0.75s backwards;
+  }
+  main::before {
+    animation: fade 1s 1s backwards;
+  }
+  header {
+    animation: rise 0.75s 1.25s backwards;
+  }
+  .trigger {
+    animation: rise 0.4s ease-in-out 1.75s backwards;
+    transition: background-color 0.2s;
+  }
+  .trigger:nth-child(2) {
+    animation-delay: 2s;
+  }
+  .trigger:nth-child(3) {
+    animation-delay: 2.25s;
+  }
+}

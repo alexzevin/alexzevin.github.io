@@ -1,0 +1,268 @@
+const dialog = document.querySelector("#contact");
+const shade = dialog.querySelector(".shade");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const email = document.querySelector("#email");
+const copy = email.querySelector(".copy");
+const manual = email.querySelector("#manual");
+const address = manual.querySelector("input");
+const status = email.querySelector("[role=status]");
+let active;
+let closing = false;
+let copyTimeout;
+let copyRequest = 0;
+const motion = [];
+
+function mailto() {
+  return decodeURIComponent(atob("bWFpbHRvOnJlc3VtZSU0MGFsZXh6ZXZpbi5jb20="));
+}
+function launchMail() {
+  location.href = mailto();
+}
+
+function resetCopy() {
+  clearTimeout(copyTimeout);
+  copyRequest++;
+  copy.classList.remove("success");
+  status.textContent = "";
+  manual.hidden = true;
+  address.value = "";
+  email.querySelector(".actions").hidden = false;
+}
+
+copy.onclick = async () => {
+  const request = ++copyRequest;
+  clearTimeout(copyTimeout);
+  const value = mailto().slice(7);
+  try {
+    await navigator.clipboard.writeText(value);
+    if (request !== copyRequest) return;
+    copy.classList.add("success");
+    status.textContent = "Email address copied";
+    copyTimeout = setTimeout(resetCopy, 1800);
+  } catch {
+    if (request !== copyRequest) return;
+    resetCopy();
+    email.querySelector(".actions").hidden = true;
+    manual.hidden = false;
+    address.value = value;
+    address.focus();
+    address.select();
+  }
+};
+manual.querySelector("button").onclick = () => {
+  resetCopy();
+  copy.focus();
+};
+email.querySelector(".launch").onclick = launchMail;
+
+function animate(element, frames, duration, delay = 0, easing = "cubic-bezier(.22,.75,.15,1)") {
+  const animation = element.animate(frames, {
+    duration,
+    delay,
+    easing,
+    fill: closing ? "both" : "backwards",
+  });
+  motion.push(animation);
+  return animation;
+}
+
+function settle() {
+  for (const animation of motion) {
+    animation.onfinish = null;
+    animation.cancel();
+  }
+  motion.length = 0;
+  dialog.querySelector(".ghost")?.remove();
+}
+function transformBetween(start, end) {
+  const x = start.left + start.width / 2 - end.left - end.width / 2;
+  const y = start.top + start.height / 2 - end.top - end.height / 2;
+  return `translate(${x}px,${y}px) scale(${start.width / end.width},${start.height / end.height})`;
+}
+function expandCard(card, origin) {
+  const easing = "cubic-bezier(.28,.05,.14,1)";
+  animate(
+    card,
+    [{ transform: transformBetween(origin, card.getBoundingClientRect()) }, { transform: "none" }],
+    350,
+    0,
+    easing,
+  );
+  animate(
+    card,
+    [
+      { borderRadius: "50%", backgroundColor: "#ffffff14", boxShadow: "inset 0 0 0 5px white" },
+      { borderRadius: "21px", backgroundColor: "white", boxShadow: "inset 0 0 0 0 transparent" },
+    ],
+    110,
+    0,
+    easing,
+  );
+  for (const child of card.children) animate(child, [{ opacity: 0 }, { opacity: 1 }], 100, 30);
+}
+
+function unfoldLetter(origin, ghost) {
+  const back = email.querySelector(".back").getBoundingClientRect();
+  Object.assign(ghost.style, {
+    width: back.width + "px",
+    height: back.height + "px",
+    top: back.top + "px",
+    left: back.left + "px",
+    borderRadius: "8px",
+    background: "#a8ccef",
+    color: "transparent",
+  });
+  animate(
+    ghost,
+    [
+      {
+        transform: transformBetween(origin, back),
+        borderRadius: "50%",
+        backgroundColor: "#ffffff12",
+        color: "white",
+      },
+      { transform: "none", borderRadius: "8px", backgroundColor: "#a8ccef", color: "transparent" },
+    ],
+    410,
+  );
+  animate(ghost, [{ opacity: 1 }, { opacity: 0 }], 110, 305).onfinish = () => ghost.remove();
+  animate(email, [{ opacity: 0 }, { opacity: 1 }], 115, 280);
+  // Switch flap faces at the hinge before lifting the letter through the pocket.
+  animate(
+    email.querySelector(".outer"),
+    [{ transform: "scaleY(1)" }, { transform: "scaleY(0)" }],
+    135,
+    422,
+    "ease-in",
+  );
+  animate(
+    email.querySelector(".inner"),
+    [{ transform: "scaleY(0)" }, { transform: "scaleY(-1)" }],
+    145,
+    557,
+    "ease-out",
+  );
+  animate(
+    email.querySelector(".letter"),
+    [{ transform: "translateY(calc(var(--lip) + 10px))" }, { transform: "none" }],
+    480,
+    645,
+    "cubic-bezier(.32,.05,.15,1)",
+  );
+  for (const child of email.querySelectorAll(".close,.actions,h2"))
+    animate(child, [{ opacity: 0 }, { opacity: 1 }], 210, 795);
+}
+
+function openPanel(trigger) {
+  if (dialog.open) return;
+  const panel = document.getElementById(trigger.dataset.panel);
+  active = { trigger, panel };
+  panel.hidden = false;
+  dialog.setAttribute("aria-label", trigger.getAttribute("aria-label"));
+  panel.querySelector("h2").autofocus = true;
+  dialog.showModal();
+  panel.querySelector("h2").focus({ preventScroll: true });
+  dialog.scrollTop = 0;
+  if (reduced.matches || !panel.animate) return;
+  const origin = trigger.getBoundingClientRect();
+  const ghost = document.createElement("div");
+  ghost.className = "ghost";
+  ghost.setAttribute("aria-hidden", "true");
+  ghost.append(trigger.querySelector("svg").cloneNode(true));
+  ghost.style.fontSize = getComputedStyle(trigger.querySelector("svg")).fontSize;
+  dialog.append(ghost);
+  trigger.style.opacity = "0";
+  animate(shade, [{ opacity: 0 }, { opacity: 1 }], panel === email ? 410 : 350);
+  if (panel === email) unfoldLetter(origin, ghost);
+  else {
+    Object.assign(ghost.style, {
+      left: origin.left + "px",
+      top: origin.top + "px",
+      width: origin.width + "px",
+      height: origin.height + "px",
+    });
+    animate(ghost, [{ opacity: 1 }, { opacity: 0 }], 85).onfinish = () => ghost.remove();
+    expandCard(panel, origin);
+  }
+}
+
+function finishClose() {
+  settle();
+  const { trigger, panel } = active;
+  dialog.close();
+  panel.querySelector("h2").autofocus = false;
+  panel.hidden = true;
+  trigger.style.opacity = "";
+  trigger.focus({ preventScroll: true });
+  active = null;
+  closing = false;
+  resetCopy();
+}
+
+function closePanel() {
+  if (closing || !active) return;
+  closing = true;
+  const { trigger, panel } = active;
+  if (reduced.matches || !panel.animate) {
+    finishClose();
+    return;
+  }
+  const current = panel.getBoundingClientRect();
+  const opacity = getComputedStyle(panel).opacity;
+  const dim = getComputedStyle(shade).opacity;
+  settle();
+  const box = panel.getBoundingClientRect();
+  const target = trigger.getBoundingClientRect();
+  const x = target.left + target.width / 2 - box.left - box.width / 2;
+  const y = target.top + target.height / 2 - box.top - box.height / 2;
+  trigger.style.opacity = "";
+  animate(shade, [{ opacity: dim }, { opacity: 0 }], 280);
+  animate(
+    panel,
+    [
+      { transform: transformBetween(current, box), opacity },
+      { transform: `translate(${x}px,${y}px) scale(.13)`, opacity: 0 },
+    ],
+    280,
+    0,
+    "cubic-bezier(.5,.01,.5,1)",
+  ).onfinish = finishClose;
+}
+
+function stopMotion() {
+  if (closing) finishClose();
+  else settle();
+}
+
+dialog.oncancel = (e) => {
+  e.preventDefault();
+  closePanel();
+};
+dialog.onclick = (e) => {
+  if (e.target.closest(".close") || e.target.matches("dialog,.frame,.shade")) closePanel();
+};
+dialog.onkeydown = (e) => {
+  if (e.key === "Tab") stopMotion();
+};
+window.addEventListener("resize", stopMotion);
+reduced.addEventListener?.("change", stopMotion);
+
+document.querySelector("nav").addEventListener("focusin", () => {
+  for (const animation of document.querySelector("main").getAnimations?.({ subtree: true }) ?? []) {
+    if (animation.animationName) animation.finish();
+  }
+});
+for (const trigger of document.querySelectorAll("[data-panel]")) {
+  trigger.hidden = false;
+  if (!dialog.showModal) {
+    if (trigger.dataset.panel === "email") trigger.onclick = launchMail;
+    continue;
+  }
+  trigger.setAttribute("aria-haspopup", "dialog");
+  trigger.setAttribute("aria-controls", "contact");
+  trigger.onclick = (e) => {
+    if (trigger.href && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
+    e.preventDefault();
+    openPanel(trigger);
+  };
+}

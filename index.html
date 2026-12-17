@@ -1,50 +1,212 @@
-<!DOCTYPE HTML>
+<!doctype html>
 <html lang="en">
-	<head>
-		<title>Alexander Zevin</title>
-		<meta name="description" content="Software Engineer pursuing Master's in Computer Science at UT Austin. Holds B.S. degrees in Computer Science and Finance from UConn.">
-		<meta http-equiv="Content-Language" content="en">
-		<meta charset="utf-8" />
-		<meta property="og:title" content="Alex Zevin"/>
-		<meta property="og:image" content="http://www.alexzevin.com/images/avatar.png"/>
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-		<meta name="theme-color" content="#1D3F6F">
-	</head>
-	<body class="is-preload">
-		<div id="wrapper">
-			<div id="bg"></div>
-			<div id="overlay"></div>
-			<div id="main" role="main">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alexander Zevin</title>
+    <meta
+      name="description"
+      content="Alex Zevin, software engineer at Apple in Austin, Texas. Connect on LinkedIn, GitHub or by email."
+    />
+    <meta property="og:title" content="Alex Zevin" />
+    <meta name="theme-color" content="#1d3f6f" />
+    <link
+      rel="preload"
+      href="assets/webfonts/source-sans-pro-light.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/css/home.css" />
+    <link rel="stylesheet" href="assets/css/contact.css" />
+    <script type="module" src="assets/contact.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Alex Zevin</h1>
+        <nav aria-label="Contact">
+          <a
+            class="trigger"
+            aria-label="LinkedIn"
+            href="https://www.linkedin.com/in/alexzevin/"
+            target="_blank"
+            rel="noopener"
+            data-panel="linkedin"
+          >
+            <svg aria-hidden="true" class="icon">
+              <use href="assets/contact/icons.svg#linkedin" />
+            </svg>
+          </a>
+          <a
+            class="trigger"
+            aria-label="GitHub"
+            href="https://github.com/alexzevin"
+            target="_blank"
+            rel="noopener"
+            data-panel="github"
+          >
+            <svg aria-hidden="true" class="icon"><use href="assets/contact/icons.svg#github" /></svg>
+          </a>
+          <button class="trigger" data-panel="email" aria-label="Email Alex Zevin" hidden>
+            <svg aria-hidden="true" class="icon"><use href="assets/contact/icons.svg#envelope" /></svg>
+          </button>
+        </nav>
+        <noscript>Enable JavaScript for email.</noscript>
+      </header>
+    </main>
+    <dialog id="contact">
+      <div class="shade"></div>
+      <div class="frame">
+        <section id="linkedin" class="card linkedin" hidden>
+          <img class="banner" src="assets/contact/banner.webp" alt="" />
+          <img class="avatar" src="assets/contact/profile.webp" alt="" />
+          <h2 tabindex="-1">Alex Zevin</h2>
+          <button class="close" aria-label="Close profile">
+            <svg viewBox="0 0 30 30" aria-hidden="true">
+              <circle cx="15" cy="15" r="15" fill="currentColor" fill-opacity=".08" />
+              <path
+                d="M10 10L20 20M20 10L10 20"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-width="1.8"
+              />
+            </svg>
+          </button>
 
-				<!-- Header -->
-					<header id="header">
-						<h1>Alex Zevin</h1>
-						<nav aria-label="Contact">
-							<ul>
-								<li><a href="https://www.linkedin.com/in/alexzevin/" title="Connect on LinkedIn" aria-label="LinkedIn (opens in a new tab)" target="_blank" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
-								<li><a href="https://github.com/alexzevin" title="View Github" aria-label="GitHub (opens in a new tab)" target="_blank" class="icon brands fa-github"><span class="label">Github</span></a></li>
-								<li><a href="javascript:alert('JavaScript')" title="Send an Email" aria-label="Email Alex Zevin" class="icon solid fa-envelope" onclick="this.href=atob('bWFpbHRvOnJlc3VtZSU0MGFsZXh6ZXZpbi5jb20='); return true"><span class="label">Email</span></a></li>
-							</ul>
-						</nav>
-					</header>
-
-				<!-- Footer -->
-					<footer id="footer">
-						<!--https://pixelarity.com/license--> 
-						<!--<p><span class="copyright">Design by HTML5 UP</span></p>-->
-					</footer>
-			</div>
-		</div>
-		<script>
-			window.onload = function() { document.body.classList.remove('is-preload'); }
-			// Reveal the contact links if keyboard focus arrives during the entrance.
-			document.querySelector('nav').addEventListener('focusin', function () {
-				document.querySelectorAll('#wrapper, #overlay, #header, nav li').forEach(function (node) {
-					if (node.getAnimations) node.getAnimations().forEach(function (animation) { animation.finish(); });
-				});
-			});
-		</script>
-	</body>
+          <p class="city">Austin, Texas</p>
+          <div class="experience">
+            <div class="job">
+              <div class="mark">
+                <svg aria-hidden="true" class="icon"><use href="assets/contact/icons.svg#apple" /></svg>
+              </div>
+              <div>
+                <strong>Apple</strong>
+                <span>Software Engineer</span>
+                <span>2022–Present</span>
+              </div>
+            </div>
+            <div>
+              <div class="mark shield"><img src="assets/contact/shield.webp" alt="" /></div>
+              <div>
+                <strong>The University of Texas at Austin</strong>
+                <span>M.S. Computer Science</span>
+                <span>2023–2026</span>
+              </div>
+            </div>
+            <div>
+              <div class="mark oak"><img src="assets/contact/oak.webp" alt="" /></div>
+              <div>
+                <strong>University of Connecticut</strong>
+                <span>B.S. Computer Science</span>
+                <span>B.S. Finance</span>
+                <span>2017–2021</span>
+              </div>
+            </div>
+          </div>
+          <a
+            class="primary"
+            href="https://www.linkedin.com/in/alexzevin/"
+            target="_blank"
+            rel="noopener"
+          >
+            View on LinkedIn
+            <span class="sr-only">(opens in a new tab)</span>
+            <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 14L14 2M4 2H14V12" /></svg>
+          </a>
+        </section>
+        <section id="github" class="card github" hidden>
+          <svg aria-hidden="true" class="icon"><use href="assets/contact/icons.svg#github" /></svg>
+          <h2 tabindex="-1">Alex Zevin</h2>
+          <button class="close" aria-label="Close profile">
+            <svg viewBox="0 0 30 30" aria-hidden="true">
+              <circle cx="15" cy="15" r="15" fill="currentColor" fill-opacity=".08" />
+              <path
+                d="M10 10L20 20M20 10L10 20"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-width="1.8"
+              />
+            </svg>
+          </button>
+          <p class="city">@alexzevin</p>
+          <a class="primary" href="https://github.com/alexzevin" target="_blank" rel="noopener">
+            View on GitHub
+            <span class="sr-only">(opens in a new tab)</span>
+            <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 14L14 2M4 2H14V12" /></svg>
+          </a>
+        </section>
+        <div id="email" class="stage" hidden>
+          <div class="back"></div>
+          <div class="flap inner"></div>
+          <div class="slot">
+            <div class="letter">
+              <h2 tabindex="-1">Alex Zevin</h2>
+              <button class="close" aria-label="Close letter">
+                <svg viewBox="0 0 30 30" aria-hidden="true">
+                  <circle cx="15" cy="15" r="15" fill="currentColor" fill-opacity=".08" />
+                  <path
+                    d="M10 10L20 20M20 10L10 20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-width="1.8"
+                  />
+                </svg>
+              </button>
+              <div class="actions">
+                <button class="copy">
+                  <span>Copy email address</span>
+                  <svg viewBox="0 0 32 32" aria-hidden="true">
+                    <circle cx="16" cy="16" r="15" fill="#e0f6e8" />
+                    <path
+                      pathLength="1"
+                      d="m9 16 4.7 4.7L23 11"
+                      fill="none"
+                      stroke="#117b43"
+                      stroke-width="2.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+                <span role="status" class="sr-only"></span>
+                <button class="primary launch">
+                  Open email app
+                  <svg aria-hidden="true" viewBox="0 0 16 16">
+                    <path d="M2 14L14 2M4 2H14V12" />
+                  </svg>
+                </button>
+              </div>
+              <div id="manual" hidden>
+                <label for="address">Select and copy</label>
+                <input id="address" readonly />
+                <button class="primary">Done</button>
+              </div>
+            </div>
+          </div>
+          <svg class="front" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 160">
+            <defs>
+              <linearGradient id="left" x2="1" y2=".4">
+                <stop stop-color="var(--a)" />
+                <stop offset="1" stop-color="var(--b)" />
+              </linearGradient>
+              <linearGradient id="right" x1="1" x2="0" y2=".6">
+                <stop stop-color="var(--a)" />
+                <stop offset="1" stop-color="var(--b)" />
+              </linearGradient>
+              <linearGradient id="base" x2=".15" y2="1">
+                <stop stop-color="var(--c)" />
+                <stop offset="1" stop-color="var(--d)" />
+              </linearGradient>
+            </defs>
+            <path fill="url(#left)" d="M0 0L210 121V160H0Z" />
+            <path fill="url(#right)" d="M400 0L190 121V160H400Z" />
+            <path fill="#17283d" fill-opacity=".09" d="M0 158L190 58Q200 53 210 58L400 158V160H0Z" />
+            <path fill="url(#base)" d="M0 160L190 60Q200 55 210 60L400 160Z" />
+          </svg>
+          <div class="flap outer"></div>
+        </div>
+      </div>
+    </dialog>
+  </body>
 </html>
