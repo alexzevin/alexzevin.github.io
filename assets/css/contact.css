@@ -616,9 +616,11 @@ dialog button.close:focus-visible {
   --inside: #36679c;
   --height: max(22rem, 370px);
   --pocket: 162px;
-  --lip: calc(var(--height) - var(--pocket));
+  --lip: calc(100% - var(--pocket));
+  --tuck: 15px;
   width: min(100%, 418px);
-  height: var(--height);
+  display: grid;
+  min-height: var(--height);
   position: relative;
   isolation: isolate;
 }
@@ -693,16 +695,21 @@ dialog button.close:focus-visible {
   }
 }
 .slot {
-  position: absolute;
-  inset: -30px 0 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: -30px;
+  padding-top: 30px;
   clip-path: inset(0 0 6px);
   overflow: hidden;
   pointer-events: none;
 }
 .letter {
   pointer-events: auto;
-  position: absolute;
-  inset: 30px 5% 15px;
+  position: relative;
+  margin: 0 5% var(--tuck);
+  padding-bottom: calc(var(--pocket) - var(--tuck));
+  overflow-wrap: anywhere;
   border-radius: 12px 12px 2px 2px;
   background: white;
   text-align: center;
@@ -714,6 +721,7 @@ dialog button.close:focus-visible {
 .actions {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 4px;
   justify-items: center;
   width: min(86%, 300px);
@@ -769,7 +777,8 @@ dialog button.close:focus-visible {
   display: grid;
   justify-items: center;
   gap: 10px;
-  margin: 8px auto;
+  /* The narrower Done button fits farther into the fold. */
+  margin: 8px auto calc(-0.12 * var(--pocket));
   width: 88%;
 }
 #manual input {
@@ -795,7 +804,7 @@ dialog button.close:focus-visible {
   }
   .letter h2 {
     font-size: 1.9375rem;
-    padding-top: 15px;
+    padding: 15px 50px 0;
   }
   .actions {
     margin-top: 5px;
@@ -858,10 +867,6 @@ dialog button.close:focus-visible {
   .experience {
     overflow-wrap: anywhere;
   }
-  .actions {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .copy,
   .primary {
     overflow-wrap: anywhere;
   }

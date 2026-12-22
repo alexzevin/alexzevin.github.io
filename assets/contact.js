@@ -214,13 +214,16 @@ function unfoldLetter(origin, ghost) {
   );
   animate(
     email.querySelector(".letter"),
-    [{ transform: "translateY(calc(var(--lip) + var(--pocket) * .42))" }, { transform: "none" }],
+    [{ transform: "translateY(calc(var(--lip) + var(--tuck) + var(--pocket) * .42))" }, { transform: "none" }],
     565,
     522,
     "cubic-bezier(.36,.02,.18,1)",
   );
-  for (const child of email.querySelectorAll(".close,.actions,h2"))
-    animate(child, [{ opacity: 0 }, { opacity: 1 }], 210, 795);
+  for (const child of email.querySelectorAll(".close,.actions,h2")) {
+    const start = { opacity: 0 };
+    if (child.matches(".actions")) start.visibility = "hidden";
+    animate(child, [start, { opacity: 1 }], 210, 795);
+  }
   animate(
     email.querySelector(".postmark-city"),
     [
