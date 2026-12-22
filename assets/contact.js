@@ -157,6 +157,7 @@ function animateEmployers() {
 function unfoldLetter(origin, ghost) {
   const back = email.querySelector(".back").getBoundingClientRect();
   const from = transformBetween(origin, back);
+  // The folded envelope is centered on the pocket.
   const pivot = "50% calc(100% - var(--pocket) / 2)";
   const duration = 445;
   const easing = "cubic-bezier(.26,.64,.22,1)";
@@ -181,7 +182,6 @@ function unfoldLetter(origin, ghost) {
   );
   animate(ghost, [{ opacity: 1 }, { opacity: 0 }], 250, 75, "ease-in-out").onfinish = () => ghost.remove();
 
-  // Align the expanding envelope with the pocket while the letter is tucked inside.
   animate(
     email,
     [
