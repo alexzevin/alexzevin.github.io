@@ -447,19 +447,30 @@ syncMotion();
 preferences.addEventListener("focusin", finishEntrance);
 disclosure.hidden = false;
 
-traceProfile();
-document.querySelector("nav").addEventListener("focusin", finishEntrance);
-for (const trigger of document.querySelectorAll("[data-panel]")) {
-  trigger.hidden = false;
-  if (!dialog.showModal) {
-    if (trigger.dataset.panel === "email") trigger.onclick = launchMail;
-    continue;
-  }
-  trigger.setAttribute("aria-haspopup", "dialog");
-  trigger.setAttribute("aria-controls", "contact");
-  trigger.onclick = (e) => {
-    if (trigger.href && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
-    e.preventDefault();
-    openPanel(trigger);
-  };
+function upgradeLink(link) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = link.className;
+  button.dataset.panel = link.dataset.panel;
+  button.setAttribute("aria-label", link.getAttribute("aria-label"));
+  button.append(...link.childNodes);
+  const focused = document.activeElement === link;
+  link.replaceWith(button);
+  if (focused) button.focus({ preventScroll: true });
 }
+
+const nav = document.querySelector("nav");
+nav.addEventListener("focusin", finishEntrance);
+const emailTrigger = nav.querySelector("[data-panel=email]");
+emailTrigger.hidden = false;
+if (dialog.showModal) {
+  for (const link of nav.querySelectorAll("a[data-panel]")) upgradeLink(link);
+  for (const trigger of nav.querySelectorAll("button[data-panel]")) {
+    trigger.setAttribute("aria-haspopup", "dialog");
+    trigger.setAttribute("aria-controls", dialog.id);
+    trigger.onclick = () => openPanel(trigger);
+  }
+} else {
+  emailTrigger.onclick = launchMail;
+}
+traceProfile();
