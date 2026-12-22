@@ -4,7 +4,7 @@
 
 ## Design details
 
-The Profile and GitHub cards expand from their buttons and fold back into place when closed. Email unfolds into a letter. My favorite detail is the Austin, Texas postmark on the envelope.
+The Profile and GitHub cards expand from their buttons and fold back into place when closed. Choose Email and a letter slides out of an envelope with an Austin, Texas postmark.
 
 - Native HTML dialogs return keyboard focus to the button that opened them.
 - Visitors can reduce motion on the site or through their system settings.
