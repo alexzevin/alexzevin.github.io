@@ -1,6 +1,4 @@
-# Alex Zevin
-
-Personal website · [alexzevin.com](https://www.alexzevin.com/)
+Personal website [alexzevin.com](https://www.alexzevin.com/)
 
 Built with HTML, CSS, and vanilla JavaScript. Hosted on GitHub Pages.
 
