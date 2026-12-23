@@ -327,10 +327,10 @@ function stopMotion() {
 
 dialog.oncancel = (e) => {
   e.preventDefault();
-  closePanel();
+  dismissPanel();
 };
 dialog.onclick = (e) => {
-  if (e.target.closest(".close") || e.target.matches("dialog,.frame,.shade")) closePanel();
+  if (e.target.closest(".close") || e.target.matches("dialog,.frame,.shade")) dismissPanel();
 };
 dialog.onkeydown = (e) => {
   if (e.key === "Tab") stopMotion();
@@ -463,6 +463,62 @@ function upgradeLink(link) {
 }
 
 const nav = document.querySelector("nav");
+const routes = JSON.parse(document.getElementById("routes")?.textContent ?? "{}");
+
+function currentRoute() {
+  const path = location.pathname.replace(/\/(index\.html)?$/, "") + "/";
+  if (path === "/resume/") return routes.profile;
+  return Object.values(routes).find((route) => route.path === path);
+}
+
+function updateMetadata(route) {
+  document.title = route.title;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  canonical.href = new URL(route.path, canonical.href);
+  document.querySelector('[property="og:url"]').content = canonical.href;
+  for (const meta of document.querySelectorAll('[property="og:title"], [name="twitter:title"]')) {
+    meta.content = route.title;
+  }
+  const descriptions = 'meta[name="description"], [property="og:description"], [name="twitter:description"]';
+  for (const meta of document.querySelectorAll(descriptions)) {
+    meta.content = route.description;
+  }
+  document.querySelector('meta[name="robots"]').content = route.noindex ? "noindex" : "index,follow";
+}
+
+function navigate(route) {
+  try {
+    if (route === routes.home) history.replaceState(null, "", route.path);
+    else history.pushState({ fromHome: true }, "", route.path);
+  } catch {
+    return;
+  }
+  updateMetadata(route);
+}
+
+function syncRoute() {
+  const route = currentRoute();
+  if (!route) return;
+  updateMetadata(route);
+  if (!route.panel) {
+    closePanel();
+    return;
+  }
+  if (active?.panel.id === route.panel && !closing) return;
+  if (active) finishClose();
+  openPanel(nav.querySelector(`[data-panel="${route.panel}"]`));
+}
+
+function dismissPanel() {
+  if (!active || closing) return;
+  if (history.state?.fromHome) {
+    history.back();
+  } else if (currentRoute()?.panel) {
+    navigate(routes.home);
+  }
+  closePanel();
+}
+
 nav.addEventListener("focusin", finishEntrance);
 const emailTrigger = nav.querySelector("[data-panel=email]");
 emailTrigger.hidden = false;
@@ -471,9 +527,15 @@ if (dialog.showModal) {
   for (const trigger of nav.querySelectorAll("button[data-panel]")) {
     trigger.setAttribute("aria-haspopup", "dialog");
     trigger.setAttribute("aria-controls", dialog.id);
-    trigger.onclick = () => openPanel(trigger);
+    trigger.onclick = () => {
+      const route = Object.values(routes).find((item) => item.panel === trigger.dataset.panel);
+      if (route && currentRoute() === routes.home) navigate(route);
+      openPanel(trigger);
+    };
   }
+  window.addEventListener("popstate", syncRoute);
+  if (currentRoute()?.panel) syncRoute();
 } else {
   emailTrigger.onclick = launchMail;
 }
-traceProfile();
+if (!active) traceProfile();

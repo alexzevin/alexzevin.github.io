@@ -1,0 +1,21 @@
+home:
+  path: /
+  title: Alex Zevin
+  description: Alex Zevin, software engineer at Apple in Austin, Texas. Connect on LinkedIn, GitHub or by email.
+profile:
+  path: /profile/
+  panel: linkedin
+  title: Profile | Alex Zevin
+  description: Explore Alex Zevin’s work as a software engineer at Apple, previous experience, and degrees from UT Austin and the University of Connecticut.
+github:
+  path: /github/
+  panel: github
+  title: GitHub | Alex Zevin
+  description: Find Alex Zevin’s GitHub profile and public repositories.
+  noindex: true
+contact:
+  path: /contact/
+  panel: email
+  title: Contact | Alex Zevin
+  description: Get in touch with Alex Zevin by email.
+  noindex: true
