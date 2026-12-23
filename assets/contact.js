@@ -214,7 +214,7 @@ function unfoldLetter(origin, ghost) {
   );
   animate(
     email.querySelector(".letter"),
-    [{ transform: "translateY(calc(var(--lip) + var(--tuck) + var(--pocket) * .42))" }, { transform: "none" }],
+    [{ transform: "translateY(calc(var(--lip) + var(--tuck) + var(--pocket) * var(--fold-depth, .42)))" }, { transform: "none" }],
     565,
     522,
     "cubic-bezier(.36,.02,.18,1)",

@@ -84,6 +84,15 @@ main::before {
     url("images/overlay-pattern.png"),
     url("images/overlay.svg") center / max(104vw, 104vh) max(104vw, 104vh) no-repeat;
 }
+@media (prefers-color-scheme: dark) {
+  body,
+  main {
+    background-color: #142f54;
+  }
+  main::before {
+    opacity: 0.73;
+  }
+}
 main::after {
   background: linear-gradient(transparent, rgba(0, 0, 0, 0.125) 75%);
   height: 6em;

@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <title>Alex Zevin</title>
     <meta
       name="description"
@@ -25,7 +26,8 @@
       name="twitter:description"
       content="Alex Zevin, software engineer at Apple in Austin, Texas. Connect on LinkedIn, GitHub or by email."
     />
-    <meta name="theme-color" content="#1d3f6f" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#142f54" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1d3f6f" />
     <link
       rel="preload"
       href="assets/webfonts/source-sans-pro-light.woff2"
@@ -113,12 +115,16 @@
           aria-hidden="true"
           fill="none"
           stroke="currentColor"
-          stroke-width="1.65"
+          stroke-width="1.6"
           stroke-linecap="round"
         >
           <circle cx="14" cy="14" r="12" />
-          <circle cx="14" cy="8" r="1.85" fill="currentColor" stroke="none" />
-          <path d="M7.4 10.8Q14 13.2 20.6 10.8M14 12v4.1m-3.5 5.2 3.5-5.9 3.5 5.9" stroke-width="2.1" />
+          <circle cx="14" cy="7.65" r="1.95" fill="currentColor" stroke="none" />
+          <path
+            d="M7.55 10.75Q14 12.55 20.45 10.75M14 11.8V15.8L10.55 21.15M14 15.8L17.45 21.15"
+            stroke-width="2.2"
+            stroke-linejoin="round"
+          />
         </svg>
       </button>
       <div id="motion-settings" hidden>

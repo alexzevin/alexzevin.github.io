@@ -701,7 +701,7 @@ dialog button.close:focus-visible {
   margin-top: -30px;
   padding-top: 30px;
   clip-path: inset(0 0 6px);
-  overflow: hidden;
+  overflow: clip;
   pointer-events: none;
 }
 .letter {
@@ -825,6 +825,57 @@ dialog button.close:focus-visible {
   place-items: center;
   color: white;
 }
+@media (prefers-color-scheme: dark) {
+  .stage {
+    --fold-depth: 0.61;
+  }
+  .github,
+  .letter {
+    color-scheme: dark;
+    color: #f5f5f7;
+  }
+  .github {
+    background: #161618;
+  }
+  .github .close svg {
+    background: #1c1c1e;
+  }
+  .github > .icon {
+    color: #fafafa;
+  }
+  .github .city {
+    color: #b8bbc3;
+  }
+  .github .primary {
+    background: #f0f0f2;
+    color: #19191b;
+  }
+  .letter {
+    background: #28282b;
+  }
+  .letter .copy {
+    color: #87c5ff;
+  }
+  .letter .primary {
+    background: #78bdfc;
+    color: #11243d;
+  }
+  .letter #manual input {
+    background: #1c1c1e;
+    border-color: #82828a;
+  }
+  .letter .copy circle {
+    fill: #164730;
+  }
+  .letter .copy path {
+    stroke: #6fe49b;
+  }
+  dialog :is(.github, .letter) :focus-visible,
+  :is(.github, .letter) .close:focus-visible svg {
+    outline-color: #94ccff;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .copy span,
   .copy svg,
