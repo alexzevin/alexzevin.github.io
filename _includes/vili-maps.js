@@ -1,8 +1,10 @@
 // Map notes open on hover, tap or keyboard focus, and close on Escape.
 // On small screens the note is one shared box beside the point, on whichever side has room.
 const small = matchMedia("(max-width: 800px)");
+const hover = matchMedia("(hover: hover)");
 let current = null;
 let touch = false;
+let onNote = false;
 
 document.querySelectorAll(".map").forEach((map) => {
   const tip = document.createElement("p");
@@ -41,14 +43,17 @@ const open = (li = null) => {
 
 document.querySelectorAll(".points li").forEach((li) => {
   li.addEventListener("pointerenter", (e) => {
-    if (e.pointerType === "mouse") open(li);
+    if (e.pointerType === "mouse" && hover.matches) open(li);
   });
   li.addEventListener("pointerleave", (e) => {
     if (e.pointerType === "mouse") open();
   });
-  li.addEventListener("click", () => open(touch && li === current ? null : li));
+  li.addEventListener("click", () => {
+    if (!onNote) open(touch && li === current ? null : li);
+    onNote = false;
+  });
   li.addEventListener("focusin", (e) => {
-    if (e.target.matches(":focus-visible")) open(li);
+    if (!touch && e.target.matches(":focus-visible")) open(li);
   });
   li.addEventListener("focusout", () => {
     if (!touch) open();
@@ -56,10 +61,11 @@ document.querySelectorAll(".points li").forEach((li) => {
 });
 document.addEventListener("pointerdown", (e) => {
   touch = e.pointerType !== "mouse";
-  if (!e.target.closest(".points li, .tip")) open();
+  onNote = touch && !!e.target.closest(".tip"); // A tap on the note only closes it, not opening what it covered.
+  if (!e.target.closest(".points li")) open();
 });
 document.addEventListener("keydown", (e) => {
-  touch = false;
+  touch = onNote = false;
   if (e.key === "Escape") {
     open();
     document.activeElement.blur();

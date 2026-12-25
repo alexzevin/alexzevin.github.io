@@ -36,6 +36,7 @@ permalink: /grandpa/
       // Skip the entrance when coming from the other page.
       if (document.referrer.startsWith(location.origin + "/grandpa/"))
         document.documentElement.classList.add("between");
+      {% include vili-navigation.js %}
       // Have the other page's first photo ready.
       addEventListener("load", () => {
         new Image().src = "/documents/grandpa/images/1941-06-engels-street.webp";

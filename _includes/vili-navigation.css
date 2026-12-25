@@ -51,6 +51,15 @@ header {
     margin-top: 32px;
   }
 }
+/* A set distance, not the title's baseline, so the menu stays still while the title font loads. */
+@media screen and (min-width: 720.02px) {
+  .bar {
+    align-items: flex-start;
+  }
+  nav {
+    margin-top: 32px;
+  }
+}
 
 /* On phones, upright or sideways, his name and the dates come first, then the menu, which stays at the top while scrolling. */
 @media screen and (max-width: 720px) {
@@ -117,10 +126,6 @@ header {
   html:not(.reduce-motion, .between) .dates {
     animation: rise 0.75s 0.35s backwards;
   }
-  html:not(.reduce-motion, .between) .bar:focus-within,
-  html:not(.reduce-motion, .between) .bar > :focus-within {
-    animation: none;
-  }
 }
 @media screen and (min-width: 720.02px) {
   .bar > * {
@@ -153,6 +158,30 @@ header {
     background: var(--page);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+  }
+}
+/* Between pages, the line under the menu slides to the chosen item. If the menu itself has moved, because the last page
+   was scrolled, the line opens in place instead; see vili-navigation.js. */
+::view-transition-group(nav-line) {
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+::view-transition-old(nav-line),
+::view-transition-new(nav-line) {
+  height: 100%;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.menu-moved:not(.reduce-motion) nav a[aria-current]::after {
+    animation: open-line 0.46s 0.11s cubic-bezier(0.3, 0.7, 0.2, 1) backwards;
+    view-transition-name: none;
+  }
+}
+@keyframes open-line {
+  from {
+    clip-path: inset(0 50%);
+  }
+  to {
+    clip-path: inset(0);
   }
 }
 @media print {

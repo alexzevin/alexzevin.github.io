@@ -592,9 +592,6 @@ section > .note {
   html:not(.reduce-motion, .between) main > :first-child {
     animation-delay: 0.5s;
   }
-  html:not(.reduce-motion, .between) main > :focus-within {
-    animation: none;
-  }
 }
 /* Between the two pages, the old one fades off the new one, so the header they share stays still. */
 ::view-transition-old(root) {
@@ -605,9 +602,6 @@ section > .note {
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
-}
-::view-transition-group(nav-line) {
-  animation-duration: 0.35s;
 }
 @media (prefers-reduced-motion: reduce) {
   @view-transition {
