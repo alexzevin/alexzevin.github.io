@@ -43,3 +43,35 @@
     }
   }
 }
+
+.lang {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 12px;
+  color: var(--text);
+  font-size: 0.8125rem;
+}
+.lang [aria-hidden] {
+  margin-inline: 6px;
+  color: #ffffff59;
+}
+.lang a::after {
+  display: none;
+}
+@media screen and (max-width: 480px) {
+  header nav {
+    gap: 0 clamp(10px, 9vw - 15px, 28px);
+  }
+  .lang {
+    margin-left: 0;
+  }
+  .lang a {
+    min-width: 0;
+  }
+}
+@media screen and (max-width: 360px) {
+  header nav {
+    font-size: 0.875rem;
+    padding-inline: 12px;
+  }
+}

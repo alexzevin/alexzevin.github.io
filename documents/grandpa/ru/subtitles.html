@@ -1,0 +1,451 @@
+---
+permalink: /grandpa/ru/subtitles/
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Субтитры: Вили Зевин</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#161618" />
+    <meta
+      name="description"
+      content="Как в декабре 2026 года были сделаны русские и английские субтитры к интервью Вили Зевина 1995 года."
+    />
+    <meta property="og:title" content="Субтитры: Вили Зевин" />
+    <meta
+      property="og:description"
+      content="Как в декабре 2026 года были сделаны русские и английские субтитры к интервью Вили Зевина 1995 года."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.alexzevin.com/grandpa/ru/subtitles/" />
+    <meta property="og:image" content="https://www.alexzevin.com/documents/grandpa/images/share.jpg" />
+    <meta property="og:image:alt" content="Вили Зевин за столом с внуком" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" hreflang="en" href="https://www.alexzevin.com/grandpa/subtitles/" />
+    <link rel="alternate" hreflang="ru" href="https://www.alexzevin.com/grandpa/ru/subtitles/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.alexzevin.com/grandpa/subtitles/" />
+    <script>
+      // Honor the homepage's Reduce Motion setting.
+      try {
+        if (localStorage.getItem("reduceMotion") === "true") document.documentElement.classList.add("reduce-motion");
+      } catch {}
+      // Skip the entrance when coming from the other page.
+      if (document.referrer.startsWith(location.origin + "/grandpa/"))
+        document.documentElement.classList.add("between");
+      // Have the other page's first photo ready.
+      addEventListener("load", () => {
+        new Image().src = "/documents/grandpa/images/2002-11-05-tea-and-cake.webp";
+      });
+    </script>
+    <style>
+      {% include vili-subtitles.css %}
+      @font-face {
+        font-family: "Source Sans Pro";
+        src: url("/assets/webfonts/source-sans-pro-light-cyrillic.woff2") format("woff2");
+        font-weight: 300;
+        font-display: swap;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @media (max-width: 360px) {
+        .spec :is(td, th) {
+          padding-right: 10px;
+          overflow-wrap: anywhere;
+        }
+      }
+      {% include vili-navigation.css %}
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <nav aria-label="Страницы о Вили">
+          <a href="/grandpa/ru/">О дедушке</a><a href="/grandpa/ru/history/">История</a
+          ><a href="/grandpa/ru/subtitles/" aria-current="page">Субтитры</a>
+          <span class="lang"
+            ><a lang="en" hreflang="en" href="/grandpa/subtitles/" aria-label="EN, English">EN</a
+            ><span aria-hidden="true">/</span><span>RU</span></span
+          >
+        </nav>
+        <h1><a href="/grandpa/ru/">Вили Зевин</a></h1>
+      </header>
+      <p class="sub">10 июля 1931 – 2 июня 2020</p>
+      <div class="title">
+        <h2>Субтитры</h2>
+        <p class="when">Декабрь 2026 года</p>
+        <p class="about">
+          Интервью записано на русском языке. Чтобы сделать точные субтитры, я сравнил две модели распознавания речи,
+          потому что каждая ошибалась в названиях деревень и в некоторых словах, и исправил русский текст, прежде чем
+          переводить его на английский. Кроме того, я проверил субтитры на слух по русской записи.
+        </p>
+      </div>
+      <dl class="stats">
+        <div>
+          <dt>Субтитров</dt>
+          <dd>1 111</dd>
+        </div>
+        <div>
+          <dt>Русских слов</dt>
+          <dd>9 343</dd>
+        </div>
+        <div>
+          <dt>Английских слов</dt>
+          <dd>10 917</dd>
+        </div>
+        <div>
+          <dt>Видео</dt>
+          <dd>1:27:39</dd>
+        </div>
+      </dl>
+      <div class="dia">
+        <svg
+          class="long"
+          viewBox="0 0 880 298"
+          role="img"
+          aria-label="Схема обработки: три файла MP4 делятся на отрезки, их распознают Whisper large-v3 и GigaAM-v3, затем Claude Opus 5.6 сводит результаты в один русский текст и переводит его на английский. Русский текст выравнивается по меткам времени слов из GigaAM-v3, и они задают время русских и английских субтитров в формате SRT."
+        >
+          <defs>
+            <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0 0 8 4 0 8z" />
+            </marker>
+          </defs>
+          <rect x="1" y="52" width="146" height="54" rx="4" />
+          <text x="74" y="75">Источник</text>
+          <text class="d" x="74" y="93">3 × MP4, 1:27:39</text>
+          <rect x="184" y="52" width="146" height="54" rx="4" />
+          <text x="257" y="75">Сегментация</text>
+          <text class="d" x="257" y="93">16 кГц, моно, 14–24 с</text>
+          <rect x="367" y="1" width="146" height="54" rx="4" class="m" />
+          <text x="440" y="24">Whisper large-v3</text>
+          <text class="d" x="440" y="42">q5_0, whisper.cpp</text>
+          <rect x="367" y="103" width="146" height="54" rx="4" class="m" />
+          <text x="440" y="126">GigaAM-v3</text>
+          <text class="d" x="440" y="144">RNN-T, int8 ONNX</text>
+          <rect x="550" y="52" width="146" height="54" rx="4" class="m" />
+          <text x="623" y="75">Сверка</text>
+          <text class="d" x="623" y="93">Claude Opus 5.6</text>
+          <rect x="733" y="52" width="146" height="54" rx="4" class="m" />
+          <text x="806" y="75">Перевод</text>
+          <text class="d" x="806" y="93">Claude Opus 5.6</text>
+          <rect x="367" y="242" width="146" height="54" rx="4" />
+          <text x="440" y="265">Выравнивание</text>
+          <text class="d" x="440" y="283">Нидлман–Вунш</text>
+          <rect x="550" y="242" width="146" height="54" rx="4" />
+          <text x="623" y="265">Время показа</text>
+          <text class="d" x="623" y="283">Единое для обоих</text>
+          <rect x="733" y="242" width="146" height="54" rx="4" />
+          <text x="806" y="265">Результат</text>
+          <text class="d" x="806" y="283">.ru.srt, .en.srt</text>
+          <path d="M147 79H183" marker-end="url(#a)" />
+          <path d="M330 79H348V28H366" marker-end="url(#a)" />
+          <path d="M330 79H348V130H366" marker-end="url(#a)" />
+          <path d="M513 28H531V72H549" marker-end="url(#a)" />
+          <path d="M513 130H531V86H549" marker-end="url(#a)" />
+          <path d="M696 79H732" marker-end="url(#a)" />
+          <path d="M600 106V196H480V241" marker-end="url(#a)" />
+          <path d="M806 106V196H646V241" marker-end="url(#a)" />
+          <path d="M513 269H549" marker-end="url(#a)" />
+          <path d="M696 269H732" marker-end="url(#a)" />
+          <path d="M400 157V241" marker-end="url(#a)" class="ts" />
+          <text class="d l" x="296" y="204">Метки времени</text>
+          <text class="d l" x="519" y="188">Русский</text>
+          <text class="d l" x="705" y="188">Английский</text></svg
+        ><svg
+          class="tall"
+          viewBox="0 0 346 660"
+          role="img"
+          aria-label="Схема обработки: три файла MP4 делятся на отрезки, их распознают Whisper large-v3 и GigaAM-v3, затем Claude Opus 5.6 сводит результаты в один русский текст и переводит его на английский. Русский текст выравнивается по меткам времени слов из GigaAM-v3, и они задают время русских и английских субтитров в формате SRT."
+        >
+          <defs>
+            <marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0 0 8 4 0 8z" />
+            </marker>
+          </defs>
+          <rect x="1" y="1" width="300" height="54" rx="4" />
+          <text x="151" y="24">Источник</text>
+          <text class="d" x="151" y="42">3 × MP4, 1:27:39</text>
+          <rect x="1" y="84" width="300" height="54" rx="4" />
+          <text x="151" y="107">Сегментация</text>
+          <text class="d" x="151" y="125">16 кГц, моно, 14–24 с</text>
+          <rect x="1" y="178" width="143" height="54" rx="4" class="m" />
+          <text x="72.5" y="201">Whisper large-v3</text>
+          <text class="d" x="72.5" y="219">q5_0, whisper.cpp</text>
+          <rect x="158" y="178" width="143" height="54" rx="4" class="m" />
+          <text x="229.5" y="201">GigaAM-v3</text>
+          <text class="d" x="229.5" y="219">RNN-T, int8 ONNX</text>
+          <rect x="1" y="272" width="300" height="54" rx="4" class="m" />
+          <text x="151" y="295">Сверка</text>
+          <text class="d" x="151" y="313">Claude Opus 5.6</text>
+          <rect x="1" y="355" width="300" height="54" rx="4" class="m" />
+          <text x="151" y="378">Перевод</text>
+          <text class="d" x="151" y="396">Claude Opus 5.6</text>
+          <rect x="1" y="438" width="300" height="54" rx="4" />
+          <text x="151" y="461">Выравнивание</text>
+          <text class="d" x="151" y="479">Нидлман–Вунш</text>
+          <rect x="1" y="521" width="300" height="54" rx="4" />
+          <text x="151" y="544">Время показа</text>
+          <text class="d" x="151" y="562">Единое для обоих</text>
+          <rect x="1" y="604" width="300" height="54" rx="4" />
+          <text x="151" y="627">Результат</text>
+          <text class="d" x="151" y="645">.ru.srt, .en.srt</text>
+          <path d="M151 55V83" marker-end="url(#b)" />
+          <path d="M151 138V158H72V177" marker-end="url(#b)" />
+          <path d="M151 138V158H230V177" marker-end="url(#b)" />
+          <path d="M72 232V271" marker-end="url(#b)" />
+          <path d="M230 232V271" marker-end="url(#b)" />
+          <path d="M151 326V354" marker-end="url(#b)" />
+          <path d="M151 409V437" marker-end="url(#b)" />
+          <path d="M151 492V520" marker-end="url(#b)" />
+          <path d="M151 575V603" marker-end="url(#b)" />
+          <path d="M301 205H324V465H302" marker-end="url(#b)" class="ts" />
+          <text class="d" transform="translate(340 335) rotate(-90)">Метки времени</text>
+        </svg>
+      </div>
+      <section class="spec">
+        <h2>Сегментация</h2>
+        <div>
+          <p>
+            Звук извлечён с помощью ffmpeg в формате PCM, 16 кГц, моно. Среднеквадратичная энергия (RMS) вычислялась для
+            кадров по 10 мс и сглаживалась на интервале 250 мс. Каждая граница ставилась в точке минимальной энергии
+            в промежутке от 14 до 24 секунд после предыдущей. Обе модели обрабатывали одни и те же отрезки.
+          </p>
+        </div>
+      </section>
+      <section class="spec">
+        <h2>Распознавание речи</h2>
+        <div>
+          <table>
+            <thead>
+              <tr>
+                <td></td>
+                <th scope="col">
+                  <a href="https://huggingface.co/ai-sage/GigaAM-v3" target="_blank" rel="noopener">GigaAM-v3</a>
+                </th>
+                <th scope="col">
+                  <a href="https://huggingface.co/openai/whisper-large-v3" target="_blank" rel="noopener"
+                    >Whisper large-v3</a
+                  >
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Разработчик</th>
+                <td>Сбер</td>
+                <td>OpenAI</td>
+              </tr>
+              <tr>
+                <th scope="row">Архитектура</th>
+                <td>Энкодер Conformer, декодер RNN-T</td>
+                <td>Трансформер, энкодер-декодер</td>
+              </tr>
+              <tr>
+                <th scope="row">Параметры</th>
+                <td>220–240 млн</td>
+                <td>1,55 млрд</td>
+              </tr>
+              <tr>
+                <th scope="row">Язык</th>
+                <td>Русский</td>
+                <td>Многоязычная, задан <code>ru</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Вариант</th>
+                <td><code>e2e-rnnt</code></td>
+                <td><code>large-v3</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Квантизация</th>
+                <td>int8</td>
+                <td>5 бит (<code>q5_0</code>)</td>
+              </tr>
+              <tr>
+                <th scope="row">Среда запуска</th>
+                <td>onnx-asr, CPU</td>
+                <td>whisper.cpp, CPU</td>
+              </tr>
+              <tr>
+                <th scope="row">Что использовано</th>
+                <td>Текст, метки времени токенов</td>
+                <td>Текст</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            Запускались локально на MacBook Pro с чипом Apple M5 Max (18-ядерный CPU, 40-ядерный GPU, 64 ГБ объединённой
+            памяти).
+          </p>
+        </div>
+      </section>
+      <section class="spec">
+        <h2>Сверка</h2>
+        <div>
+          <p>
+            Claude Opus 5.6 (Medium) свёл две расшифровки в один русский текст, опираясь на контекст рассказа, а имена
+            проверял по указателю Фонда Шоа (USC Shoah Foundation).
+          </p>
+          <div class="scroll" tabindex="0" role="region" aria-label="Примеры расхождений">
+            <table class="hear">
+              <thead>
+                <tr>
+                  <th scope="col">Время</th>
+                  <th scope="col">GigaAM-v3</th>
+                  <th scope="col">Whisper large-v3</th>
+                  <th scope="col">Итог</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=928s" target="_blank" rel="noopener"
+                      >15:28</a
+                    >
+                  </th>
+                  <td>мы едим</td>
+                  <td>мы едим</td>
+                  <td>мы сидим</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=1008s" target="_blank" rel="noopener"
+                      >16:48</a
+                    >
+                  </th>
+                  <td><span lang="ru">Опчак</span></td>
+                  <td><span lang="ru">Обчак</span></td>
+                  <td>Обчак</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=3825s" target="_blank" rel="noopener"
+                      >1:03:45</a
+                    >
+                  </th>
+                  <td><span lang="ru">Масяковщино</span></td>
+                  <td><span lang="ru">Мосяковщина</span></td>
+                  <td>Масюковщина</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Около 60 неясных фрагментов были нарезаны по новым границам, нормализованы по пику до 0,8 и распознаны ещё
+            раз вариантами GigaAM-v3 <code>e2e-rnnt</code> и <code>e2e-ctc</code>. Некоторые были повторно распознаны
+            и моделью Whisper.
+          </p>
+          <p>
+            Когда имена членов семьи передали модели Whisper через <code>initial_prompt</code>, в двух отрезках она
+            вывела сам этот список. Подсказку убрали, и оба отрезка были распознаны заново.
+          </p>
+        </div>
+      </section>
+      <section class="spec">
+        <h2>Перевод</h2>
+        <div>
+          <p>
+            Claude Opus 5.6 (Medium) перевёл сверенный русский текст на английский, имея в контексте полную расшифровку
+            каждой кассеты. Незаконченные фразы убраны, оговорки сохранены, добавленные пояснения даны в квадратных
+            скобках.
+          </p>
+        </div>
+      </section>
+      <section class="spec">
+        <h2>Выравнивание</h2>
+        <div>
+          <p>
+            При сверке текст меняется, поэтому слова уже не совпадают с метками времени GigaAM-v3 один к одному.
+            Итоговый русский текст был выровнен по словам GigaAM-v3 алгоритмом глобального выравнивания Нидлмана–Вунша
+            в полосе ±260 слов. Слова приводились к нижнему регистру, пунктуация удалялась, буква ё заменялась на е.
+          </p>
+          <pre tabindex="0" role="region" aria-label="Функция оценки">
+score(a, b)
+  a = b      2 + 0.15 · min(len(a), 8)
+  r &gt; 0.6    1.6 · r
+  otherwise  −1
+
+gap = −0.35
+r   = SequenceMatcher(None, a, b).ratio()</pre>
+          <p>Для слов на краях субтитра, которым не нашлось пары, время рассчитывалось из 0,3 секунды на слово.</p>
+        </div>
+      </section>
+      <section class="spec">
+        <h2>Время показа</h2>
+        <div>
+          <table>
+            <tbody>
+              <tr>
+                <th scope="row">Начало</th>
+                <td>Первое слово − 150 мс</td>
+              </tr>
+              <tr>
+                <th scope="row">Конец</th>
+                <td>Последнее слово + 350 мс, с продлением до скорости 16 символов в секунду, где возможно</td>
+              </tr>
+              <tr>
+                <th scope="row">Минимальная длительность</th>
+                <td>1,2 с</td>
+              </tr>
+              <tr>
+                <th scope="row">Минимальный промежуток</th>
+                <td>50 мс</td>
+              </tr>
+              <tr>
+                <th scope="row">Быстрые субтитры</th>
+                <td>Занимают свободное время у соседних, 3 прохода</td>
+              </tr>
+              <tr>
+                <th scope="row">Перенос строк</th>
+                <td>
+                  Текст длиннее 42 символов делится функцией стоимости: она предпочитает строки равной длины и перенос
+                  после знаков препинания и избегает переноса после артиклей и коротких предлогов
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="spec">
+        <h2>Результат</h2>
+        <div>
+          <table>
+            <thead>
+              <tr>
+                <td></td>
+                <th scope="col">Русский</th>
+                <th scope="col">Английский</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Формат</th>
+                <td>SubRip (<code>.srt</code>), UTF-8</td>
+                <td>SubRip (<code>.srt</code>), UTF-8</td>
+              </tr>
+              <tr>
+                <th scope="row">Медианная скорость</th>
+                <td>12,9 символа/с</td>
+                <td>13,5 символа/с</td>
+              </tr>
+              <tr>
+                <th scope="row">Самая длинная строка</th>
+                <td>46 символов</td>
+                <td>44 символа</td>
+              </tr>
+              <tr>
+                <th scope="row">Длительность</th>
+                <td colspan="2">1,20 с минимум, 3,95 с медиана, 9,06 с максимум</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            Скрипт проверил в каждом файле последовательность нумерации, корректность меток времени, отсутствие
+            наложений, не более двух строк в субтитре и одинаковое время в обеих версиях.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
