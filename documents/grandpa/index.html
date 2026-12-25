@@ -1,0 +1,369 @@
+---
+permalink: /grandpa/
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Vili Zevin</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#161618" />
+    <meta
+      name="description"
+      content="Vili Zevin survived the Holocaust as a boy in Minsk. He recorded his testimony in 1995."
+    />
+    <meta property="og:title" content="Vili Zevin" />
+    <meta
+      property="og:description"
+      content="Vili Zevin survived the Holocaust as a boy in Minsk. He recorded his testimony in 1995."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.alexzevin.com/grandpa/" />
+    <meta property="og:image" content="https://www.alexzevin.com/documents/grandpa/images/share.jpg" />
+    <meta property="og:image:alt" content="Vili Zevin at the table with his grandson" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Honor the homepage's Reduce Motion setting.
+      try {
+        if (localStorage.getItem("reduceMotion") === "true") document.documentElement.classList.add("reduce-motion");
+      } catch {}
+    </script>
+    <style>
+      @font-face {
+        font-family: "Source Sans Pro";
+        src: url("/assets/webfonts/source-sans-pro-light.woff2") format("woff2");
+        font-weight: 300;
+        font-display: swap;
+      }
+      :root {
+        color-scheme: dark;
+        --page: #161618;
+        --text: #e9e9eb;
+        --muted: #a5a6ab;
+        --shadow: 0 0 0 1px #ffffff1f, 0 12px 32px #000a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--text);
+        font:
+          1.125rem/1.7 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          "Helvetica Neue",
+          Arial,
+          sans-serif;
+      }
+      main {
+        max-width: 924px;
+        margin: auto;
+        padding-block: 64px 80px;
+        padding-inline: max(22px, env(safe-area-inset-left), env(safe-area-inset-right));
+      }
+      h1 {
+        margin: 0;
+        font:
+          300 clamp(2.75rem, 8vw, 4rem)/1.1 "Source Sans Pro",
+          Helvetica,
+          Arial,
+          sans-serif;
+      }
+      p {
+        margin: 0 0 1.15em;
+        text-wrap: pretty;
+      }
+      .born,
+      .note,
+      figcaption {
+        color: var(--muted);
+      }
+      .born {
+        margin: 2px 0 28px;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 3px;
+      }
+      a:focus-visible {
+        outline: 2px solid;
+        outline-offset: 3px;
+        border-radius: 2px;
+      }
+      img,
+      iframe {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 0;
+        border-radius: 3px;
+        box-shadow: var(--shadow);
+      }
+      figure {
+        margin: 0;
+      }
+      .note,
+      figcaption {
+        margin: 12px 0 0;
+        font-size: 0.875rem;
+        line-height: 1.5;
+      }
+      .text {
+        max-width: 660px;
+        margin: 48px auto;
+      }
+      .video {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+      iframe {
+        aspect-ratio: 4 / 3;
+        background: #000;
+      }
+      .story {
+        display: flow-root;
+        margin: 56px 0;
+      }
+      .aside {
+        float: right;
+        width: 400px;
+        margin: 8px 0 12px 44px;
+      }
+      .aside.left {
+        float: left;
+        margin: 8px 44px 12px 0;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 800fr 1879fr;
+        gap: 24px;
+        margin: 56px 0 48px;
+      }
+      .quote {
+        max-width: 660px;
+        margin: 0 auto;
+      }
+      blockquote {
+        margin: 0;
+        font:
+          300 1.75rem/1.35 "Source Sans Pro",
+          Helvetica,
+          Arial,
+          sans-serif;
+        text-wrap: balance;
+      }
+      @media (max-width: 800px) {
+        body {
+          font-size: 1.0625rem;
+        }
+        blockquote {
+          font-size: 1.5rem;
+        }
+        main {
+          padding-top: 40px;
+        }
+        .text,
+        .story {
+          margin-block: 36px;
+        }
+        .aside,
+        .aside.left {
+          float: none;
+          width: auto;
+          margin: 32px 0;
+        }
+        .pair {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 32px;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        html:not(.reduce-motion) main > * {
+          animation: rise 0.75s 0.8s backwards;
+        }
+        html:not(.reduce-motion) main > :nth-child(1) {
+          animation-delay: 0.2s;
+        }
+        html:not(.reduce-motion) main > :nth-child(2) {
+          animation-delay: 0.35s;
+        }
+        html:not(.reduce-motion) main > :nth-child(3) {
+          animation-delay: 0.5s;
+        }
+        html:not(.reduce-motion) main > :focus-within {
+          animation: none;
+        }
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(1em);
+        }
+      }
+      @media print {
+        :root {
+          color-scheme: light;
+          --page: #fff;
+          --text: #000;
+          --muted: #444;
+          --shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Vili Zevin</h1>
+      <p class="born">Born in Minsk on July 10, 1931</p>
+
+      <figure>
+        <img
+          src="/documents/grandpa/images/2002-11-05-tea-and-cake.webp"
+          width="1536"
+          height="1002"
+          fetchpriority="high"
+          alt="Vili smiles at his grandson, who is eating a big forkful of cake at the table"
+        />
+        <figcaption>Vili and me, 2002</figcaption>
+      </figure>
+
+      <div class="text">
+        <p>
+          My grandfather, Vili Zevin, survived the Holocaust. He was a boy living in Minsk, Belarus, when Germany
+          invaded in 1941, and in the years that followed he lost his mother, his little sister and one of his
+          grandmothers. In 1995 he told his story to the USC Shoah Foundation. It is in Russian, and I’ve added English
+          subtitles.
+        </p>
+      </div>
+
+      <div class="video">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/_tdn7-uz-d0?rel=0&amp;cc_load_policy=1&amp;cc_lang_pref=en"
+          title="Vili Zevin’s testimony, 1995"
+          width="720"
+          height="540"
+          allow="encrypted-media; picture-in-picture; fullscreen"
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+        <p class="note">
+          Recorded in Ashkelon, Israel, on December 21, 1995.
+          <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0">Open on YouTube</a>
+        </p>
+      </div>
+
+      <div class="story">
+        <figure class="aside">
+          <img
+            src="/documents/grandpa/images/1930s-family.webp"
+            width="618"
+            height="444"
+            loading="lazy"
+            alt="A studio portrait of nine members of a family"
+          />
+          <figcaption>
+            His mother’s family in the 1930s. Raisa is on the right in the back row. From the interview, USC Shoah
+            Foundation.
+          </figcaption>
+        </figure>
+        <p>
+          He grew up in a shared apartment on Engels Street in Minsk, with his father, Boris, who was a Communist Party
+          official, his mother, Raisa, who worked for the city council, and his sister, Valentina, who was born in 1939.
+        </p>
+        <p>
+          Vili was nine when Germany invaded the Soviet Union in June 1941. His father was away on reserve training.
+          Minsk fell within days, and that summer the city’s Jews were forced into a ghetto, about 80,000 people in all.
+          That was how Vili found out he was Jewish.
+        </p>
+        <p>
+          On November 7, 1941, German soldiers and local police emptied the building where the family was living. His
+          grandmother Ester, his aunt and his cousin Ilyusha were taken away and killed.
+        </p>
+        <figure class="aside left">
+          <img
+            src="/documents/grandpa/images/1941-minsk.webp"
+            width="800"
+            height="511"
+            loading="lazy"
+            alt="A column of women and children on a street, some wearing round yellow patches"
+          />
+          <figcaption>
+            Jewish women and children in Minsk, 1941. Photo by Ernst Herrmann, German Federal Archive, N 1576 Bild-006,
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/de/deed.en">CC BY-SA 3.0 DE</a>.
+          </figcaption>
+        </figure>
+        <p>
+          One winter morning the police came back for the children. Vili hid in an outhouse until it got dark. When he
+          came out, he found out that Valentina, who was about three, had been taken from their room while their mother
+          stood at the stove.
+        </p>
+        <p>
+          The ghetto was destroyed in October 1943, and Raisa was killed. Vili was twelve. He had been out at the
+          freight station that day, and on his way back he ran into a boy he knew, Yosya, who had just escaped with his
+          little sister, Maya, and told him not to go home.
+        </p>
+        <p>
+          About ten children who had gotten out gathered at the station and slept in an old storage tank. When they
+          learned that no one was left in the ghetto, they went to look for the partisans. They walked in pairs so that
+          they wouldn’t all be caught together, slept in haystacks, and took turns carrying Maya on their shoulders.
+          That is how they reached Porechye, a village in partisan territory, where a poor villager named Savva took
+          Vili in for the winter.
+        </p>
+        <p>
+          Minsk was liberated on July 3, 1944, and Vili was back two days later. He spent some time in an orphanage
+          before his aunt Khana found him. Some time after that, his classmates came to tell him that a man in uniform
+          was at the school asking for him, and it turned out to be his father.
+        </p>
+        <p>
+          He grew up to be an electrical power engineer in Minsk and had two children, my aunt Natasha and my dad, Igor.
+          He didn’t talk about the war, and the people he worked with never knew. When the interviewer asked what he
+          would say to his children, his grandchildren and the whole world, he said, “Beware of fascism.”
+        </p>
+      </div>
+
+      <figure class="quote">
+        <blockquote>
+          “To the whole world, to my children, to my grandchildren, I would say: Beware of fascism.”
+        </blockquote>
+        <figcaption>Vili Zevin, 1995</figcaption>
+      </figure>
+
+      <div class="pair">
+        <figure>
+          <img
+            src="/documents/grandpa/images/2002-11-28-snowman.webp"
+            width="800"
+            height="1226"
+            loading="lazy"
+            alt="Vili stands behind his grandson, who leans on a snowman"
+          />
+          <figcaption>2002</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="/documents/grandpa/images/2002-11-27-snow.webp"
+            width="1280"
+            height="835"
+            loading="lazy"
+            alt="Vili rolls a ball of snow among snow-covered trees"
+          />
+          <figcaption>2002</figcaption>
+        </figure>
+      </div>
+
+      <p class="note">
+        His story is taken from the interview, no. 7547 in the USC Shoah Foundation archive. The history of the ghetto
+        is from the
+        <a href="https://encyclopedia.ushmm.org/content/en/article/minsk">United States Holocaust Memorial Museum</a>
+        and <a href="https://www.yadvashem.org/odot_pdf/Microsoft%20Word%20-%206501.pdf">Yad Vashem</a>.
+      </p>
+    </main>
+  </body>
+</html>
