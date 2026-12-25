@@ -30,6 +30,13 @@ permalink: /grandpa/
       try {
         if (localStorage.getItem("reduceMotion") === "true") document.documentElement.classList.add("reduce-motion");
       } catch {}
+      // Skip the entrance when coming from the other page.
+      if (document.referrer.startsWith(location.origin + "/grandpa/"))
+        document.documentElement.classList.add("between");
+      // Have the other page's first photo ready.
+      addEventListener("load", () => {
+        new Image().src = "/documents/grandpa/images/1941-06-engels-street.webp";
+      });
     </script>
     <style>
       @font-face {
@@ -72,10 +79,61 @@ permalink: /grandpa/
       h1 {
         margin: 0;
         font:
-          300 clamp(2.75rem, 8vw, 4rem)/1.1 "Source Sans Pro",
+          300 clamp(2.25rem, 11.5vw, 4rem)/1.1 "Source Sans Pro",
           Helvetica,
           Arial,
           sans-serif;
+      }
+
+      @view-transition {
+        navigation: auto;
+      }
+      header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      h1 a {
+        color: inherit;
+        text-decoration: none;
+      }
+      nav {
+        display: flex;
+        gap: 28px;
+        font-size: 0.9375rem;
+      }
+      nav a {
+        position: relative;
+        padding: 8px 0;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      nav a:hover,
+      nav a[aria-current] {
+        color: var(--text);
+      }
+      nav a::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 3px;
+        height: 1px;
+        background: currentColor;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.25s;
+      }
+      nav a:hover::after {
+        transform: none;
+        opacity: 0.45;
+      }
+      nav a[aria-current]::after {
+        transform: none;
+        opacity: 1;
+      }
+      nav a[aria-current]::after {
+        view-transition-name: nav-line;
       }
       p {
         margin: 0 0 1.15em;
@@ -170,6 +228,22 @@ permalink: /grandpa/
         main {
           padding-top: 40px;
         }
+        nav {
+          gap: 20px;
+        }
+        @media (max-width: 480px) {
+          main {
+            padding-top: 20px;
+          }
+          header {
+            flex-direction: column-reverse;
+            align-items: stretch;
+            gap: 20px;
+          }
+          nav {
+            justify-content: space-between;
+          }
+        }
         .text,
         .story {
           margin-block: 36px;
@@ -185,27 +259,64 @@ permalink: /grandpa/
           gap: 32px;
         }
       }
-      @media (prefers-reduced-motion: no-preference) {
-        html:not(.reduce-motion) main > * {
+
+      @media screen and (prefers-reduced-motion: no-preference) {
+        html:not(.reduce-motion, .between) main > * {
           animation: rise 0.75s 0.8s backwards;
         }
-        html:not(.reduce-motion) main > :nth-child(1) {
+        html:not(.reduce-motion, .between) main > :nth-child(1) {
           animation-delay: 0.2s;
         }
-        html:not(.reduce-motion) main > :nth-child(2) {
+        html:not(.reduce-motion, .between) main > :nth-child(2) {
           animation-delay: 0.35s;
         }
-        html:not(.reduce-motion) main > :nth-child(3) {
+        html:not(.reduce-motion, .between) main > :nth-child(3) {
           animation-delay: 0.5s;
         }
-        html:not(.reduce-motion) main > :focus-within {
+        html:not(.reduce-motion, .between) main > :focus-within {
           animation: none;
         }
+      }
+      /* Between the two pages, the old one fades off the new one, so the header they share stays still. */
+      ::view-transition-old(root) {
+        z-index: 1;
+        animation: fade-out 0.35s both;
+        mix-blend-mode: normal;
+      }
+      ::view-transition-new(root) {
+        animation: none;
+        mix-blend-mode: normal;
+      }
+      ::view-transition-group(nav-line) {
+        animation-duration: 0.35s;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        @view-transition {
+          navigation: none;
+        }
+        nav a,
+        nav a::after {
+          transition: none;
+        }
+      }
+      .reduce-motion::view-transition-group(*),
+      .reduce-motion::view-transition-old(*),
+      .reduce-motion::view-transition-new(*) {
+        animation: none;
+      }
+      .reduce-motion nav a,
+      .reduce-motion nav a::after {
+        transition: none;
       }
       @keyframes rise {
         from {
           opacity: 0;
           transform: translateY(1em);
+        }
+      }
+      @keyframes fade-out {
+        to {
+          opacity: 0;
         }
       }
       @media print {
@@ -216,13 +327,22 @@ permalink: /grandpa/
           --muted: #444;
           --shadow: none;
         }
+        nav {
+          display: none;
+        }
       }
     </style>
   </head>
   <body>
     <main>
-      <h1>Vili Zevin</h1>
-      <p class="born">Born in Minsk on July 10, 1931</p>
+      <header>
+        <h1><a href="/grandpa/">Vili Zevin</a></h1>
+        <nav aria-label="Pages about Vili">
+          <a href="/grandpa/" aria-current="page">Story</a><a href="/grandpa/history/">History</a
+          ><a href="/grandpa/subtitles/">Subtitles</a>
+        </nav>
+      </header>
+      <p class="born">July 10, 1931 – June 2, 2020</p>
 
       <figure>
         <img
@@ -230,6 +350,7 @@ permalink: /grandpa/
           width="1536"
           height="1002"
           fetchpriority="high"
+          decoding="sync"
           alt="Vili smiles at his grandson, who is eating a big forkful of cake at the table"
         />
         <figcaption>Vili and me, 2002</figcaption>
@@ -262,6 +383,7 @@ permalink: /grandpa/
             aria-label="Open on YouTube (opens in a new tab)"
             >Open on YouTube</a
           >
+          · <a href="/grandpa/subtitles/">How the subtitles were made</a>
         </p>
       </div>
 
@@ -280,8 +402,9 @@ permalink: /grandpa/
           </figcaption>
         </figure>
         <p>
-          He grew up in a shared apartment on Engels Street in Minsk, with his father, Boris, who was a Communist Party
-          official, his mother, Raisa, who worked for the city council, and his sister, Valentina, who was born in 1939.
+          Vili was born in Minsk and grew up in a shared apartment on Engels Street, with his father, Boris, who was a
+          Communist Party official, his mother, Raisa, who worked for the city council, and his sister, Valentina, who
+          was born in 1939.
         </p>
         <p>
           Vili was nine when Germany invaded the Soviet Union in June 1941. His father was away on reserve training.
@@ -301,12 +424,13 @@ permalink: /grandpa/
             alt="A column of women and children on a street, some wearing round yellow patches"
           />
           <figcaption>
-            Jewish women and children in Minsk, 1941. Photo by Ernst Herrmann, German Federal Archive, N 1576 Bild-006,
+            Jewish women and children in Minsk, probably in 1941. Photo by Ernst Herrmann, German Federal Archive, N
+            1576 Bild-006,
             <a href="https://creativecommons.org/licenses/by-sa/3.0/de/deed.en">CC BY-SA 3.0 DE</a>.
           </figcaption>
         </figure>
         <p>
-          One winter morning the police came back for the children. Vili hid in an outhouse until it got dark. When he
+          One frosty morning the police came back for the children. Vili hid in an outhouse until it got dark. When he
           came out, he found out that Valentina, who was about three, had been taken from their room while their mother
           stood at the stove.
         </p>
@@ -329,8 +453,9 @@ permalink: /grandpa/
         </p>
         <p>
           He grew up to be an electrical power engineer in Minsk and had two children, my aunt Natasha and my dad, Igor.
-          He didn’t talk about the war, and the people he worked with never knew. When the interviewer asked what he
-          would say to his children, his grandchildren and the whole world, he said, “Beware of fascism.”
+          He spent his later years in Ashkelon, Israel. He didn’t talk about the war, and the people he worked with
+          never knew. When the interviewer asked what he would say to his children, his grandchildren and the whole
+          world, he said, “Beware of fascism.”
         </p>
       </div>
 
@@ -366,10 +491,10 @@ permalink: /grandpa/
 
       <p class="note">
         His story is taken from
-        <a href="https://vha.usc.edu/testimony/7547">his interview in the USC Shoah Foundation archive</a>. The history of
-        the ghetto is from the
-        <a href="https://encyclopedia.ushmm.org/content/en/article/minsk">United States Holocaust Memorial Museum</a> and
-        <a href="https://www.yadvashem.org/odot_pdf/Microsoft%20Word%20-%206501.pdf">Yad Vashem</a>.
+        <a href="https://vha.usc.edu/testimony/7547">his interview in the USC Shoah Foundation archive</a>. The history
+        of the ghetto is from the
+        <a href="https://encyclopedia.ushmm.org/content/en/article/minsk">United States Holocaust Memorial Museum</a>
+        and <a href="https://www.yadvashem.org/odot_pdf/Microsoft%20Word%20-%206501.pdf">Yad Vashem</a>.
       </p>
     </main>
   </body>
