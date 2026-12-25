@@ -235,14 +235,6 @@ permalink: /grandpa/
           main {
             padding-top: 20px;
           }
-          header {
-            flex-direction: column-reverse;
-            align-items: stretch;
-            gap: 20px;
-          }
-          nav {
-            justify-content: space-between;
-          }
         }
         .text,
         .story {
@@ -331,16 +323,17 @@ permalink: /grandpa/
           display: none;
         }
       }
+      {% include vili-navigation.css %}
     </style>
   </head>
   <body>
     <main>
       <header>
-        <h1><a href="/grandpa/">Vili Zevin</a></h1>
         <nav aria-label="Pages about Vili">
           <a href="/grandpa/" aria-current="page">Story</a><a href="/grandpa/history/">History</a
           ><a href="/grandpa/subtitles/">Subtitles</a>
         </nav>
+        <h1><a href="/grandpa/">Vili Zevin</a></h1>
       </header>
       <p class="born">July 10, 1931 – June 2, 2020</p>
 

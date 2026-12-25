@@ -1,0 +1,45 @@
+@media screen {
+  html {
+    scroll-padding-top: calc(6rem + env(safe-area-inset-top));
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    flex-direction: row-reverse;
+    background: var(--page);
+    padding-block: calc(8px + env(safe-area-inset-top)) 8px;
+    margin-block: -8px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  html {
+    scroll-padding-top: calc(4rem + env(safe-area-inset-top));
+  }
+  header {
+    display: contents;
+  }
+  header nav {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    background: var(--page);
+    justify-content: center;
+    gap: 0 clamp(12px, 50vw - 138px, 56px);
+    margin: -6px -22px 14px;
+    padding: calc(6px + env(safe-area-inset-top)) 22px 6px;
+    flex-wrap: wrap;
+  }
+  nav a {
+    padding: 9px 0;
+    line-height: 26px;
+    min-width: 44px;
+    text-align: center;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.reduce-motion, .between) header:not(:focus-within) > * {
+      animation: rise 0.75s 0.2s backwards;
+    }
+  }
+}
