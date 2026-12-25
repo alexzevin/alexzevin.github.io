@@ -32,7 +32,7 @@ body {
 main {
   max-width: 924px;
   margin: auto;
-  padding-block: 64px 80px;
+  padding-block: 0 80px;
   padding-inline: max(22px, env(safe-area-inset-left), env(safe-area-inset-right));
 }
 h1 {
@@ -46,12 +46,6 @@ h1 {
 
 @view-transition {
   navigation: auto;
-}
-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
 }
 h1 a {
   color: inherit;
@@ -98,13 +92,9 @@ p {
   margin: 0 0 1.15em;
   text-wrap: pretty;
 }
-.born,
 .note,
 figcaption {
   color: var(--muted);
-}
-.born {
-  margin: 2px 0 28px;
 }
 a {
   color: inherit;
@@ -184,16 +174,8 @@ blockquote {
   blockquote {
     font-size: 1.5rem;
   }
-  main {
-    padding-top: 40px;
-  }
   nav {
     gap: 20px;
-  }
-  @media (max-width: 480px) {
-    main {
-      padding-top: 20px;
-    }
   }
   .text,
   .story {
@@ -215,13 +197,7 @@ blockquote {
   html:not(.reduce-motion, .between) main > * {
     animation: rise 0.75s 0.8s backwards;
   }
-  html:not(.reduce-motion, .between) main > :nth-child(1) {
-    animation-delay: 0.2s;
-  }
-  html:not(.reduce-motion, .between) main > :nth-child(2) {
-    animation-delay: 0.35s;
-  }
-  html:not(.reduce-motion, .between) main > :nth-child(3) {
+  html:not(.reduce-motion, .between) main > :first-child {
     animation-delay: 0.5s;
   }
   html:not(.reduce-motion, .between) main > :focus-within {
