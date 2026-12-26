@@ -16,6 +16,7 @@ Built with HTML, CSS, and vanilla JavaScript. Hosted on GitHub Pages.
 Run the site with [Jekyll](https://jekyllrb.com/docs/installation/), the static site generator used by GitHub Pages.
 
 ```sh
+gem install jekyll jekyll-redirect-from
 jekyll serve
 ```
 
