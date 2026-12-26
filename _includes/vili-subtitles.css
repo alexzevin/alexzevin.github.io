@@ -541,6 +541,9 @@ pre:focus-visible {
 #transcript > p {
   margin-bottom: 32px;
 }
+#transcript > p:has(+ .other) {
+  margin-bottom: 16px;
+}
 details {
   border-top: 1px solid var(--line);
 }
