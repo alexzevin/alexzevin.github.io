@@ -46,7 +46,7 @@ document.querySelectorAll(".points li").forEach((li) => {
     if (e.pointerType === "mouse" && hover.matches) open(li);
   });
   li.addEventListener("pointerleave", (e) => {
-    if (e.pointerType === "mouse") open();
+    if (e.pointerType === "mouse" && hover.matches) open();
   });
   li.addEventListener("click", () => {
     if (!onNote) open(touch && li === current ? null : li);

@@ -39,6 +39,7 @@ permalink: /babushka/ru/
     </script>
     <style>
       {% include babushka.css %}
+      {% include map-swipe.css %}
     </style>
   </head>
   <body>
@@ -1615,6 +1616,7 @@ permalink: /babushka/ru/
       const videos = {{ site.data.babushka | jsonify }};
       const names = ["Первое видео", "Второе видео"];
       {% include babushka.js %}
+      {% include map-swipe.js %}
     </script>
   </body>
 </html>
