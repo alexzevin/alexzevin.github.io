@@ -25,8 +25,8 @@ addEventListener("focusin", () => root.classList.add("between"), { once: true })
 addEventListener("click", (e) => {
   const link = e.target.closest(".lang a");
   if (!link) return;
-  const here = [...document.querySelectorAll("main :is(h2, h3, section)[id]")]
-    .filter((s) => s.getBoundingClientRect().top < innerHeight / 4)
+  const here = [...document.querySelectorAll("main :is(h2, h3, section, details, .tr p)[id]")]
+    .filter((s) => !s.parentElement.closest("details:not([open])") && s.getBoundingClientRect().top < innerHeight / 4)
     .pop();
   link.hash = here && scrollY > innerHeight / 2 ? here.id : "";
 });

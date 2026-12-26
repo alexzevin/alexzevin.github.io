@@ -521,6 +521,142 @@ pre:focus-visible {
   }
 }
 
+/* The full text of the interview, one fold for each tape. */
+#transcript {
+  padding-top: 1px;
+}
+#transcript > p {
+  margin-bottom: 32px;
+}
+details {
+  border-top: 1px solid var(--line);
+}
+details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 4px 18px 0;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:focus-visible {
+  outline: 2px solid;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+summary b {
+  display: block;
+  font:
+    300 1.625rem/1.25 "Source Sans Pro",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+summary small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: -5px 6px 0 0;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+[open] > summary small {
+  display: none;
+}
+[open] > summary {
+  padding-block: 12px;
+}
+[open] > summary::after {
+  margin-top: 5px;
+  transform: rotate(225deg);
+}
+.tr {
+  padding: 4px 0 40px;
+}
+.tr h3 {
+  margin: 36px 0 12px 4.25rem;
+  font-size: 1rem;
+}
+.tr p {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  margin: 0 0 0.9em;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.tr p > a {
+  justify-self: start;
+  align-self: start;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: calc(1rem * 1.65);
+  text-decoration: none;
+}
+.tr p > a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+.tr .ask {
+  color: var(--muted);
+}
+.who {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media screen {
+  #transcript {
+    --bar: calc(5.5rem + env(safe-area-inset-top));
+  }
+  /* The open tape's name stays under the menu. */
+  [open] > summary {
+    position: sticky;
+    top: var(--bar);
+    z-index: 2;
+    background: var(--page);
+    box-shadow: 0 1px var(--line);
+  }
+  .tr p {
+    scroll-margin-top: 4.5rem;
+  }
+}
+@media screen and (max-width: 720px) {
+  #transcript {
+    --bar: calc(3.2rem + env(safe-area-inset-top));
+  }
+}
+@media (max-width: 800px) {
+  .tr p {
+    grid-template-columns: 3.75rem minmax(0, 1fr);
+  }
+  .tr h3 {
+    margin-left: 3.75rem;
+  }
+  summary b {
+    font-size: 1.4375rem;
+  }
+}
+
 @media screen and (prefers-reduced-motion: no-preference) {
   html:not(.reduce-motion, .between) main > * {
     animation: rise 0.75s 0.8s backwards;
