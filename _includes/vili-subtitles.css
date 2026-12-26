@@ -534,7 +534,6 @@ pre:focus-visible {
   }
 }
 
-/* The full text of the interview, one fold for each tape. */
 #transcript {
   padding-top: 1px;
 }
@@ -644,7 +643,6 @@ summary::after {
   #transcript {
     --bar: calc(5.5rem + env(safe-area-inset-top));
   }
-  /* The open tape's name stays under the menu. */
   [open] > summary {
     position: sticky;
     top: var(--bar);

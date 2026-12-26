@@ -1,4 +1,3 @@
-// Map notes open on hover, tap or keyboard focus, and close on Escape.
 // On small screens the note is one shared box beside the point, on whichever side has room.
 const small = matchMedia("(max-width: 800px)");
 const hover = matchMedia("(hover: hover)");
@@ -77,7 +76,6 @@ addEventListener("resize", () => {
   width = innerWidth;
 });
 
-// Pulse the points briefly when a map first comes into view, to show they respond.
 const seen = new IntersectionObserver(
   (entries) =>
     entries.forEach((e) => {
@@ -90,7 +88,6 @@ const seen = new IntersectionObserver(
 );
 document.querySelectorAll(".points").forEach((p) => seen.observe(p.parentElement));
 
-// Times open the video at that moment, once the videos have YouTube IDs in _data/babushka.yml.
 const player = document.querySelector("#player");
 const ids = [videos?.first, videos?.second];
 document.querySelectorAll(".at").forEach((span) => {

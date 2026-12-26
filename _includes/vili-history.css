@@ -408,7 +408,6 @@ section > .note {
 .card > * {
   position: relative;
 }
-/* On small screens one shared note sits next to the chosen point; see vili-maps.js. */
 .tip {
   display: none;
 }

@@ -1,4 +1,3 @@
-/* The header shared by all of Vili's pages: his name, the menu and the language switch. */
 header {
   display: contents;
 }
@@ -61,7 +60,6 @@ header {
   }
 }
 
-/* On phones, upright or sideways, his name and the dates come first, then the menu, which stays at the top while scrolling. */
 @media screen and (max-width: 720px) {
   html {
     scroll-padding-top: calc(4rem + env(safe-area-inset-top));
@@ -132,7 +130,6 @@ header {
     animation: none !important;
   }
 }
-/* The pinned header is lightly frosted, so photos show through softly as they pass under it. */
 @media screen {
   .bar a:not([aria-current], h1 a):not(:hover) {
     color: #b2b3b8;

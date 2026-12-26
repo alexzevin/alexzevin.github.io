@@ -613,7 +613,6 @@ section > .note {
   navigation: auto;
 }
 
-/* Header: her name and the language switch. */
 :root {
   --edge: max(22px, env(safe-area-inset-left), env(safe-area-inset-right));
   --sea: #10191f;
@@ -665,7 +664,6 @@ header {
   color: var(--text);
 }
 
-/* Opening: text beside her portrait. */
 .lead {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 350px;
@@ -680,7 +678,6 @@ header {
   margin-top: 72px;
 }
 
-/* Photographs. */
 img.back {
   margin-top: 12px;
   border-radius: 2px;
@@ -731,7 +728,6 @@ img.back {
   box-shadow: var(--shadow);
 }
 
-/* Maps. */
 .drawn {
   overflow: visible;
   box-shadow: none;
@@ -816,7 +812,6 @@ img.back {
   width: 34%;
 }
 
-/* Times: plain text until the videos are online, then buttons. */
 .at {
   font-variant-numeric: tabular-nums;
 }
@@ -838,7 +833,6 @@ summary:focus-visible {
   border-radius: 2px;
 }
 
-/* The full text, one fold for each recording. */
 details {
   border-top: 1px solid var(--line);
 }
@@ -933,7 +927,6 @@ h4 {
   line-height: 1.4;
 }
 
-/* Small player in the corner. */
 #player {
   position: fixed;
   right: 22px;

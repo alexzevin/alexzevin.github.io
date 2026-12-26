@@ -1,4 +1,3 @@
-# YouTube IDs of the two videos (the part after "v=" in the address).
-# While these are empty, the page shows times as plain text and no video.
+# YouTube video IDs
 first:
 second:
