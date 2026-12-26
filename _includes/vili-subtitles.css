@@ -307,6 +307,19 @@ section > .note {
   margin: 24px 0 0;
   text-wrap: wrap;
 }
+.jump {
+  margin: 20px 0 0;
+}
+.jump a::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 3px 4px 12px;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
