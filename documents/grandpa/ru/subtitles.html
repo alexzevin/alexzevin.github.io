@@ -208,7 +208,7 @@ permalink: /grandpa/ru/subtitles/
         </svg>
       </div>
       <section class="spec">
-        <h2>Сегментация</h2>
+        <h2 id="segmentation">Сегментация</h2>
         <div>
           <p>
             Звук извлечён с помощью ffmpeg в формате PCM, 16 кГц, моно. Среднеквадратичная энергия (RMS) вычислялась для
@@ -218,7 +218,7 @@ permalink: /grandpa/ru/subtitles/
         </div>
       </section>
       <section class="spec">
-        <h2>Распознавание речи</h2>
+        <h2 id="speech-recognition">Распознавание речи</h2>
         <div>
           <table>
             <thead>
@@ -284,7 +284,7 @@ permalink: /grandpa/ru/subtitles/
         </div>
       </section>
       <section class="spec">
-        <h2>Сверка</h2>
+        <h2 id="reconciliation">Сверка</h2>
         <div>
           <p>
             Claude Opus 5.6 (Medium) свёл две расшифровки в один русский текст, опираясь на контекст рассказа, а имена
@@ -346,7 +346,7 @@ permalink: /grandpa/ru/subtitles/
         </div>
       </section>
       <section class="spec">
-        <h2>Перевод</h2>
+        <h2 id="translation">Перевод</h2>
         <div>
           <p>
             Claude Opus 5.6 (Medium) перевёл сверенный русский текст на английский, имея в контексте полную расшифровку
@@ -356,7 +356,7 @@ permalink: /grandpa/ru/subtitles/
         </div>
       </section>
       <section class="spec">
-        <h2>Выравнивание</h2>
+        <h2 id="alignment">Выравнивание</h2>
         <div>
           <p>
             При сверке текст меняется, поэтому слова уже не совпадают с метками времени GigaAM-v3 один к одному.
@@ -375,7 +375,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
         </div>
       </section>
       <section class="spec">
-        <h2>Время показа</h2>
+        <h2 id="cue-timing">Время показа</h2>
         <div>
           <table>
             <tbody>
@@ -411,7 +411,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
         </div>
       </section>
       <section class="spec">
-        <h2>Результат</h2>
+        <h2 id="output">Результат</h2>
         <div>
           <table>
             <thead>

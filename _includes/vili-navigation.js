@@ -21,3 +21,12 @@ addEventListener("animationend", (e) => {
 });
 // Once something has focus, end the opening fade, so nothing being used is hidden and it never plays twice.
 addEventListener("focusin", () => root.classList.add("between"), { once: true });
+// Switching languages keeps the reader in the same section.
+addEventListener("click", (e) => {
+  const link = e.target.closest(".lang a");
+  if (!link) return;
+  const here = [...document.querySelectorAll("main :is(h2, h3, section)[id]")]
+    .filter((s) => s.getBoundingClientRect().top < innerHeight / 4)
+    .pop();
+  link.hash = here && scrollY > innerHeight / 2 ? here.id : "";
+});
