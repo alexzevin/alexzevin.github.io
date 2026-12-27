@@ -92,7 +92,7 @@ function expandCard(card, origin) {
     0,
     easing,
   );
-  animate(card, [{ borderRadius: "50%" }, { borderRadius: "21px" }], 110, 0, easing);
+  animate(card, [{ borderRadius: "50%" }, { borderRadius: "24px" }], 110, 0, easing);
   for (const child of card.children) animate(child, [{ opacity: 0 }, { opacity: 1 }], 100, 30);
 }
 
@@ -366,6 +366,14 @@ function bringForward(card) {
     0,
     "linear",
   );
+  // The shadow is gone while neither card is on it.
+  animate(
+    projects.querySelector(".ground"),
+    [{ opacity: 1 }, { opacity: 0, offset: middle }, { opacity: 0, offset: 0.65 }, { opacity: 1 }],
+    time,
+    0,
+    "linear",
+  );
 }
 // Card transforms start at the top left corner of the stack.
 function partTransform(trigger, index) {
@@ -428,6 +436,7 @@ function dealCards(trigger) {
     );
   }
   animate(projects.querySelector(".close"), [{ opacity: 0 }, { opacity: 1 }], 200, 260);
+  animate(projects.querySelector(".ground"), [{ opacity: 0 }, { opacity: 1 }], 200, 260);
 }
 function gatherCards(trigger, from) {
   stackCards().forEach((card, i) => {
