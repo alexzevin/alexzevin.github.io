@@ -82,7 +82,7 @@ main::after {
 main::before {
   background:
     url("images/overlay-pattern.png"),
-    url("images/overlay.svg") center / max(104vw, 104vh) max(104vw, 104vh) no-repeat;
+    url("images/overlay.svg") center / max(104vw, 104vh) max(104vw, 104vh, 100%) no-repeat;
 }
 @media (prefers-color-scheme: dark) {
   body,
@@ -107,13 +107,16 @@ h1 {
   letter-spacing: -0.01em;
   text-shadow: 8px 8px 15px #0009;
 }
+/* When four buttons don't fit in one row, there are two in each. The labels hang below the buttons, in the gap. */
 nav {
+  --gap: 1.5em;
   width: fit-content;
+  max-width: max(8.75em + var(--gap), (100% - 17.5em - 3 * var(--gap)) * 9999);
   margin-inline: auto;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1.5em;
+  gap: calc(32px + 1em) var(--gap);
   margin-top: calc(1.9875em + 6px);
   padding-bottom: 0.4875em;
 }
@@ -195,7 +198,7 @@ nav {
     font-size: 0.916667rem;
   }
   nav {
-    gap: 1.4em;
+    --gap: 1.4em;
     margin-top: calc(1.9875em + 4px);
   }
   h1 {
@@ -204,7 +207,7 @@ nav {
 }
 @media (max-width: 350px) {
   nav {
-    gap: 0.95em;
+    --gap: 0.95em;
   }
 }
 @media (max-height: 485px) {
