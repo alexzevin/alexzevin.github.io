@@ -121,6 +121,9 @@ iframe {
   max-width: 660px;
   margin: 0 auto;
 }
+.story .quote {
+  margin-block: 36px;
+}
 blockquote {
   margin: 0;
   font:
