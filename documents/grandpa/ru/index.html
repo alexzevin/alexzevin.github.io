@@ -45,6 +45,7 @@ redirect_from:
     </script>
     <style>
       {% include vili-story.css %}
+      {% include vili-player.css %}
       @font-face {
         font-family: "Source Sans Pro";
         src: url("/assets/webfonts/source-sans-pro-light-cyrillic.woff2") format("woff2");
@@ -81,27 +82,21 @@ redirect_from:
         </p>
       </div>
 
-      <div class="video">
-        <iframe
-          src="https://www.youtube-nocookie.com/embed/_tdn7-uz-d0?rel=0&amp;cc_load_policy=1&amp;cc_lang_pref=ru&amp;hl=ru"
-          title="Свидетельство Вили Зевина, 1995 год"
-          width="720"
-          height="540"
-          allow="encrypted-media; picture-in-picture; fullscreen"
-          referrerpolicy="strict-origin-when-cross-origin"
-        ></iframe>
+      {% capture note %}
         <p class="note">
-          Записано в Ашкелоне, Израиль, 21 декабря 1995 года.
-          <a
-            href="https://www.youtube.com/watch?v=_tdn7-uz-d0"
-            target="_blank"
-            rel="noopener"
-            aria-label="Смотреть на YouTube (в новой вкладке)"
-            >Смотреть на YouTube</a
-          >
-          или <a href="/dedushka-vili/ru/subtitles/">узнать, как сделаны субтитры</a>.
+          Записано в Ашкелоне, Израиль, 21&nbsp;декабря&nbsp;1995&nbsp;года.
+          <span class="tube">
+            <a
+              href="https://www.youtube.com/watch?v=_tdn7-uz-d0"
+              target="_blank"
+              rel="noopener"
+              aria-label="Смотреть на YouTube (в новой вкладке)"
+              >Смотреть на YouTube</a
+            >.
+          </span>
         </p>
-      </div>
+      {% endcapture %}
+      {% include vili-player.html lang="ru" note=note %}
 
       <div class="story">
         <figure class="aside">

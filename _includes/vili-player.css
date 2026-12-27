@@ -1,0 +1,1058 @@
+.watch {
+  --quiet: #b2b3b8;
+  --glide: 0.42s cubic-bezier(0.3, 0.7, 0.2, 1);
+  max-width: 45rem;
+  margin: 0 auto;
+  container: watch / inline-size;
+}
+.watch button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+/* Safari darkens what is tapped for a moment. */
+.watch :is(button, select) {
+  -webkit-tap-highlight-color: transparent;
+}
+.watch button:focus-visible,
+.watch .volume:focus-visible,
+.watch .seek:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+/* Browsers may also draw it around something that was tapped or clicked, so it waits for a key. */
+.on:not(.keys) :focus-visible {
+  outline: 0;
+}
+.watch [hidden] {
+  display: none !important;
+}
+.watch svg {
+  display: block;
+  width: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.watch .solid {
+  fill: currentColor;
+}
+
+/* The stage keeps the picture's place in the page, and is what moves aside for the panel. So the picture finds
+   everything as it left it when it comes back from full screen. */
+.stage {
+  aspect-ratio: 4 / 3;
+}
+/* Where the script can't run, the browser's own player does the work alone. */
+.watch:not(.on) .stage {
+  aspect-ratio: auto;
+}
+.watch:not(.on) .screen {
+  height: auto;
+  container-type: normal;
+}
+.watch:not(.on) video {
+  position: static;
+  display: block;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+.watch:not(.on) .sub,
+.watch:not(.on) .title,
+.watch:not(.on) .start,
+.watch:not(.on) .controls,
+.watch:not(.on) .tools,
+.watch:not(.on) .side {
+  display: none;
+}
+.screen {
+  position: relative;
+  height: 100%;
+  container-type: size;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #000;
+  box-shadow: var(--shadow);
+}
+.screen video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: pointer;
+}
+.start {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+.start span {
+  display: grid;
+  place-items: center;
+  width: 4.75rem;
+  height: 4.75rem;
+  border-radius: 50%;
+  background: rgb(36 37 40 / 0.72);
+  -webkit-backdrop-filter: blur(22px) saturate(1.8);
+  backdrop-filter: blur(22px) saturate(1.8);
+  transition: background 0.2s;
+}
+.start:hover span {
+  background: rgb(66 67 70 / 0.8);
+}
+.start svg {
+  width: 2rem;
+}
+.watch .start:focus-visible {
+  outline: 0;
+}
+.start:focus-visible span {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+/* Larger letters stop where the title would need a second line, and cover his face. */
+.title {
+  position: absolute;
+  inset: 0 0 auto;
+  margin: 0;
+  padding: min(0.8em, 2.2cqw) 0.875em 2.6em;
+  background: linear-gradient(#000000a6, #00000059 45%, #0000);
+  font-size: min(1rem, 4.4cqw);
+  font-weight: 500;
+  line-height: 1.35;
+  pointer-events: none;
+  transition:
+    opacity 0.4s,
+    visibility 0.4s;
+}
+.watch:is(.started, .big) .title {
+  visibility: hidden;
+  opacity: 0;
+}
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 2.125rem;
+  height: 2.125rem;
+  margin: auto;
+  border: 2px solid #ffffff40;
+  border-top-color: #fff;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.waiting .screen::after {
+  opacity: 1;
+  animation: turn 0.9s linear infinite;
+}
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.sub {
+  position: absolute;
+  inset: auto 0 4.5cqh;
+  z-index: 1;
+  margin: 0;
+  padding: 0 4cqw;
+  font-size: clamp(0.9375rem, 4.5cqh, 3.25rem);
+  font-weight: 500;
+  line-height: 1.42;
+  text-align: center;
+  white-space: pre-line;
+  pointer-events: none;
+  transition: bottom 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sub span {
+  padding: 0.12em 0.5em 0.16em;
+  border-radius: 0.3em;
+  background: rgb(22 22 24 / 0.74);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* The controls lie over the bottom of the picture, and the subtitles move up for them. */
+.controls {
+  --edge: 0.875rem;
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2.75rem var(--edge) 4px;
+  background: linear-gradient(#0000, #0000008c 45%, #000000c7);
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.controls > * {
+  pointer-events: auto;
+}
+.idle .controls {
+  opacity: 0;
+}
+.idle .controls > * {
+  pointer-events: none;
+}
+.playing.idle :is(.screen, video) {
+  cursor: none;
+}
+.started:not(.idle) .sub {
+  bottom: 5.25rem;
+}
+.started:not(.idle) .screen:has(.seek:hover, .dragging) .sub {
+  bottom: 7.25rem;
+}
+.seek {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.seek i {
+  position: relative;
+  height: 4px;
+  overflow: hidden;
+  background: #ffffff4d;
+  transition: height 0.15s;
+}
+.seek i + i {
+  margin-left: 2px;
+}
+.seek i:first-of-type {
+  border-radius: 4px 0 0 4px;
+}
+.seek i:last-of-type {
+  border-radius: 0 4px 4px 0;
+}
+.seek i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--text);
+  transform: scaleX(var(--done, 0));
+  transform-origin: 0;
+}
+.seek b {
+  position: absolute;
+  left: 0;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-left: -0.4375rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px #0008;
+  transition: transform 0.15s;
+}
+.seek output {
+  position: absolute;
+  bottom: 1.75rem;
+  left: 0;
+  z-index: 1;
+  padding: 5px 0.6875rem 6px;
+  border-radius: 8px;
+  background: rgb(36 37 40 / 0.95);
+  box-shadow: 0 0 0 0.5px #ffffff2e;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.seek output span {
+  margin-right: 7px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.seek.dragging i {
+  height: 6px;
+}
+.seek.dragging b {
+  transform: scale(1.2);
+}
+.seek.dragging output {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .seek:hover i {
+    height: 6px;
+  }
+  .seek:hover output {
+    opacity: 1;
+  }
+}
+.row {
+  display: flex;
+  align-items: center;
+  margin-inline: -0.875rem -0.6875rem;
+  color: #d6d7db;
+  font-size: 0.875rem;
+  line-height: 1;
+}
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 1.875rem;
+  transition: color 0.2s;
+}
+.icon:hover {
+  color: var(--text);
+}
+.play {
+  color: var(--text);
+}
+.row :is(.back, .forward) {
+  width: 2.375rem;
+}
+.forward {
+  margin-right: 3px;
+}
+.loud {
+  display: flex;
+  align-items: center;
+}
+.loud > div {
+  width: 0;
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    width 0.28s cubic-bezier(0.3, 0.7, 0.2, 1) 0.15s,
+    opacity 0.2s 0.15s,
+    visibility 0.28s 0.15s;
+}
+.loud:is(:hover, :focus-within) > div {
+  width: 5.5rem;
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+.watch .volume {
+  --level: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 4.75rem;
+  height: 2rem;
+  margin: 0 0.625rem 0 2px;
+  border-radius: 6px;
+  background: linear-gradient(
+      to right,
+      var(--text) calc(0.375rem + var(--level) * (100% - 0.75rem)),
+      #ffffff4d calc(0.375rem + var(--level) * (100% - 0.75rem))
+    )
+    center / 100% 4px no-repeat;
+  cursor: pointer;
+}
+.watch .volume:focus-visible {
+  outline-offset: -2px;
+}
+.volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px #0008;
+}
+.volume::-moz-range-thumb {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px #0008;
+}
+/* Where there's no room for both times, the second goes to a line that isn't seen. */
+.time {
+  display: flex;
+  flex-wrap: wrap;
+  height: 1em;
+  margin-left: 6px;
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+  overflow: hidden;
+}
+.time b {
+  color: var(--text);
+  font-weight: 400;
+}
+/* Fonts leave different room above and below their letters. This centers the capitals themselves. */
+@supports (text-box: trim-both cap alphabetic) {
+  .watch :is(.pick button, .opener, .now-button) > span,
+  .say b,
+  .time > * {
+    display: block;
+    width: fit-content;
+    text-box: trim-both cap alphabetic;
+  }
+  .pick button > span {
+    margin: auto;
+  }
+  .time {
+    height: 1.5em;
+    padding-top: calc((1.5em - 1cap) / 2);
+    row-gap: 1.5em;
+    align-content: start;
+  }
+}
+.watch .opener {
+  display: none;
+  height: 2.75rem;
+  align-items: center;
+  gap: 0.3125rem;
+  padding: 0 1rem 0 0.25rem;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.opener svg {
+  width: 1.25rem;
+}
+.watch .opener:is(:hover, [aria-expanded="true"]) {
+  color: var(--text);
+}
+.gap {
+  flex: 1;
+}
+.playing .if-paused,
+.watch:not(.playing) .if-playing,
+.muted .if-sound,
+.watch:not(.muted) .if-muted,
+.big .if-small,
+.watch:not(.big) .if-big {
+  display: none;
+}
+.speak {
+  display: flex;
+  align-items: center;
+  height: 2.75rem;
+  margin-right: 3px;
+}
+/* Where the pill has no room, the menu under the picture takes its place. */
+@container (max-width: 43.7488rem) {
+  .speak {
+    display: none;
+  }
+}
+
+.pick {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 99px;
+  background: #ffffff0f;
+  font-size: 0.8125rem;
+  line-height: 1;
+}
+.watch .pick button {
+  position: relative;
+  flex: 1 1 auto;
+  height: 1.75rem;
+  padding: 0 0.75rem;
+  border-radius: 99px;
+  color: #d0d1d6;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.pick button::after {
+  content: "";
+  position: absolute;
+  inset: -8px 0;
+}
+.watch .pick button:is(:hover, [aria-pressed="true"]) {
+  color: var(--text);
+}
+.pick > i {
+  position: absolute;
+  z-index: -1;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  width: var(--w, 0);
+  border-radius: 99px;
+  background: #ffffff26;
+  transform: translateX(var(--x, 0));
+}
+.pick.ready > i {
+  transition:
+    opacity 0.2s,
+    transform var(--glide),
+    width var(--glide);
+}
+
+.controls .pick {
+  background: rgb(52 53 56 / 0.8);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.controls .spoken {
+  align-self: center;
+  width: 1.25rem;
+  margin: 0 0.125rem 0 0.5625rem;
+}
+/* The Russian words are longer, and the time needs its place beside the volume. */
+@container (max-width: 51.25rem) {
+  .watch .controls:lang(ru) .pick button {
+    padding: 0 0.5rem;
+  }
+  .watch .opener:lang(ru) {
+    padding-right: 0.75rem;
+  }
+  .loud:lang(ru):is(:hover, :focus-within) > div {
+    width: 4rem;
+  }
+  .volume:lang(ru) {
+    width: 3.25rem;
+  }
+}
+
+.tools {
+  --cross: 0.75rem;
+  --space: 0.3125rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.625rem;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  line-height: 1;
+}
+.tools .pick {
+  font-size: 0.875rem;
+}
+.watch .tools .pick button {
+  flex: 1 1 0;
+  height: 2.125rem;
+  padding: 0 1.125rem;
+}
+.tools .pick button::after {
+  inset: -5px 0;
+}
+.tools .pick > i {
+  opacity: 0;
+}
+.watch:not(.open) .tools .pick > i {
+  transition: opacity 0.2s;
+}
+.open .tools .pick > i {
+  opacity: 1;
+}
+/* The open tab shows that another tap closes it. The word makes room, so the tabs keep their widths. */
+.tools .pick span {
+  position: relative;
+  display: inline-block;
+  transition: translate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tools .pick span svg {
+  position: absolute;
+  inset: 0 auto 0 calc(100% + var(--space));
+  width: var(--cross);
+  margin-block: auto;
+  stroke-width: 2.4;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.tools .pick [aria-expanded="true"] span {
+  translate: calc((var(--cross) * 0.8 + var(--space)) / -2) 0;
+}
+.tools .pick [aria-expanded="true"] svg {
+  opacity: 1;
+}
+.say {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  height: 2.5rem;
+  padding: 0 0.625rem 0 0.75rem;
+  border-radius: 99px;
+  background: #ffffff0f;
+  color: #d0d1d6;
+}
+.keys .say:has(:focus) {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+/* As wide as its longest word, so a choice moves nothing. */
+.say > span {
+  display: grid;
+}
+.say b {
+  grid-area: 1 / 1;
+  font-weight: 400;
+  visibility: hidden;
+}
+.say .on {
+  visibility: visible;
+}
+.say svg {
+  width: 1rem;
+}
+.say .spoken {
+  width: 1.25rem;
+  margin-right: 0.125rem;
+}
+/* Smaller letters than these would make an iPhone zoom in. */
+.say select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  font-size: 1rem;
+  cursor: pointer;
+}
+@container watch (min-width: 43.75rem) {
+  .watch:not(.native) .say {
+    display: none;
+  }
+}
+@container watch (max-width: 43.7488rem) {
+  .tools .pick {
+    flex: 1;
+  }
+  /* The tabs share the room evenly, counting the mark each shows when it's open. */
+  .watch .tools .pick button {
+    flex: 1 1 auto;
+    padding: 0 calc((var(--cross) + var(--space)) / 2);
+  }
+}
+@container watch (max-width: 23.75rem) {
+  .tools {
+    --cross: 0.625rem;
+    --space: 0.1875rem;
+    gap: 6px;
+  }
+  .say {
+    gap: 0;
+    padding: 0 0.3125rem 0 0.5rem;
+  }
+}
+@container watch (max-width: 20.75rem) {
+  .tools:lang(ru),
+  .tools:lang(ru) .pick {
+    font-size: 0.8125rem;
+  }
+  .say:lang(ru) svg:not(.spoken) {
+    width: 0.75rem;
+  }
+}
+/* Here the words need the room more than the menu needs a steady width. */
+@container watch (max-width: 20.25rem) {
+  .say b:not(.on) {
+    display: none;
+  }
+  .say > span {
+    margin: 0 1px;
+  }
+}
+@container watch (max-width: 19.375rem) {
+  .tools,
+  .tools .pick {
+    font-size: 0.8125rem;
+  }
+  .tools {
+    --space: 0.125rem;
+    gap: 4px;
+  }
+  .say .spoken {
+    width: 1rem;
+  }
+  .tools:lang(ru),
+  .tools:lang(ru) .pick {
+    font-size: 0.75rem;
+  }
+}
+
+.side {
+  --tall: 28rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  visibility: hidden;
+  opacity: 0;
+  height: 0;
+  overflow: hidden;
+  transition:
+    height var(--glide),
+    opacity 0.25s,
+    visibility 0.42s;
+}
+.open .side {
+  visibility: visible;
+  opacity: 1;
+  height: var(--tall);
+}
+.panel {
+  position: relative;
+  flex: none;
+  height: var(--tall);
+  overflow: hidden auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff30 transparent;
+  -webkit-mask: linear-gradient(#0000, #000 0.875rem calc(100% - 1.75rem), #0000);
+  mask: linear-gradient(#0000, #000 0.875rem calc(100% - 1.75rem), #0000);
+}
+.panel ol {
+  margin: 0;
+  padding: 0.625rem 0 1.5rem;
+  list-style: none;
+}
+.panel li {
+  margin: 0;
+}
+/* Rows keep a small space between them, and each still takes clicks up to the middle of it. */
+.panel li + li {
+  margin-top: 2px;
+}
+.chapter::after {
+  content: "";
+  position: absolute;
+  inset: -1px 0;
+}
+.panel .chapter {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.9rem minmax(0, 1fr);
+  width: 100%;
+  padding: 9px 0.75rem 8px;
+  border-radius: 8px;
+  color: #d0d1d6;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-align: left;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.watch .chapter:focus-visible {
+  outline-offset: -2px;
+}
+.chapter small,
+.line button {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.chapter small {
+  line-height: calc(0.9375rem * 1.35);
+}
+.panel .chapter[aria-current] {
+  background: #ffffff26;
+  color: var(--text);
+}
+.chapter[aria-current] small {
+  color: #c6c7cc;
+}
+.panel h3 {
+  margin: 1.625rem 0.75rem 0.625rem calc(3.9rem + 0.75rem);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.panel h3:first-child {
+  margin-top: 0;
+}
+.lines {
+  padding: 0.875rem 0 2.5rem;
+}
+.line {
+  display: grid;
+  grid-template-columns: 3.9rem minmax(0, 1fr);
+  margin: 0 0.75rem 0.8em;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.line button {
+  justify-self: start;
+  align-self: start;
+  line-height: calc(0.9375rem * 1.6);
+}
+.line button:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.line.ask {
+  color: var(--muted);
+}
+.line span {
+  margin: 0 -4px;
+  padding: 2px 4px;
+  border-radius: 5px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+/* While someone follows along, all but the words being spoken step back, the interviewer's furthest. */
+.reading :is(h3, .line span) {
+  color: #b7b8be;
+}
+.reading .ask span {
+  color: #8c8d94;
+}
+.panel h3 {
+  transition: color 0.25s;
+}
+.watch .line .now {
+  background: #ffffff26;
+  color: #fff;
+}
+/* Browsers drop these backgrounds when someone has chosen their own colors. */
+@media (forced-colors: active) {
+  .pick > i,
+  .watch .line .now,
+  .panel .chapter[aria-current] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+.watch .now-button {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 2.125rem;
+  padding: 0 1rem 0 0.75rem;
+  border-radius: 99px;
+  background: rgb(58 59 62 / 0.96);
+  box-shadow: 0 6px 20px #0008;
+  font-size: 0.875rem;
+  line-height: 1;
+  white-space: nowrap;
+  translate: -50% 0;
+  transition:
+    opacity 0.2s,
+    translate 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0.2s;
+}
+.now-button::after {
+  content: "";
+  position: absolute;
+  inset: -5px 0;
+}
+.now-button svg {
+  width: 1rem;
+  transition: rotate 0.25s;
+}
+.now-button.up svg {
+  rotate: 180deg;
+}
+.watch .now-button.off {
+  opacity: 0;
+  visibility: hidden;
+  translate: -50% 8px;
+}
+/* The line under everything steps aside while a panel is open above it. */
+.under {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows var(--glide),
+    opacity 0.25s,
+    visibility 0.42s;
+}
+.open:not(.elsewhere) .under {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+}
+.under > div {
+  min-height: 0;
+  margin-bottom: -6px;
+  padding-bottom: 6px;
+  overflow: hidden;
+}
+.under .note {
+  margin-top: 1.75rem;
+  text-align: center;
+  text-wrap: balance;
+}
+.watch:not(.on) .under .note {
+  margin-top: 0.75rem;
+}
+@media (hover: hover) {
+  .chapter:not([aria-current]):hover {
+    background: #ffffff0f;
+  }
+  .line span:not(.now):hover {
+    text-decoration: underline;
+    text-decoration-color: #ffffff73;
+    text-underline-offset: 4px;
+  }
+}
+
+.watch .fold {
+  display: none;
+}
+@media (max-width: 37.5rem) {
+  .side {
+    --tall: 24rem;
+  }
+}
+/* On a wide page the picture stands in the middle, and glides aside for the tabs and the panel, which together are as
+   tall as it is. The line under it stays where it is. */
+@media (min-width: 72.5rem) {
+  .beside {
+    --aside: 12.625rem;
+    display: grid;
+    grid-template: auto 1fr / 45rem 24.25rem;
+    column-gap: 1rem;
+    width: calc(45rem + 2 * var(--aside));
+    max-width: none;
+    margin-inline: calc(50% - 22.5rem - var(--aside));
+  }
+  .beside :is(.stage, .under) {
+    grid-column: 1;
+    translate: var(--aside) 0;
+  }
+  .beside .stage {
+    grid-row: 1 / 3;
+    transition: translate var(--glide);
+  }
+  .beside.open .stage {
+    translate: none;
+  }
+  .beside .opener {
+    display: flex;
+  }
+  .beside :is(.tools, .side) {
+    grid-column: 2;
+    visibility: hidden;
+    opacity: 0;
+    translate: 8px 0;
+    transition:
+      opacity 0.2s,
+      translate var(--glide),
+      visibility 0.2s;
+  }
+  .beside.open :is(.tools, .side) {
+    visibility: visible;
+    opacity: 1;
+    translate: none;
+    transition-delay: 0.1s;
+  }
+  .beside .tools {
+    justify-content: space-between;
+    margin: 0 0 0.5rem;
+  }
+  .beside .tools .pick span {
+    translate: none;
+  }
+  .beside .tools .pick svg {
+    display: none;
+  }
+  .beside.open .under {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    opacity: 1;
+  }
+  .beside .under .note {
+    margin-top: 0.75rem;
+  }
+  .beside .fold {
+    display: grid;
+    height: 2.5rem;
+    margin-right: -0.5rem;
+    color: var(--quiet);
+  }
+  .beside .side {
+    height: 0;
+    min-height: 100%;
+  }
+  .beside .panel {
+    flex: 1;
+    height: auto;
+  }
+}
+
+/* The browser's own controls bring its own subtitles, which it keeps clear of them. Sizes and colors someone has chosen
+   for subtitles in the phone's settings come before these. */
+.native :is(.sub, .start, .controls) {
+  display: none;
+}
+.native video::cue {
+  background: rgb(22 22 24 / 0.74);
+  font-size: min(4cqw, 5.3cqmin, max(1.5rem, 4.5cqmin));
+}
+.native .screen::after {
+  content: none;
+}
+.stage iframe {
+  height: 100%;
+}
+/* YouTube's player brings everything of its own but the chapters and the transcript, and once it plays, the link to it
+   has nothing to add. */
+.elsewhere .say,
+.youtube .tube {
+  display: none;
+}
+.told {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* On a phone on its side everything is as wide as a picture that fits the screen under the bar. */
+@media (orientation: landscape) {
+  .native {
+    max-width: clamp(18rem, (100svh - 4.5rem) * 4 / 3, 45rem);
+  }
+  .native .side {
+    --tall: clamp(14rem, 100svh - 8rem, 28rem);
+  }
+}
+
+.big .screen {
+  border-radius: 0;
+  box-shadow: none;
+}
+.big .controls {
+  --edge: max(1.75rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  padding-top: 3.5rem;
+  padding-bottom: max(0.875rem, env(safe-area-inset-bottom));
+}
+.big .controls .opener {
+  display: none;
+}
+.big:not(.idle) .sub {
+  bottom: 5.875rem;
+}
+.big:not(.idle) .screen:has(.seek:hover, .dragging) .sub {
+  bottom: 7.875rem;
+}
+@media print {
+  .watch {
+    display: none;
+  }
+}

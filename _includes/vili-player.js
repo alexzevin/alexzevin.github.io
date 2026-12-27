@@ -1,0 +1,640 @@
+// On phones and tablets the browser's own controls run the video. On computers the page has its own, with the chapters
+// marked on the line. Both share the subtitles, the chapters and the transcript.
+// A browser too old for this layout keeps its own player, with subtitles.
+if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
+  const { chapters, paragraphs, youtube, length: end } = interview;
+  const root = document.querySelector(".watch");
+  const $ = (s) => root.querySelector(s);
+  const video = $("video");
+  const screen = $(".screen");
+  const sub = $(".sub");
+  const seek = $(".seek");
+  const panel = { chapters: $("#chapters"), transcript: $("#transcript") };
+  const native = matchMedia("(hover: none) and (pointer: coarse)").matches || !screen.requestFullscreen;
+  const still = () =>
+    document.documentElement.classList.contains("reduce-motion") ||
+    matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clock = (t) => {
+    t = Math.floor(t + 0.001);
+    const h = Math.floor(t / 3600);
+    const m = Math.floor(t / 60) % 60;
+    return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(t % 60).padStart(2, "0");
+  };
+  const store = {
+    get(k) {
+      try {
+        return localStorage.getItem("interview-" + k);
+      } catch {}
+    },
+    set(k, v) {
+      try {
+        localStorage.setItem("interview-" + k, v);
+      } catch {}
+    },
+  };
+  const page = document.documentElement.lang;
+  let captions = store.get("captions-" + page) ?? page;
+  let shown = "";
+  let time = Math.min(+store.get("time") || 0, end);
+  let cue = -2;
+  let chapter = -1;
+  let follow = true;
+  let dragging = false;
+  if (time > end - 10) time = 0;
+
+  const texts = {};
+  const read = async (lang) => {
+    if (texts[lang]) return;
+    texts[lang] = [];
+    try {
+      const file = await fetch(video.querySelector(`track[srclang=${lang}]`).src);
+      if (!file.ok) throw file.status;
+      const at = (t) => t.split(":").reduce((sum, n) => sum * 60 + +n, 0);
+      texts[lang] = (await file.text())
+        .trim()
+        .split(/\n\n+/)
+        .slice(1)
+        .map((block) => {
+          const [times, ...words] = block.split("\n");
+          const [a, b] = times.split(" --> ").map(at);
+          return { a, b, words };
+        });
+    } catch {
+      delete texts[lang];
+    }
+  };
+  const both = (words) => words.length === 2 && words.every((w) => w.startsWith("- "));
+  const spoken = () => (captions === "off" ? page : captions);
+  const cues = () => texts[spoken()] ?? [];
+
+  chapters.forEach((c) => {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    const at = document.createElement("small");
+    b.type = "button";
+    b.className = "chapter";
+    at.textContent = clock(c.at);
+    b.append(at, c[page]);
+    // Chapters start on whole seconds, sometimes a moment before their first words.
+    b.onclick = () => go(cues().find(({ a }) => a >= c.at && a < c.at + 1)?.a ?? c.at, true);
+    li.append(b);
+    panel.chapters.firstElementChild.append(li);
+  });
+  const bars = chapters.map(({ at }, i) => {
+    const to = chapters[i + 1]?.at ?? end;
+    const bar = document.createElement("i");
+    bar.style.flex = to - at + " 1 0";
+    return { from: at, to, bar };
+  });
+  seek.prepend(...bars.map((b) => b.bar));
+
+  const spans = [];
+  const write = () => {
+    const lang = spoken();
+    const box = panel.transcript.firstElementChild;
+    if (shown !== "transcript" || box.lang === lang || !cues().length) return;
+    box.lang = lang;
+    box.replaceChildren();
+    spans.length = 0;
+    // One entry for each subtitle, or for each speaker in it.
+    const parts = cues().flatMap(({ a, words }, n) =>
+      both(words) ? words.map((w) => ({ a, n, words: w.slice(2) })) : { a, n, words: words.join(" ") },
+    );
+    let next = 0;
+    let before;
+    for (const count of paragraphs[lang]) {
+      const said = parts.splice(0, Math.abs(count));
+      const from = said[0].a;
+      if (from >= (chapters[next]?.from ?? chapters[next]?.at)) {
+        const h = document.createElement("h3");
+        h.textContent = chapters[next++][lang];
+        box.append(h);
+      }
+      const b = document.createElement("button");
+      const text = document.createElement("div");
+      b.type = "button";
+      b.textContent = clock(from);
+      b.onclick = () => go(from, true);
+      for (const { a, n, words } of said) {
+        const s = document.createElement("span");
+        s.textContent = words;
+        s.onclick = () => getSelection().isCollapsed && go(a, true);
+        text.append(s, " ");
+        (spans[n] ??= []).push(s);
+      }
+      const line = document.createElement("div");
+      line.className = count < 0 ? "line ask" : "line";
+      line.append(from === before ? document.createElement("i") : b, text);
+      before = from;
+      box.append(line);
+    }
+    cue = -2;
+  };
+
+  const reveal = (el) => {
+    const box = panel[shown];
+    if (!el || !follow || !box || box.hidden) return;
+    const a = el.getBoundingClientRect();
+    const b = box.getBoundingClientRect();
+    const top = box.scrollTop + a.top - b.top - b.height * 0.36;
+    if (Math.abs(top - box.scrollTop) > 8) box.scrollTo({ top, behavior: still() ? "auto" : "smooth" });
+  };
+  // The arrow points to where the words being spoken are.
+  const point = () => {
+    const el = shown === "transcript" && current();
+    if (!el) return;
+    const box = panel.transcript.getBoundingClientRect();
+    $(".now-button").classList.toggle("up", el.getBoundingClientRect().top < box.top + box.height * 0.36);
+  };
+  panel.transcript.addEventListener("scroll", point, { passive: true });
+  const current = () =>
+    shown === "chapters" ? panel.chapters.querySelector("[aria-current]") : (spans[cue] ?? spans[last()])?.[0];
+  const last = () => cues().findLastIndex((c) => c.a <= time);
+
+  const draw = () => {
+    const n = cues().findLastIndex((c) => c.a <= time + 0.02);
+    const now = n >= 0 && time < cues()[n].b ? n : -1;
+    if (now !== cue) {
+      spans[cue]?.forEach((s) => s.classList.remove("now"));
+      cue = now;
+      spans[cue]?.forEach((s) => s.classList.add("now"));
+      const say = captions !== "off" && now >= 0 && root.classList.contains("started") ? cues()[now].words : [];
+      const words = say.join("\n");
+      sub.firstElementChild.textContent = words;
+      sub.firstElementChild.hidden = !words;
+      if (shown === "transcript" && now >= 0) reveal(spans[now]?.[0]);
+      if (!follow) point();
+    }
+    // Short pauses between his words change nothing.
+    const reading = follow && n >= 0 && time < cues()[n].b + 4 && root.classList.contains("started");
+    panel.transcript.classList.toggle("reading", reading);
+    const c = Math.max(
+      0,
+      chapters.findLastIndex((c) => c.at <= time + 0.02),
+    );
+    if (c !== chapter) {
+      chapter = c;
+      panel.chapters.querySelectorAll("button").forEach((b, i) => {
+        if (i === c) b.setAttribute("aria-current", "true");
+        else b.removeAttribute("aria-current");
+      });
+      if (shown === "chapters") reveal(current());
+    }
+    bars.forEach(({ from, to, bar }) =>
+      bar.style.setProperty("--done", Math.min(Math.max((time - from) / (to - from), 0), 1)),
+    );
+    $(".seek b").style.left = (time / end) * 100 + "%";
+    $(".time b").textContent = clock(time > end - 0.2 ? Math.round(end) : time);
+    seek.setAttribute("aria-valuenow", Math.round(time));
+    seek.setAttribute("aria-valuetext", clock(time) + ", " + chapters[chapter][page]);
+  };
+
+  const play = () => video.play().catch(() => {});
+  let ready = false;
+  video.addEventListener("loadedmetadata", () => {
+    ready = true;
+    if (Math.abs(video.currentTime - time) > 1) video.currentTime = time;
+  });
+  const toggle = () => (video.paused ? play() : video.pause());
+  const go = (t, run) => {
+    time = Math.min(Math.max(t, 0), end - 0.1);
+    follow = true;
+    $(".now-button").classList.add("off");
+    if (ready) video.currentTime = time;
+    draw();
+    reveal(current());
+    if (frame) return tube();
+    if (run) play();
+    awake();
+  };
+  const tick = () => {
+    if (ready && !dragging && !video.seeking) time = Math.min(video.currentTime, end);
+    if (!dragging) draw();
+    if (!video.paused) requestAnimationFrame(tick);
+  };
+  // The browser's own controls jump without going through this page.
+  video.addEventListener("seeking", () => {
+    if (ready && !dragging) time = Math.min(video.currentTime, end);
+  });
+  let saved = 0;
+  video.addEventListener("timeupdate", () => {
+    if (video.paused && !dragging && !video.seeking && ready) tick();
+    if (Math.abs(time - saved) > 4) store.set("time", (saved = Math.round(time)));
+  });
+  video.addEventListener("play", () => {
+    if (!root.classList.contains("started")) cue = -2;
+    root.classList.add("playing", "started");
+    $(".start").hidden = true;
+    tick();
+    awake();
+  });
+  video.addEventListener("pause", () => {
+    root.classList.remove("playing");
+    awake();
+  });
+  video.addEventListener("ended", () => store.set("time", 0));
+  for (const e of ["waiting", "seeking"])
+    video.addEventListener(e, () => root.classList.toggle("waiting", !video.paused));
+  for (const e of ["playing", "seeked", "canplay", "pause"])
+    video.addEventListener(e, () => root.classList.remove("waiting"));
+  // If the connection breaks, or nothing arrives for a while, try once more. If the video still can't be played, YouTube's
+  // takes its place.
+  let tried = -Infinity;
+  let on = false;
+  let frame;
+  let jumped = 0;
+  let tube = () => {
+    const q = new URLSearchParams({
+      autoplay: 1,
+      playsinline: 1,
+      rel: 0,
+      hl: page,
+      cc_load_policy: captions === "off" ? 0 : 1,
+      cc_lang_pref: spoken(),
+      start: Math.floor(time),
+      enablejsapi: 1,
+      origin: location.origin,
+    });
+    frame.src = `https://www.youtube-nocookie.com/embed/${youtube}?${q}`;
+  };
+  video.addEventListener("play", () => (on = true));
+  // A broken connection pauses the video too, but that isn't someone's choice.
+  video.addEventListener("pause", () => (on = !!video.error));
+  const broken = () => {
+    if (screen.hidden) return;
+    if (ready && performance.now() - tried > 60000) {
+      tried = performance.now();
+      ready = false;
+      return setTimeout(() => {
+        if (frame) return;
+        video.load();
+        if (on) play();
+      }, 1500);
+    }
+    const active = document.activeElement;
+    const lost = screen.contains(active) || (wide() && root.contains(active));
+    ready = false;
+    frame = document.createElement("iframe");
+    frame.title = root.getAttribute("aria-label");
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    const left = document.fullscreenElement && document.exitFullscreen();
+    if (video.webkitDisplayingFullscreen) video.webkitExitFullscreen();
+    if (wide()) open("");
+    root.classList.remove("beside", "playing", "waiting", "idle");
+    root.classList.add("elsewhere", "started");
+    tube();
+    screen.hidden = true;
+    screen.before(frame);
+    // Nothing outside the screen can take the focus before full screen has ended.
+    if (lost) Promise.resolve(left).then(() => move(frame));
+    $(".told").textContent = $(".told").dataset.text;
+    video.removeAttribute("src");
+    video.load();
+    // With YouTube's script the chapters and the transcript follow its player too. Without it, a tap on a time loads the
+    // player again from there.
+    window.onYouTubeIframeAPIReady = () => {
+      const player = new YT.Player(frame, {
+        events: {
+          onReady() {
+            if (video.muted) player.mute();
+            tube = () => {
+              jumped = performance.now();
+              player.seekTo(time, true);
+              player.playVideo();
+            };
+            setInterval(() => {
+              if (player.getPlayerState() !== 1 || performance.now() - jumped < 1000) return;
+              time = Math.min(player.getCurrentTime(), end);
+              draw();
+              store.set("time", Math.round(time));
+            }, 250);
+          },
+          onStateChange: ({ data }) => data === 1 && root.classList.add("youtube"),
+          onError: () => root.classList.remove("youtube"),
+        },
+      });
+    };
+    const script = document.createElement("script");
+    script.src = "https://www.youtube.com/iframe_api";
+    document.head.append(script);
+  };
+  video.addEventListener("error", () => video.hasAttribute("src") && broken());
+  let quiet;
+  const listen = () => {
+    clearTimeout(quiet);
+    if (video.paused || video.ended) return;
+    const from = video.currentTime;
+    quiet = setTimeout(() => (video.currentTime === from ? broken() : listen()), 20000);
+  };
+  for (const e of ["play", "waiting", "seeking", "progress", "playing", "canplay", "timeupdate", "pause"])
+    video.addEventListener(e, listen);
+  // Safari empties the video of a page that's left, so coming back to it starts from the still picture and the saved place.
+  addEventListener("pagehide", () => {
+    if (!ready) return;
+    store.set("time", video.ended ? 0 : time);
+    ready = false;
+    video.pause();
+  });
+  addEventListener("pageshow", (e) => {
+    if (!e.persisted || screen.hidden) return;
+    root.classList.remove("started", "playing", "waiting");
+    root.classList.add("idle");
+    $(".start").hidden = false;
+    cue = -2;
+    video.load();
+    draw();
+  });
+  // The keys work from here on.
+  const focus = () => $(".play").focus({ preventScroll: true });
+  // A finger brings the controls or puts them away, since it can't hover. A mouse plays or stops.
+  if (!native)
+    video.onclick = (e) => {
+      if (e.pointerType === "touch") return root.classList.contains("idle") || video.paused ? awake() : rest();
+      toggle();
+      focus();
+    };
+  $(".start").onclick = () => {
+    video.addEventListener("play", focus, { once: true });
+    play();
+  };
+  $(".play").onclick = toggle;
+  $(".back").onclick = () => go(time - 10);
+  $(".forward").onclick = () => go(time + 10);
+  $(".sound").onclick = () => (video.muted = !video.muted);
+  // Sliding to nothing mutes, and keeps the level from before for when the sound comes back.
+  const volume = $(".volume");
+  let level = 1;
+  volume.oninput = () => {
+    video.muted = volume.value === "0";
+    if (!video.muted) video.volume = volume.value / 100;
+    awake();
+  };
+  volume.onchange = () => {
+    if (video.muted) video.volume = level;
+    else level = video.volume;
+  };
+  const loud = () => {
+    const now = video.muted ? 0 : Math.round(video.volume * 100);
+    root.classList.toggle("muted", !now);
+    volume.value = now;
+    volume.style.setProperty("--level", now / 100);
+    volume.setAttribute("aria-valuetext", now + "%");
+  };
+  video.addEventListener("volumechange", loud);
+
+  const at = (e) => {
+    const r = seek.getBoundingClientRect();
+    return Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1) * end;
+  };
+  const label = (e) => {
+    const t = at(e);
+    const o = seek.querySelector("output");
+    const c =
+      chapters[
+        Math.max(
+          0,
+          chapters.findLastIndex((c) => c.at <= t),
+        )
+      ];
+    o.firstElementChild.textContent = clock(t);
+    o.lastChild.textContent = c[page];
+    const w = seek.clientWidth;
+    const x = (t / end) * w;
+    o.style.transform = `translateX(${Math.min(Math.max(x - o.offsetWidth / 2, 0), w - o.offsetWidth)}px)`;
+  };
+  seek.addEventListener("pointerdown", (e) => {
+    if (e.button) return;
+    seek.setPointerCapture(e.pointerId);
+    seek.classList.add("dragging");
+    dragging = true;
+    time = at(e);
+    draw();
+    label(e);
+  });
+  seek.addEventListener("pointermove", (e) => {
+    label(e);
+    if (!dragging) return;
+    time = at(e);
+    draw();
+    awake();
+  });
+  const drop = (e) => {
+    if (!dragging) return;
+    dragging = false;
+    seek.classList.remove("dragging");
+    go(e.type === "pointerup" ? at(e) : time);
+  };
+  seek.addEventListener("pointerup", drop);
+  seek.addEventListener("pointercancel", drop);
+
+  const picks = root.querySelectorAll(".pick");
+  const slide = () => {
+    for (const pick of picks) {
+      const on = pick.querySelector("[aria-pressed=true], [aria-expanded=true]");
+      if (!on) continue;
+      const box = on.getBoundingClientRect();
+      pick.style.setProperty("--x", box.left - pick.getBoundingClientRect().left + "px");
+      pick.style.setProperty("--w", box.width + "px");
+    }
+  };
+  const menu = $(".say select");
+  const speak = () => {
+    root
+      .querySelectorAll("[data-captions]")
+      .forEach((b) => b.setAttribute("aria-pressed", b.dataset.captions === captions));
+    menu.value = captions;
+    root.querySelectorAll("[data-word]").forEach((b) => b.classList.toggle("on", b.dataset.word === captions));
+    if (captions !== "off") sub.lang = captions;
+    const lang = spoken();
+    const show = () => {
+      write();
+      cue = -2;
+      draw();
+    };
+    show();
+    read(lang).then(() => lang === spoken() && show());
+    hand();
+  };
+  const choose = (name) => {
+    if (name === captions) return;
+    captions = name;
+    store.set("captions-" + page, captions);
+    speak();
+    slide();
+    requestAnimationFrame(() => reveal(current()));
+  };
+  root.querySelectorAll("[data-captions]").forEach((b) => {
+    b.onclick = () => choose(b.dataset.captions);
+  });
+  addEventListener("keydown", () => root.classList.add("keys"), true);
+  addEventListener("pointerdown", () => root.classList.remove("keys"), true);
+  menu.onchange = () => choose(menu.value);
+  const buttons = [...root.querySelectorAll("[data-panel]")];
+  const open = (name) => {
+    shown = name;
+    buttons.forEach((b) => b.setAttribute("aria-expanded", b.dataset.panel === name));
+    slide();
+    // The mark in the pill appears in its place, and glides only from one panel to the other.
+    void root.offsetWidth;
+    root.classList.toggle("open", !!name);
+    // A closing panel keeps its contents while it fades.
+    opener.setAttribute("aria-expanded", !!name);
+    if (!name) return;
+    latest = name;
+    for (const key in panel) panel[key].hidden = key !== name;
+    write();
+    follow = true;
+    $(".now-button").classList.add("off");
+    const box = panel[name];
+    const el = current();
+    if (el) box.scrollTop += el.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight * 0.36;
+  };
+  // On a wide page one button among the video's controls opens and closes the panel beside it.
+  const opener = $(".opener");
+  const wide = () => getComputedStyle(root).display === "grid";
+  let latest = "chapters";
+  const move = (el) => el.focus({ preventScroll: true });
+  const shut = () => {
+    const button = buttons.find((b) => b.dataset.panel === shown);
+    open("");
+    move(wide() ? opener : button);
+  };
+  buttons.forEach((b) => {
+    b.onclick = () => (b.dataset.panel === shown ? shut() : open(b.dataset.panel));
+  });
+  $(".fold").onclick = shut;
+  opener.onclick = () => {
+    if (shown) return shut();
+    open(latest);
+    move(opener);
+  };
+  root.addEventListener("keydown", (e) => e.key === "Escape" && shown && !document.fullscreenElement && shut());
+  // Scrolling by hand stops the panel from following, until the button brings it back.
+  for (const box of Object.values(panel))
+    for (const e of ["wheel", "touchmove"])
+      box.addEventListener(
+        e,
+        () => {
+          if (shown !== "transcript" || !root.classList.contains("started")) return;
+          follow = false;
+          $(".now-button").classList.remove("off");
+          draw();
+        },
+        { passive: true },
+      );
+  $(".now-button").onclick = () => {
+    follow = true;
+    $(".now-button").classList.add("off");
+    draw();
+    reveal(current());
+  };
+
+  // Next to the browser's own controls, and wherever only the video is visible, the browser draws the subtitles. Otherwise
+  // the page does, and the browser follows its own copy without showing it.
+  const tracks = [...video.textTracks];
+  const alone = () =>
+    native || document.fullscreenElement === video || (video.webkitPresentationMode ?? "inline") !== "inline";
+  const hand = () => {
+    const on = alone() ? "showing" : "hidden";
+    for (const t of tracks) {
+      const mode = t.language === captions ? on : "disabled";
+      if (t.mode !== mode) t.mode = mode;
+    }
+  };
+  // Safari may turn on a track in the phone's language by itself, unless the page has set that track before.
+  for (const t of tracks) t.mode = "hidden";
+  // Someone chose a language in the browser's own menu.
+  video.textTracks.addEventListener("change", () => {
+    if (!root.classList.contains("started")) return hand();
+    const on = tracks.find((t) => t.mode === "showing" && t.language !== captions);
+    if (on) choose(on.language);
+    else if (tracks.every((t) => t.mode === "disabled")) choose("off");
+    else hand();
+  });
+  for (const e of ["webkitpresentationmodechanged", "loadedmetadata"]) video.addEventListener(e, hand);
+  document.addEventListener("fullscreenchange", hand);
+
+  // The controls go after a moment, unless the video is paused or they are in use. Before the video starts, they are
+  // there while the mouse is over the still picture.
+  let timer;
+  let finger = false;
+  const controls = $(".controls");
+  const started = () => root.classList.contains("started");
+  const used = () =>
+    dragging ||
+    (!finger && (started() ? controls : screen).matches(":hover")) ||
+    controls.querySelector(started() ? ":focus-visible:not(.play)" : ":focus-visible");
+  const rest = () => {
+    clearTimeout(timer);
+    if (video.paused && started()) return;
+    if (used()) awake();
+    else root.classList.add("idle");
+  };
+  const awake = () => {
+    root.classList.remove("idle");
+    clearTimeout(timer);
+    timer = setTimeout(rest, 2600);
+  };
+
+  const whole = () => document.fullscreenElement === screen;
+  const enlarge = () =>
+    whole() ? document.exitFullscreen() : screen.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
+  $(".whole").onclick = enlarge;
+  document.addEventListener("fullscreenchange", () => {
+    root.classList.toggle("big", whole());
+    const b = $(".whole");
+    b.setAttribute("aria-label", whole() ? b.dataset.out : b.dataset.in);
+    awake();
+    requestAnimationFrame(slide);
+  });
+  for (const e of ["pointerdown", "pointermove"])
+    screen.addEventListener(
+      e,
+      ({ type, pointerType }) => {
+        finger = pointerType === "touch";
+        if (!finger || (type === "pointerdown" && !root.classList.contains("idle"))) awake();
+      },
+      true,
+    );
+  screen.addEventListener("pointerleave", (e) => {
+    if (e.pointerType !== "mouse") return;
+    clearTimeout(timer);
+    timer = setTimeout(rest, 500);
+  });
+  screen.addEventListener("focusin", awake);
+
+  root.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (screen.contains(e.target)) awake();
+    const k = e.key.toLowerCase();
+    if (native || frame || (e.target === volume && k.startsWith("arrow"))) return;
+    if (e.target === seek && k === "home") go(0);
+    else if (e.target === seek && k === "end") go(end);
+    else if (k === " " && !e.target.closest("button")) toggle();
+    else if (k === "k") toggle();
+    else if (k === "f") enlarge();
+    else if (k === "m") $(".sound").click();
+    else if (k === "arrowleft") go(time - 5);
+    else if (k === "arrowright") go(time + 5);
+    else return;
+    e.preventDefault();
+  });
+
+  new ResizeObserver(slide).observe(root);
+  $(".time span").textContent = " / " + clock(Math.round(end));
+  seek.setAttribute("aria-valuemin", 0);
+  seek.setAttribute("aria-valuemax", end);
+  root.classList.add("on", "idle", native ? "native" : "beside");
+  video.controls = native;
+  speak();
+  slide();
+  loud();
+  requestAnimationFrame(() => picks.forEach((pick) => pick.classList.add("ready")));
+  // What a phone shows on its lock screen.
+  if ("mediaSession" in navigator)
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: root.getAttribute("aria-label"),
+      artwork: [{ src: video.poster, sizes: "640x480", type: "image/webp" }],
+    });
+}

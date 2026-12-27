@@ -1,0 +1,171 @@
+{%- assign film = site.data.interview -%}
+{%- assign title = film.title[include.lang] -%}
+{%- if include.lang == "ru" -%}
+  {%- assign other = "en" -%}
+  {%- assign play = "Смотреть" -%}
+  {%- assign pause = "Смотреть или остановить" -%}
+  {%- assign back = "Назад на 10 секунд" -%}
+  {%- assign forward = "Вперёд на 10 секунд" -%}
+  {%- assign sound = "Включить или выключить звук" -%}
+  {%- assign volume = "Громкость" -%}
+  {%- assign large = "На весь экран" -%}
+  {%- assign small = "Выйти из полноэкранного режима" -%}
+  {%- assign subtitles = "Субтитры" -%}
+  {%- assign en = "Английские" -%}
+  {%- assign ru = "Русские" -%}
+  {%- assign off = "Без них" -%}
+  {%- assign chapters = "Главы" -%}
+  {%- assign transcript = "Расшифровка" -%}
+  {%- assign both = "Главы и расшифровка" -%}
+  {%- assign now = "К текущему месту" -%}
+  {%- assign position = "Место в интервью" -%}
+  {%- assign close = "Закрыть" -%}
+  {%- assign told = "Теперь видео идёт с YouTube." -%}
+{%- else -%}
+  {%- assign other = "ru" -%}
+  {%- assign play = "Play" -%}
+  {%- assign pause = "Play or pause" -%}
+  {%- assign back = "Back 10 seconds" -%}
+  {%- assign forward = "Forward 10 seconds" -%}
+  {%- assign sound = "Sound on or off" -%}
+  {%- assign volume = "Volume" -%}
+  {%- assign large = "Full screen" -%}
+  {%- assign small = "Leave full screen" -%}
+  {%- assign subtitles = "Subtitles" -%}
+  {%- assign en = "English" -%}
+  {%- assign ru = "Russian" -%}
+  {%- assign off = "Off" -%}
+  {%- assign chapters = "Chapters" -%}
+  {%- assign transcript = "Transcript" -%}
+  {%- assign both = "Chapters and transcript" -%}
+  {%- assign now = "Back to now" -%}
+  {%- assign position = "Position in the interview" -%}
+  {%- assign close = "Close" -%}
+  {%- assign told = "The video now plays from YouTube." -%}
+{%- endif -%}
+{%- assign panels = "chapters,transcript" | split: "," -%}
+{%- assign languages = include.lang | append: "," | append: other | split: "," -%}
+{%- capture mark -%}
+  <svg viewBox="0 0 24 24" aria-hidden="true" class="spoken"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M7 11.5h3M13 11.5h4M7 15h5M15 15h2" /></svg>
+{%- endcapture -%}
+<section class="watch" aria-label="{{ title }}">
+  <div class="stage">
+    <div class="screen">
+      <video
+        src="{{ film.video }}"
+        poster="{{ film.picture }}"
+        controls
+        playsinline
+        preload="none"
+        aria-label="{{ title }}"
+      >
+        {% for l in languages %}<track
+          kind="subtitles"
+          srclang="{{ l }}"
+          label="{% if l == 'en' %}English{% else %}Русские{% endif %}"
+          src="/documents/grandpa/subtitles-{{ l }}.vtt"
+        />{% endfor %}
+      </video>
+      <p class="sub" aria-hidden="true"><span hidden></span></p>
+      <p class="title" aria-hidden="true">{{ title }}</p>
+      <button class="start" type="button" aria-label="{{ play }}">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M8 5v14l11.4-7z" /></svg></span>
+      </button>
+      <div class="controls">
+        <div class="seek" role="slider" tabindex="0" aria-label="{{ position }}">
+          <b></b><output aria-hidden="true"><span></span>·</output>
+        </div>
+        <div class="row">
+          <button class="icon play" type="button" aria-label="{{ pause }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="if-paused"><path class="solid" d="M7.5 5.2v13.6L18.6 12z" /></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="if-playing"><path class="solid" d="M7.2 5.5h2.6v13H7.2zM14.2 5.5h2.6v13h-2.6z" /></svg>
+          </button>
+          <button class="icon back" type="button" aria-label="{{ back }}">
+            <svg viewBox="0 0.7 24 24" aria-hidden="true">
+              <path d="M5.1 9.2A7.8 7.8 0 1 1 4.2 12.8M4.6 4.8v4.6h4.6" />
+              <path
+                d="M9.9 10.6v4.8M9.9 10.6l-1.3.9M14 10.5c1 0 1.6.9 1.6 2.5s-.6 2.5-1.6 2.5-1.6-.9-1.6-2.5.6-2.5 1.6-2.5"
+                stroke-width="1.3"
+              />
+            </svg>
+          </button>
+          <button class="icon forward" type="button" aria-label="{{ forward }}">
+            <svg viewBox="0 0.7 24 24" aria-hidden="true">
+              <path d="M18.9 9.2A7.8 7.8 0 1 0 19.8 12.8M19.4 4.8v4.6h-4.6" />
+              <path
+                d="M9.9 10.6v4.8M9.9 10.6l-1.3.9M14 10.5c1 0 1.6.9 1.6 2.5s-.6 2.5-1.6 2.5-1.6-.9-1.6-2.5.6-2.5 1.6-2.5"
+                stroke-width="1.3"
+              />
+            </svg>
+          </button>
+          <div class="loud">
+            <button class="icon sound" type="button" aria-label="{{ sound }}">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="if-sound"><path d="M4 9.6v4.8h3.2L11.5 18V6L7.2 9.6zM15 9.4a4 4 0 0 1 0 5.2M17.6 7a7.4 7.4 0 0 1 0 10" /></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="if-muted"><path d="M4 9.6v4.8h3.2L11.5 18V6L7.2 9.6zM15.4 9.8l4.6 4.6M20 9.8l-4.6 4.6" /></svg>
+            </button>
+            <div><input class="volume" type="range" min="0" max="100" step="5" value="100" aria-label="{{ volume }}" /></div>
+          </div>
+          <div class="time"><b></b><span></span></div>
+          <div class="gap"></div>
+          <button class="opener" type="button" aria-label="{{ both }}" aria-expanded="false" aria-controls="chapters transcript">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9" /></svg><span>{{ chapters }}</span>
+          </button>
+          <div class="speak">
+            <div class="pick" role="group" aria-label="{{ subtitles }}" title="{{ subtitles }}">
+              <i></i>
+              {{ mark }}
+              {% for l in languages %}<button type="button" data-captions="{{ l }}" aria-pressed="false"><span>{% if l == "en" %}{{ en }}{% else %}{{ ru }}{% endif %}</span></button>{% endfor %}
+              <button type="button" data-captions="off" aria-pressed="false"><span>{{ off }}</span></button>
+            </div>
+          </div>
+          <button class="icon whole" type="button" aria-label="{{ large }}" data-in="{{ large }}" data-out="{{ small }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="if-small"><path d="M9 4.5H4.5V9M15 4.5h4.5V9M9 19.5H4.5V15M15 19.5h4.5V15" /></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="if-big"><path d="M4.5 9H9V4.5M19.5 9H15V4.5M4.5 15H9v4.5M19.5 15H15v4.5" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tools">
+    <div class="say">
+      {{ mark }}
+      <span aria-hidden="true">{% for l in languages %}<b data-word="{{ l }}">{% if l == "en" %}{{ en }}{% else %}{{ ru }}{% endif %}</b>{% endfor %}<b data-word="off">{{ off }}</b></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9.5 5 5 5-5" /></svg>
+      <select aria-label="{{ subtitles }}">
+        <optgroup label="{{ subtitles }}">
+          {% for l in languages %}<option value="{{ l }}">{% if l == "en" %}{{ en }}{% else %}{{ ru }}{% endif %}</option>{% endfor %}
+          <option value="off">{{ off }}</option>
+        </optgroup>
+      </select>
+    </div>
+    <div class="pick">
+      <i></i>
+      {% for name in panels %}<button type="button" data-panel="{{ name }}" aria-expanded="false" aria-controls="{{ name }}"><span>{% if name == "chapters" %}{{ chapters }}{% else %}{{ transcript }}{% endif %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" /></svg></span></button>{% endfor %}
+    </div>
+    <button class="icon fold" type="button" aria-label="{{ close }}">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.5 5-5 5 5 5" /></svg>
+    </button>
+  </div>
+  <div class="side">
+    <div class="panel" id="chapters" role="region" aria-label="{{ chapters }}" hidden><ol></ol></div>
+    <div class="panel" id="transcript" role="region" aria-label="{{ transcript }}" hidden><div class="lines"></div></div>
+    <button class="now-button off" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6.5 13.5 12 19l5.5-5.5" /></svg><span>{{ now }}</span>
+    </button>
+  </div>
+  <p class="told" role="status" data-text="{{ told }}"></p>
+  <div class="under">
+    <div>{{ include.note }}</div>
+  </div>
+</section>
+<script>
+  const interview = {{ film | jsonify }};
+  {% include vili-player.js %}
+</script>
+<script>
+  (function () {
+    var root = document.querySelector(".watch");
+    var tracks = root.querySelector("video").textTracks;
+    if (!/\bon\b/.test(root.className) && tracks && tracks[0]) tracks[0].mode = "showing";
+  })();
+</script>

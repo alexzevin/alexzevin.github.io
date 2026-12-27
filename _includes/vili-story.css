@@ -90,10 +90,6 @@ main > .note + .note {
   max-width: 660px;
   margin: 48px auto;
 }
-.video {
-  max-width: 720px;
-  margin: 0 auto;
-}
 iframe {
   aspect-ratio: 4 / 3;
   background: #000;

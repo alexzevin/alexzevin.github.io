@@ -45,6 +45,7 @@ redirect_from:
     </script>
     <style>
       {% include vili-story.css %}
+      {% include vili-player.css %}
       {% include story-header.css %}
       {% include accessibility.css %}
       {% include page-crossing.css %}
@@ -74,27 +75,21 @@ redirect_from:
         </p>
       </div>
 
-      <div class="video">
-        <iframe
-          src="https://www.youtube-nocookie.com/embed/_tdn7-uz-d0?rel=0&amp;cc_load_policy=1&amp;cc_lang_pref=en"
-          title="Vili Zevin’s testimony, 1995"
-          width="720"
-          height="540"
-          allow="encrypted-media; picture-in-picture; fullscreen"
-          referrerpolicy="strict-origin-when-cross-origin"
-        ></iframe>
+      {% capture note %}
         <p class="note">
-          Recorded in Ashkelon, Israel, on December 21, 1995.
-          <a
-            href="https://www.youtube.com/watch?v=_tdn7-uz-d0"
-            target="_blank"
-            rel="noopener"
-            aria-label="Watch on YouTube (opens in a new tab)"
-            >Watch on YouTube</a
-          >
-          or <a href="/dedushka-vili/subtitles/">read about the subtitles</a>.
+          Recorded in Ashkelon, Israel, on December&nbsp;21,&nbsp;1995.
+          <span class="tube">
+            <a
+              href="https://www.youtube.com/watch?v=_tdn7-uz-d0"
+              target="_blank"
+              rel="noopener"
+              aria-label="Watch on YouTube (opens in a new tab)"
+              >Watch on YouTube</a
+            >.
+          </span>
         </p>
-      </div>
+      {% endcapture %}
+      {% include vili-player.html lang="en" note=note %}
 
       <div class="story">
         <figure class="aside">
