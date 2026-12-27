@@ -55,7 +55,8 @@
       {% include page-crossing.css %}
     </style>
     <script type="application/json" id="routes">{{ site.data.routes | jsonify }}</script>
-    <script type="module" src="/assets/contact.js"></script>
+    {% comment %} An address that opens a card waits for it, so the page never shows without it first. {% endcomment %}
+    <script type="module" src="/assets/contact.js"{% if page.url != "/" %} blocking="render"{% endif %}></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
