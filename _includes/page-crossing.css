@@ -15,6 +15,29 @@ html.crossing::view-transition-new(root) {
     navigation: none;
   }
 }
+/* Only iPhones and iPads support this property. There, content behind Safari's toolbars vanishes during a transition
+   between pages (WebKit bugs 330927 and 336126), so the new page fades in by itself instead. */
+@supports (-webkit-touch-callout: none) {
+  @view-transition {
+    navigation: none;
+  }
+  .drawing {
+    --arrival: paused;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-arriving]:not(.reduce-motion) :is(main, dialog),
+    html:is([data-arriving="person"], [data-arriving="site"]):not(.reduce-motion) header > :not(.bar, .stories),
+    html[data-arriving="site"]:not(.reduce-motion) .bar {
+      animation: arrive 0.3s ease backwards var(--arrival, running);
+    }
+  }
+}
+/* Not quite 0, so Safari draws the page before it shows. */
+@keyframes arrive {
+  from {
+    opacity: 0.01;
+  }
+}
 .reduce-motion::view-transition-group(*),
 html.reduce-motion::view-transition-old(*),
 html.reduce-motion::view-transition-new(*) {

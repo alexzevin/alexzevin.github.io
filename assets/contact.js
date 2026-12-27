@@ -92,20 +92,7 @@ function expandCard(card, origin) {
     0,
     easing,
   );
-  animate(
-    card,
-    [
-      { borderRadius: "50%", backgroundColor: "#ffffff14", boxShadow: "inset 0 0 0 5px white" },
-      {
-        borderRadius: "21px",
-        backgroundColor: getComputedStyle(card).backgroundColor,
-        boxShadow: "inset 0 0 0 0 transparent",
-      },
-    ],
-    110,
-    0,
-    easing,
-  );
+  animate(card, [{ borderRadius: "50%" }, { borderRadius: "21px" }], 110, 0, easing);
   for (const child of card.children) animate(child, [{ opacity: 0 }, { opacity: 1 }], 100, 30);
 }
 
@@ -390,18 +377,10 @@ function partTransform(trigger, index) {
 function dealCards(trigger) {
   const width = projects.querySelector(".cards").offsetWidth;
   stackCards().forEach((card, i) => {
-    const { transform, backgroundColor } = getComputedStyle(card);
+    const { transform } = getComputedStyle(card);
     const start = partTransform(trigger, i);
     if (i === 0) {
       animate(card, [{ transform: start }, { transform: "none" }], 400, 0, "cubic-bezier(.28,.05,.14,1)");
-      animate(
-        card,
-        [
-          { backgroundColor: "#ffffff14", boxShadow: "inset 0 0 0 28px white" },
-          { backgroundColor, boxShadow: "inset 0 0 0 0 white" },
-        ],
-        150,
-      );
     } else {
       const scale = new DOMMatrix(transform).a;
       animate(
@@ -419,14 +398,13 @@ function dealCards(trigger) {
         0,
         "linear",
       );
-      animate(card, [{ backgroundColor: "white" }, { backgroundColor }], 300, 60);
     }
     animate(card.querySelector(i ? ".strip" : ".face"), [{ opacity: 0 }, { opacity: 1 }], i ? 220 : 150, i ? 400 : 70);
   });
   // With two cards, the icon's top edge slides in behind the second one.
   const spare = projects.querySelector(".spare");
   if (stackCards().length === 2) {
-    const { transform, backgroundColor } = getComputedStyle(spare);
+    const { transform } = getComputedStyle(spare);
     const scale = new DOMMatrix(transform).a;
     animate(
       spare,
@@ -434,17 +412,15 @@ function dealCards(trigger) {
         {
           visibility: "visible",
           transform: partTransform(trigger, 2),
-          backgroundColor: "white",
           easing: "cubic-bezier(.28,.05,.14,1)",
         },
         {
           visibility: "visible",
           transform: `translate(${((1 - scale) * width) / 2}px,-16px) scale(${scale})`,
-          backgroundColor,
           offset: 0.46,
           easing: "cubic-bezier(.2,.9,.25,1.12)",
         },
-        { visibility: "visible", transform, backgroundColor },
+        { visibility: "visible", transform },
       ],
       860,
       0,
@@ -455,7 +431,6 @@ function dealCards(trigger) {
 }
 function gatherCards(trigger, from) {
   stackCards().forEach((card, i) => {
-    const { backgroundColor } = getComputedStyle(card);
     animate(
       card,
       [{ transform: from[i] }, { transform: partTransform(trigger, i) }],
@@ -463,23 +438,12 @@ function gatherCards(trigger, from) {
       0,
       "cubic-bezier(.5,.01,.2,1)",
     );
-    animate(
-      card,
-      [
-        { backgroundColor, opacity: 1 },
-        { backgroundColor, opacity: 1, offset: 0.45 },
-        { backgroundColor: "white", opacity: 1, offset: 0.75 },
-        { backgroundColor: "white", opacity: 0 },
-      ],
-      320,
-      0,
-      "linear",
-    );
+    animate(card, [{ opacity: 1 }, { opacity: 1, offset: 0.75 }, { opacity: 0 }], 320, 0, "linear");
     animate(card.querySelector(i ? ".strip" : ".face"), [{ opacity: 1 }, { opacity: 0 }], 170, 0, "linear");
   });
   if (from.length === 2) {
     const spare = projects.querySelector(".spare");
-    const { transform, backgroundColor } = getComputedStyle(spare);
+    const { transform } = getComputedStyle(spare);
     animate(
       spare,
       [
@@ -490,17 +454,7 @@ function gatherCards(trigger, from) {
       0,
       "cubic-bezier(.5,.01,.2,1)",
     );
-    animate(
-      spare,
-      [
-        { backgroundColor, opacity: 1 },
-        { backgroundColor: "white", opacity: 1, offset: 0.75 },
-        { backgroundColor: "white", opacity: 0 },
-      ],
-      320,
-      0,
-      "linear",
-    );
+    animate(spare, [{ opacity: 1 }, { opacity: 1, offset: 0.75 }, { opacity: 0 }], 320, 0, "linear");
   }
   animate(projects.querySelector(".close"), [{ opacity: 1 }, { opacity: 0 }], 120, 0, "linear");
 }

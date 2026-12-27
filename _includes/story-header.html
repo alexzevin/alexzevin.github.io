@@ -3,11 +3,11 @@
 {% assign text = site.data.stories[lang] %}
 {% for item in site.data.stories.people %}{% if page.url contains item.path %}{% assign person = item %}{% endif %}{% endfor %}
 {% assign about = person[lang] %}{% assign start = person.path | append: root %}{% assign russian = person.path | append: "ru/" %}
-{% capture sections %}{% for section in person.sections %}{% assign url = start | append: section %}<a href="{{ url }}"{% if url == page.url %} aria-current="page"{% endif %}>{{ about.sections[forloop.index0] }}</a>{% endfor %}{% endcapture %}
+{% capture sections %}{% for section in person.sections %}{% assign url = start | append: section %}<a href="{{ url }}"{% if url == page.url %} aria-current="page"{% endif %}><i class="pill"></i><span>{{ about.sections[forloop.index0] }}</span></a>{% endfor %}{% endcapture %}
 <header>
   <div class="bar">
     <a class="home-link" href="/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 10H3.5M9 4.5 3.5 10 9 15.5" /></svg><span>{{ text.home }}</span></a>
-    {% if person.sections %}<nav class="again" aria-label="{{ about.label }}"><div class="tabs">{{ sections }}</div></nav>{% endif %}
+    {% if person.sections %}<nav class="again" aria-label="{{ about.label }}"><div class="tabs"><i class="pill"></i>{{ sections }}</div></nav>{% endif %}
     <button class="stories-button" type="button" popovertarget="stories"><span>{{ text.title }}</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" /></svg></button>
     <span class="lang">{% if lang == "en" %}<span aria-current="true">EN</span><span aria-hidden="true">/</span><a lang="ru" hreflang="ru" href="{{ page.url | replace_first: person.path, russian }}" aria-label="RU, Русский">RU</a>{% else %}<a lang="en" hreflang="en" href="{{ page.url | replace: "/ru/", "/" }}" aria-label="EN, English">EN</a><span aria-hidden="true">/</span><span aria-current="true">RU</span>{% endif %}</span>
   </div>
@@ -27,5 +27,5 @@
   <p class="story-title">{{ about.heading }}</p>
   <h1><a href="{{ start }}">{{ about.who }}</a></h1>
   <p class="dates">{{ about.line }}</p>
-  {% if person.sections %}<nav class="sections" aria-label="{{ about.label }}"><div class="tabs">{{ sections }}</div></nav>{% endif %}
+  {% if person.sections %}<nav class="sections" aria-label="{{ about.label }}"><div class="tabs"><i class="pill"></i>{{ sections }}</div></nav>{% endif %}
 </header>

@@ -1,15 +1,22 @@
 // Pages of this site dissolve into each other, so the entrance is only for people arriving from elsewhere.
 if (document.referrer.startsWith(location.origin + "/")) document.documentElement.classList.add("between");
 // Wait for the place a link points to, so a long page doesn't show its top first and then jump.
-const waitFor = (place) => {
+const waitFor = (place, limit) => {
   const link = document.createElement("link");
   link.rel = "expect";
   link.blocking = "render";
   link.href = place;
   document.head.append(link);
+  if (limit) setTimeout(() => link.remove(), limit);
 };
 if (location.hash) waitFor(location.hash);
 {% include page-crossing.js %}
+// Between pages of this site, wait for the whole page, but not for long.
+if (cameFrom) waitFor("#motion-settings", 800);
+addEventListener("load", () => setTimeout(() => loadAhead(document.querySelectorAll(".entry, .sections a")), 500));
+// Closed transcripts slow Safari down while a page appears, so they join it a little later.
+document.documentElement.classList.add("appearing");
+addEventListener("load", () => setTimeout(() => document.documentElement.classList.remove("appearing"), 900));
 // Tell the next page where the tabs were, so it knows whether the highlight can slide or should fade in.
 const root = document.documentElement;
 const menuTop = () => document.querySelector(".sections")?.getBoundingClientRect().top ?? 0;
@@ -57,16 +64,17 @@ addEventListener("DOMContentLoaded", () => {
   const sections = document.querySelector(".sections");
   if (!sections) return;
   watch(sections, "gone", 20);
-  // On small screens the bar makes room bit by bit, and is ready just before the tabs reach it.
+  // On small screens the bar makes room bit by bit, and is ready just before the tabs reach it. With reduced motion it does
+  // so at once, and browsers that can tie animations to scrolling need no help.
   const start = 112;
   const ready = 36;
-  let pin = 0;
+  const playsItself = CSS.supports("timeline-scope: --into-bar");
   const follow = () => {
+    const calm = root.classList.contains("reduce-motion");
+    if (playsItself && !calm) return root.classList.remove("docked");
     const left = sections.getBoundingClientRect().top - parseFloat(getComputedStyle(sections).top);
-    let next = Math.min(Math.max((start - left) / (start - ready), 0), 1) || 0;
-    if (root.classList.contains("reduce-motion")) next = Math.round(next);
-    if (next === pin) return;
-    pin = next;
+    const pin = Math.min(Math.max((start - left) / (start - ready), 0), 1) || 0;
+    root.classList.toggle("docked", calm && pin >= 0.5);
     for (const part of [bar, sections]) part.style.setProperty("--pin", pin);
   };
   root.classList.add("follow");
