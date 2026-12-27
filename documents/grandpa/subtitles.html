@@ -67,15 +67,15 @@ redirect_from:
       <dl class="stats">
         <div>
           <dt>Subtitles</dt>
-          <dd>1,111</dd>
+          <dd>1,142</dd>
         </div>
         <div>
           <dt>Russian words</dt>
-          <dd>9,343</dd>
+          <dd>9,424</dd>
         </div>
         <div>
           <dt>English words</dt>
-          <dd>10,917</dd>
+          <dd>10,978</dd>
         </div>
         <div>
           <dt>Video</dt>
@@ -85,9 +85,9 @@ redirect_from:
       <div class="dia">
         <svg
           class="long"
-          viewBox="0 0 880 298"
+          viewBox="0 0 880 322"
           role="img"
-          aria-label="Data flow: three MP4 files are segmented, transcribed by Whisper large-v3 and GigaAM-v3, reconciled into one Russian text and translated into English by Claude Opus 5.6. The Russian text is aligned to the GigaAM-v3 word timestamps, which sets the timing of the Russian and English SRT files."
+          aria-label="Data flow: three MP4 files are segmented, transcribed by Whisper large-v3 and GigaAM-v3, reconciled into one Russian text and translated into English by Claude Opus 5.6. The Russian text is aligned to the GigaAM-v3 word timestamps, which sets the timing of the subtitles. GPT-6.3 Astra and Claude Opus 5.6 review them before the Russian and English SRT files are written."
         >
           <defs>
             <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
@@ -112,34 +112,38 @@ redirect_from:
           <rect x="733" y="52" width="146" height="54" rx="4" class="m" />
           <text x="806" y="75">Translation</text>
           <text class="d" x="806" y="93">Claude Opus 5.6</text>
-          <rect x="367" y="242" width="146" height="54" rx="4" />
-          <text x="440" y="265">Alignment</text>
-          <text class="d" x="440" y="283">Needleman–Wunsch</text>
-          <rect x="550" y="242" width="146" height="54" rx="4" />
-          <text x="623" y="265">Cue timing</text>
-          <text class="d" x="623" y="283">Shared by both files</text>
-          <rect x="733" y="242" width="146" height="54" rx="4" />
-          <text x="806" y="265">Output</text>
-          <text class="d" x="806" y="283">.ru.srt, .en.srt</text>
+          <rect x="184" y="266" width="146" height="54" rx="4" />
+          <text x="257" y="289">Alignment</text>
+          <text class="d" x="257" y="307">Needleman–Wunsch</text>
+          <rect x="367" y="266" width="146" height="54" rx="4" />
+          <text x="440" y="289">Cue timing</text>
+          <text class="d" x="440" y="307">Shared by both files</text>
+          <rect x="550" y="266" width="146" height="54" rx="4" class="m" />
+          <text x="623" y="289">Review</text>
+          <text class="d" x="623" y="307">GPT-6.3 Astra, Claude</text>
+          <rect x="733" y="266" width="146" height="54" rx="4" />
+          <text x="806" y="289">Output</text>
+          <text class="d" x="806" y="307">.ru.srt, .en.srt</text>
           <path d="M147 79H183" marker-end="url(#a)" />
           <path d="M330 79H348V28H366" marker-end="url(#a)" />
           <path d="M330 79H348V130H366" marker-end="url(#a)" />
           <path d="M513 28H531V72H549" marker-end="url(#a)" />
           <path d="M513 130H531V86H549" marker-end="url(#a)" />
           <path d="M696 79H732" marker-end="url(#a)" />
-          <path d="M600 106V196H480V241" marker-end="url(#a)" />
-          <path d="M806 106V196H646V241" marker-end="url(#a)" />
-          <path d="M513 269H549" marker-end="url(#a)" />
-          <path d="M696 269H732" marker-end="url(#a)" />
-          <path d="M400 157V241" marker-end="url(#a)" class="ts" />
-          <text class="d l" x="296" y="204">Word timestamps</text>
-          <text class="d l" x="519" y="188">Russian</text>
-          <text class="d l" x="705" y="188">English</text></svg
+          <path d="M600 106V210H290V265" marker-end="url(#a)" />
+          <path d="M806 106V238H440V265" marker-end="url(#a)" />
+          <path d="M330 293H366" marker-end="url(#a)" />
+          <path d="M513 293H549" marker-end="url(#a)" />
+          <path d="M696 293H732" marker-end="url(#a)" />
+          <path d="M400 157V182H224V265" marker-end="url(#a)" class="ts" />
+          <text class="d l" x="232" y="175">Word timestamps</text>
+          <text class="d l" x="519" y="203">Russian</text>
+          <text class="d l" x="519" y="231">English</text></svg
         ><svg
           class="tall"
-          viewBox="0 0 346 660"
+          viewBox="0 0 346 743"
           role="img"
-          aria-label="Data flow: three MP4 files are segmented, transcribed by Whisper large-v3 and GigaAM-v3, reconciled into one Russian text and translated into English by Claude Opus 5.6. The Russian text is aligned to the GigaAM-v3 word timestamps, which sets the timing of the Russian and English SRT files."
+          aria-label="Data flow: three MP4 files are segmented, transcribed by Whisper large-v3 and GigaAM-v3, reconciled into one Russian text and translated into English by Claude Opus 5.6. The Russian text is aligned to the GigaAM-v3 word timestamps, which sets the timing of the subtitles. GPT-6.3 Astra and Claude Opus 5.6 review them before the Russian and English SRT files are written."
         >
           <defs>
             <marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
@@ -170,9 +174,12 @@ redirect_from:
           <rect x="1" y="521" width="300" height="54" rx="4" />
           <text x="151" y="544">Cue timing</text>
           <text class="d" x="151" y="562">Shared by both files</text>
-          <rect x="1" y="604" width="300" height="54" rx="4" />
-          <text x="151" y="627">Output</text>
-          <text class="d" x="151" y="645">.ru.srt, .en.srt</text>
+          <rect x="1" y="604" width="300" height="54" rx="4" class="m" />
+          <text x="151" y="627">Review</text>
+          <text class="d" x="151" y="645">GPT-6.3 Astra, Claude Opus 5.6</text>
+          <rect x="1" y="687" width="300" height="54" rx="4" />
+          <text x="151" y="710">Output</text>
+          <text class="d" x="151" y="728">.ru.srt, .en.srt</text>
           <path d="M151 55V83" marker-end="url(#b)" />
           <path d="M151 138V158H72V177" marker-end="url(#b)" />
           <path d="M151 138V158H230V177" marker-end="url(#b)" />
@@ -182,6 +189,7 @@ redirect_from:
           <path d="M151 409V437" marker-end="url(#b)" />
           <path d="M151 492V520" marker-end="url(#b)" />
           <path d="M151 575V603" marker-end="url(#b)" />
+          <path d="M151 658V686" marker-end="url(#b)" />
           <path d="M301 205H324V465H302" marker-end="url(#b)" class="ts" />
           <text class="d" transform="translate(340 335) rotate(-90)">Word timestamps</text>
         </svg>
@@ -331,7 +339,7 @@ redirect_from:
         <div>
           <p>
             Claude Opus 5.6 translated the reconciled Russian with the full transcript of each tape in context.
-            False starts were removed, slips of the tongue were kept, and added glosses are in square brackets.
+            Most false starts were removed, slips of the tongue were kept, and added glosses are in square brackets.
           </p>
         </div>
       </section>
@@ -366,19 +374,19 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               </tr>
               <tr>
                 <th scope="row">End</th>
-                <td>Last word + 350 ms, extended toward 16 characters per second</td>
+                <td>Last word + 350 ms, extended toward 16 characters per second, and up to 0.5 s more where there is room</td>
               </tr>
               <tr>
                 <th scope="row">Minimum duration</th>
-                <td>1.2 s</td>
+                <td>1.17 s</td>
               </tr>
               <tr>
                 <th scope="row">Minimum gap</th>
-                <td>50 ms</td>
+                <td>80 ms, two video frames</td>
               </tr>
               <tr>
                 <th scope="row">Fast cues</th>
-                <td>Borrow spare time from neighboring cues, 3 passes</td>
+                <td>Borrow spare time from neighboring cues, 3 passes. English still over 20 characters per second was shortened or retimed</td>
               </tr>
               <tr>
                 <th scope="row">Line breaks</th>
@@ -389,6 +397,39 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               </tr>
             </tbody>
           </table>
+        </div>
+      </section>
+      <section class="spec">
+        <h2 id="review">Review</h2>
+        <div>
+          <p>
+            GPT-6.3 Astra, a model from OpenAI, went through the audio in consecutive windows, transcribed selected passages again and compared them with the subtitles. It did not run a separate speech recognition model. It suggested 289 changes, counting Russian and English separately.
+          </p>
+          <p>
+            Claude Opus 5.6 checked each suggestion against new full transcripts from GigaAM-v3 and <a href="https://huggingface.co/ai-sage/GigaAM-v4" target="_blank" rel="noopener">GigaAM-v4</a>. Whisper large-v3 decoded 40 disputed passages again. Claude used 177 suggestions and left out 112.
+          </p>
+          <table>
+            <tbody>
+              <tr>
+                <th scope="row">Corrections</th>
+                <td>46</td>
+              </tr>
+              <tr>
+                <th scope="row">English wording</th>
+                <td>21</td>
+              </tr>
+              <tr>
+                <th scope="row">Timing and line breaks</th>
+                <td>110</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            The corrections include seven missing lines. After that, 24 long subtitles were split in two and the timing was adjusted.
+          </p>
+          <p>
+            I listened to a few of the doubtful passages myself. The English was then read again, and lines that were too literal, unclear or weaker than the Russian were reworded.
+          </p>
         </div>
       </section>
       <section class="spec">
@@ -410,8 +451,8 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               </tr>
               <tr>
                 <th scope="row">Median speed</th>
+                <td>12.4 characters/s</td>
                 <td>12.9 characters/s</td>
-                <td>13.5 characters/s</td>
               </tr>
               <tr>
                 <th scope="row">Longest line</th>
@@ -420,7 +461,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               </tr>
               <tr>
                 <th scope="row">Cue duration</th>
-                <td colspan="2">1.20 s min, 3.95 s median, 9.06 s max</td>
+                <td colspan="2">1.17 s min, 3.99 s median, 8.95 s max</td>
               </tr>
             </tbody>
           </table>
@@ -502,7 +543,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               </p>
               <p id="t137">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=137s" target="_blank" rel="noopener">2:17</a
-                ><span>The city of Minsk, Belorussian SSR, now part of the CIS.</span>
+                ><span>The city of Minsk, Belorussian SSR [now Belarus], part of the CIS.</span>
               </p>
               <p id="t144" class="ask">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=144s" target="_blank" rel="noopener">2:24</a
@@ -523,8 +564,8 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               <p id="t161">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=161s" target="_blank" rel="noopener">2:41</a
                 ><span
-                  >I was born in 1931 in the city of Minsk. My father was a Party official. My mother worked for the city
-                  council, in the planning department.</span
+                  >I was born in 1931 in the city of Minsk. My father was a Communist Party official. My mother worked for
+                  the city council, in the planning department.</span
                 >
               </p>
               <p id="t179" class="ask">
@@ -545,7 +586,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                   >Not with us, but I had a grandmother, my father’s mother. Her name was Ester. She lived in Minsk too.
                   She lived with her daughter and, at that time, her grandson. And there was my other grandmother, my
                   mother’s mother. They lived in the village of Fanipol. She lived with one of my mother’s sisters, Aunt
-                  Anya, or Khana, as her passport had it.</span
+                  Anya, or Khana, as it said in her passport.</span
                 >
               </p>
               <p id="t219" class="ask">
@@ -566,7 +607,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                   but it was definitely one of those. It was an old building with no central heating. We lived on the
                   third floor, in a communal apartment. Four families lived in that communal apartment, including us. We
                   had two rooms. One was what they called a dining room and parlor back then. It had my father’s desk, a
-                  dining table, a bookcase, a sofa. And the second room was the bedroom.</span
+                  dining table, a set of shelves, a sofa. And the second room was the bedroom.</span
                 >
               </p>
               <p id="t283">
@@ -614,7 +655,8 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=348s" target="_blank" rel="noopener">5:48</a
                 ><span
                   >It was practically the center of Minsk, Engels Street. Near us there were movie theaters, the
-                  Belorussian Theater, the Palace of Pioneers. It was all quite close, almost downtown.</span
+                  Belorussian Theater, the Palace of Pioneers [a youth center]. It was all quite close, almost
+                  downtown.</span
                 >
               </p>
               <p id="t365" class="ask">
@@ -649,10 +691,10 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               <p id="t426">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=426s" target="_blank" rel="noopener">7:06</a
                 ><span
-                  >Our family spoke Russian. We were an assimilated family. So we talked in Russian. But I think my
-                  grandmother kept the traditions. I remember my father’s mother very well, because I was her first
-                  grandchild. She loved me very much, but if I asked her to sharpen a pencil on a Saturday, she would
-                  never do it, no matter how I cried and begged.</span
+                  >Our family spoke Russian. We were an assimilated family. And I don’t think... So we talked in Russian.
+                  But I think my grandmother kept the traditions. I remember my father’s mother very well, because I was
+                  her first grandson. She loved me very much, but if I asked her to sharpen a pencil on a Saturday, she
+                  would never do it, no matter how I cried and begged.</span
                 >
               </p>
               <p id="t466">
@@ -800,7 +842,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               </p>
               <p id="t667" class="ask">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=667s" target="_blank" rel="noopener">11:07</a
-                ><span><span class="who">Interviewer: </span>Did you hear Yiddish spoken in the street?</span>
+                ><span><span class="who">Interviewer: </span>Did you hear Yiddish in the street?</span>
               </p>
               <p>
                 <span></span
@@ -814,16 +856,16 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               <p id="t693" class="ask">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=693s" target="_blank" rel="noopener">11:33</a
                 ><span
-                  ><span class="who">Interviewer: </span>From the years of repression, do you recall anything happening
-                  to, say, any of your relatives?</span
+                  ><span class="who">Interviewer: </span>From the years of Stalin’s purges, do you recall anything
+                  happening to, say, any of your relatives?</span
                 >
               </p>
               <p id="t701">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=701s" target="_blank" rel="noopener">11:41</a
                 ><span
-                  >Not at the time. But after the war I learned that my father’s brother had been repressed. But since my
-                  father was a Party official, he never told anyone anything. My father’s brother was repressed, in the
-                  purges. He was a surgeon.</span
+                  >Not at the time. But after the war I learned my father’s brother had been a victim of the purges. But
+                  since my father was a Party official, he never told anyone anything. My father’s brother was a surgeon,
+                  and he was a victim of the purges.</span
                 >
               </p>
               <p id="t720" class="ask">
@@ -880,9 +922,9 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               <p id="t820">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=820s" target="_blank" rel="noopener">13:40</a
                 ><span
-                  >At that moment there was no talk of evacuation. The first or second day of the war. No talk of
-                  evacuating. He said, “I’ll find out. I don’t know anything. Don’t worry, it’ll be fine.” No talk of
-                  evacuation. Minsk wasn’t being bombed yet. It was the very first day.</span
+                  >At that moment there was no talk of evacuation. Probably the first or second day. No talk of
+                  evacuation. He said, “I’ll find out. I don’t know anything. Don’t worry, it’ll be fine.” No talk of
+                  evacuation. Minsk wasn’t being bombed yet. It was the very first day. There was no talk of it.</span
                 >
               </p>
               <h3>The bombing and the flight</h3>
@@ -904,8 +946,8 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=878s" target="_blank" rel="noopener">14:38</a
                 ><span
                   >Toward evening... I remember that terrible sight: Minsk being bombed, the glow, the whole city in
-                  flames. Through those little windows you could see Minsk burning. People began getting up and leaving
-                  the shelter, afraid that if a bomb hit the building, nothing would be left of that shelter.</span
+                  flames. We could see Minsk burning through the little windows. People began getting up and leaving the
+                  shelter, afraid that if a bomb hit the building, nothing would be left of that shelter.</span
                 >
               </p>
               <p id="t903">
@@ -991,9 +1033,9 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               <p id="t1132">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=1132s" target="_blank" rel="noopener">18:52</a
                 ><span
-                  >The cook was a rather decent German. He used to feed us. If there was porridge left, he gave us some.
-                  Because when we got back to Minsk there were no more stores. Everything was wrecked. We traded what
-                  little we could for food. So the other boys and I used to go there.</span
+                  >The cook was a rather decent German. He used to feed us. He gave us any leftover porridge, because when
+                  we got back to Minsk the stores were gone, everything wrecked. We traded what little we could for food.
+                  So the other boys and I used to go there.</span
                 >
               </p>
               <p id="t1150">
@@ -1001,9 +1043,9 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 ><span
                   >One time another boy came with us, also our age. His name was Slavka. He had only recently turned up in
                   our courtyard, by the way. And when the German began handing out the porridge, Slavka said, “Don’t give
-                  that one any. He’s a Jude [Jew].” Well, of course, that hurt me deeply. I started to cry. He was sitting
-                  there on the grass, eating. I kicked his mess tin and ran off. Sergei did stand up for me, though. But
-                  that was when I first felt that I wasn’t like everyone else.</span
+                  that one any. He’s a Jude [Jew].” Well, of course, that hurt me deeply. I started to cry. I kicked his
+                  mess kit... He was sitting there on the grass, eating. I kicked it and ran off. Sergei did stand up for
+                  me, though. But that was when I first felt that I wasn’t like everyone else.</span
                 >
               </p>
               <h3>Into the ghetto</h3>
@@ -1030,18 +1072,18 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               <p id="t1237">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=1237s" target="_blank" rel="noopener">20:37</a
                 ><span
-                  >It was around June, in the summer. We came to the ghetto in the summer, to Nemiga. That part of Nemiga
-                  Street was ghetto territory then, and part of it was still city territory. So we lived there and traded
-                  for food when we could.</span
+                  >Well, it was sometime in Ju... in summer. We came to the ghetto in the summer, to Nemiga. That part of
+                  Nemiga Street was ghetto territory then, and part of it was still city territory. After a while...
+                  Actually, not after a while... So we lived there and traded for food when we could.</span
                 >
               </p>
               <h3>The first pogrom, November 7, 1941</h3>
               <p id="t1265">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=1265s" target="_blank" rel="noopener">21:05</a
                 ><span
-                  >And then came the first pogrom, which I also remember well, because it was November 7. The day before,
-                  a little snow had fallen, the first snow of November. And in the morning... We had a big courtyard, with
-                  gates that were bolted shut.</span
+                  >And then came the first pogrom [massacre], which I also remember well, because it was November 7. The
+                  day before, a little snow had fallen, the first snow of November. And in the morning... We had a big
+                  courtyard, with gates that were bolted shut.</span
                 >
               </p>
               <p id="t1291">
@@ -1063,7 +1105,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               <p id="t1343">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=1343s" target="_blank" rel="noopener">22:23</a
                 ><span
-                  >As they drove us out, Mama had grabbed little Valentina in her arms and me by the hand. But where my
+                  >As they drove us out, Mama grabbed little Valentina in her arms and me by the hand. But where my
                   grandmother went, with Ilyusha and my aunt, I don’t know. We never saw them. We sat in that yard right
                   up until evening. All the while you could hear people talking, moaning. Someone had been killed over
                   there, someone shot.</span
@@ -1116,17 +1158,17 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               <p id="t1502">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=1502s" target="_blank" rel="noopener">25:02</a
                 ><span
-                  >What a stench that food gave off! But my mother would coax us: “It’s good for you. There’s nothing to
-                  eat. It’s vitamins.” It fried up, and we called it gribenes, because it looked like gribenes [fried
-                  poultry skin]. But to us it was a treat.</span
+                  >What a stench that food gave off! But Mama would coax us, “It’s good for you. There’s nothing to eat.
+                  It’s vitamins.” It fried up, and we called it gribenes, because it looked like gribenes [fried poultry
+                  skin]. But to us it was a treat.</span
                 >
               </p>
               <h3>Life in the ghetto</h3>
               <p id="t1523">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=1523s" target="_blank" rel="noopener">25:23</a
                 ><span
-                  >So, after that day, literally the next day, they drove us to a different area. Our old area was no
-                  longer ghetto. It had gone back to the city, and they moved us to a different area. We ended up on
+                  >So, after that day, literally the next day, they herded us to a different area. Our area was no longer
+                  part of the ghetto. It went back to the city, and they herded us to a different area. We ended up on
                   Tankovaya Street. It was even worse there.</span
                 >
               </p>
@@ -1200,8 +1242,9 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=1654s" target="_blank" rel="noopener">27:34</a
                 ><span
                   >We stayed there with her for a few days, a couple of nights. When we got back, we learned of an
-                  enormous pogrom. So many had died. They had rounded up so many people. And again we ended up in another
-                  room, another little house, another place to live. We were always changing places like that.</span
+                  enormous pogrom. So many had been killed. They had rounded up so many people. And again we ended up in
+                  another room, another little house, another place to live. We were always changing places like
+                  that.</span
                 >
               </p>
             </div>
@@ -1222,18 +1265,18 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               <p id="t1751">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=1751s" target="_blank" rel="noopener">29:11</a
                 ><span
-                  >Well, Mama did all kinds of work. They’d send her to construction sites, to do digging. But when we
-                  were in Krasnoye Urochishche, I don’t even know exactly what she did, but I think she cleaned the
-                  buildings. There was a military unit stationed there, and she did the cleaning. Later, too, they kept
-                  sending her to building sites and to do menial labor.</span
+                  >Well, Mama did all kinds of work. They forced her to do construction work and digging. But when we were
+                  in Krasnoye Urochishche, I don’t even know exactly what she did, but I think she cleaned the buildings.
+                  There was a military unit stationed there, and she did the cleaning. Later, too, they kept sending her
+                  to building sites and to do menial labor.</span
                 >
               </p>
               <p id="t1784">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=1784s" target="_blank" rel="noopener">29:44</a
                 ><span
                   >And once, sometime in the spring, even to bury corpses. There was a pit there. There’s a monument on
-                  that spot now. They were shooting Jews, and they drove her there to cover the bodies with earth. I was
-                  there at the time.</span
+                  that spot now. They were shooting Jews, and they forced her out there to cover the bodies with earth. I
+                  was there at the time.</span
                 >
               </p>
               <p id="t1808">
@@ -1256,8 +1299,8 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               <p id="t1867">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=1867s" target="_blank" rel="noopener">31:07</a
                 ><span
-                  >The next day they take the ones who went to work. That’s how it was. Now the ones who stayed behind,
-                  now only the children. They kept changing their policy all the time. It was in one of those pogroms,
+                  >The next day they take the ones who went to work. That’s how it was. Then the ones who stayed behind,
+                  then only the children. They kept changing their policy all the time. It was in one of those pogroms,
                   when they took only children, that my little sister perished.</span
                 >
               </p>
@@ -1312,18 +1355,18 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               <p id="t2016">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=2016s" target="_blank" rel="noopener">33:36</a
                 ><span
-                  >She was born in 1939, so that would make her what? Three years old, about three, right? They took her.
-                  We learned that in that pogrom they were taking small children, all children. I’m getting to how I ended
-                  up working. Why? Because after that we had another misfortune. Mama broke her arm. She’d been working
-                  somewhere, and then she broke her arm, and in ghetto conditions it healed very badly. For a long time
-                  she couldn’t work.</span
+                  >She was born in 1939, so that would make her what? Three years old, about three, right? Born in ’39.
+                  They took her. We learned that in that pogrom they were taking small children, all children. I’m getting
+                  to how I ended up working. Why? Because after that we had more grief. Mama broke her arm. She’d been
+                  working somewhere, and then she broke her arm, and in ghetto conditions it healed very badly. For a long
+                  time she couldn’t work.</span
                 >
               </p>
               <p id="t2050">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=2050s" target="_blank" rel="noopener">34:10</a
                 ><span
-                  >So we lost even... Before that, she would at least bring something home sometimes. We started living on
-                  goosefoot weeds, on peelings, whatever there was.</span
+                  >So we lost... She used to bring something home sometimes. We started living on goosefoot weeds, on
+                  peelings, whatever there was.</span
                 >
               </p>
               <h3>At the Fischer firm</h3>
@@ -1355,20 +1398,20 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               </p>
               <p id="t2145" class="ask">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=2145s" target="_blank" rel="noopener">35:45</a
-                ><span><span class="who">Interviewer: </span>Why didn’t you give your real name?</span>
+                ><span><span class="who">Interviewer: </span>Why didn’t you give your surname?</span>
               </p>
               <p id="t2148">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=2148s" target="_blank" rel="noopener">35:48</a
                 ><span
                   >Well, when we were in Obchak, and Aunt Nadya talked us into it: “Let’s go, the Germans won’t touch us,”
                   Mama said to me, “You know what? From today on, you’re Reingold. Because Zevin is a Party official, and
-                  I’m very afraid someone might point us out, and we’d be in trouble.” And from then on, for the whole
-                  war, I was Reingold.</span
+                  I’m very afraid someone might point us out or tell on us. We’d be in trouble.” And from then on, for the
+                  whole war, I was Reingold.</span
                 >
               </p>
               <p id="t2173" class="ask">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=2173s" target="_blank" rel="noopener">36:13</a
-                ><span><span class="who">Interviewer: </span>That’s your mother’s surname?</span>
+                ><span><span class="who">Interviewer: </span>Your mother’s surname?</span>
               </p>
               <p>
                 <span></span
@@ -1381,10 +1424,10 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               <p id="t2206">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=2206s" target="_blank" rel="noopener">36:46</a
                 ><span
-                  >Besides that, its bucket worked like this: it scooped up earth, not like this, but from below. And
-                  every so often you had to climb into the bucket and chip off the clay with a pickaxe. I had a lucky
-                  escape there once, too. To chip off the clay, they had to raise the bucket a little, the “Löffel,” as
-                  they called it, the spoon.</span
+                  >Besides that, its bucket worked like this: it scooped up earth, not like this, but from below.
+                  Sometimes you had to climb in the bucket and chip off the clay with a pickaxe. I had a lucky escape
+                  there once, too. To chip off the clay, they had to raise the bucket a little, the “Löffel,” as they
+                  called it, the spoon. And you had to chip off the clay.</span
                 >
               </p>
               <p id="t2237">
@@ -1393,8 +1436,8 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                   >They’d open the hatch, you’d chip off the clay and climb out, and they’d start up. But this time, I
                   don’t know... Two Poles operated the excavator, and they forgot, they must have forgotten. The fact is,
                   I’m cleaning the bucket and they close it, and I see earth coming at me. It’s scooping up earth. I
-                  huddled into a corner, a corner of the thing, and then they saw me come flying out onto the wagon along
-                  with the earth.</span
+                  huddled in a corner, a corner of that excavator, and then they saw me come flying out onto the wagon
+                  along with the earth.</span
                 >
               </p>
               <p id="t2270">
@@ -1414,7 +1457,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                   some years, to get me hired. And when I was loading those lumps of coal, my eyes went bad. I couldn’t
                   look at the light. My eyes streamed constantly. They took pity on me. Those Poles asked for me to be put
                   on some other job. I was put in the workshop. I was there for literally one day. They’d put another boy
-                  in my place, and he couldn’t cope, so I was sent back to that job.</span
+                  in my place, and he couldn’t cope, so I was forced back to that job.</span
                 >
               </p>
               <p id="t2346" class="ask">
@@ -1435,9 +1478,9 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 ><span
                   >What helped a little was that the freight station was very big, they were expanding it, and trains kept
                   coming in with Germans, Italians, all the troops that worked for the Führer. And sometimes I begged.
-                  They might give me a can of food, or a piece of bread, or something else. Of course, there were all
-                  kinds of soldiers. It was especially good when Czechs came. They treated us decently. The worst, as I
-                  recall, were the Romanians.</span
+                  They might give me a can of food, or a piece of bread, or something else. But the soldiers weren’t all
+                  alike. It was especially good when Czechs came. They treated us decently. The worst, as I recall, were
+                  the Romanians.</span
                 >
               </p>
               <p id="t2419">
@@ -1480,7 +1523,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 ><span
                   >The adults began to worry: what’s happening, why? And we already knew that sometimes they took away
                   columns on their way to work. Without thinking twice, a few of us boys jumped off the trailer and ran.
-                  We didn’t wait to see where it was going. And later we learned that they... In short, we never saw those
+                  We didn’t wait to see where it was going. Later we learned that they... In short, we never saw those
                   people again, and the firm shut down. They had taken them off somewhere to be shot. So I was lucky
                   enough to survive that time, too.</span
                 >
@@ -1509,19 +1552,19 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               <p id="t2555">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=2555s" target="_blank" rel="noopener">42:35</a
                 ><span
-                  >That work wasn’t so easy, mind you, or safe, because the trains were guarded by the railway
-                  gendarmerie, and they’d chase us. What I remember is how nimble we were. When we were running from the
-                  gendarmes and they were chasing us, our salvation, since it was a big station with trains always coming
-                  and going, was to find a train that had just started to move. We’d dive under, behind the front wheel,
-                  and scramble out behind the rear wheel.</span
+                  >That work wasn’t so easy, mind you, or safe, because the trains were guarded by the railway police, and
+                  they’d chase us. What I remember is how nimble we were. When we were running from the railway police and
+                  they were chasing us, our salvation, since it was a big station with trains always coming and going, was
+                  to find a train that had just started to move. We’d jump in behind the front wheel and leap out behind
+                  the rear wheel.</span
                 >
               </p>
               <p id="t2593">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=2593s" target="_blank" rel="noopener">43:13</a
                 ><span
-                  >And then the German gendarmes wouldn’t follow us. Though sometimes it ended tragically. But there was
-                  no other way to escape the Germans. This was just before the last pogrom, the one in which Mama
-                  perished. Of course, there were pogroms all the time, as I said, taking people now from work, now from
+                  >And then the German police wouldn’t chase us. Though sometimes it ended tragically. But there was no
+                  other way to escape the Germans. This was just before the last pogrom, the one in which Mama perished.
+                  Of course, there were pogroms all the time, as I said, taking people sometimes from work, sometimes from
                   the ghetto.</span
                 >
               </p>
@@ -1654,7 +1697,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               <p id="t2955">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=2955s" target="_blank" rel="noopener">49:15</a
                 ><span
-                  >About ten of us had gathered, and we decided to look for the partisans. We’d tried to find the
+                  >About ten of us. We decided to look for the partisans [resistance fighters]. We’d tried to find the
                   partisans once before, but we hadn’t found anyone. I remember, two friends and I, the three of us,
                   wandered around the outskirts, the villages, and found no one.</span
                 >
@@ -1663,9 +1706,9 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=2974s" target="_blank" rel="noopener">49:34</a
                 ><span
                   >Mama wanted me to find the partisans, because she wanted me, at least, to survive. I’ve strayed a bit.
-                  I came back home, and Mama was so glad I’d come. She thought I’d take her to the partisans now. But I
-                  hadn’t found them. So, among us there, in and around that storage tank, was Yosya, the boy I said I’d
-                  met. While we scrounged at the freight station, he went around the villages.</span
+                  I came back home, and Mama was so glad I’d come. She thought I’d take her to the partisans now. But I’d
+                  found nothing. So, among us there, in and around that storage tank, was Yosya, the boy I said I’d met.
+                  While we scrounged at the freight station, he went around the villages.</span
                 >
               </p>
               <p id="t3002">
@@ -1715,9 +1758,9 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 ><span
                   >After that we let our guard down and walked all together in a bunch. Just then, a jeep with Germans
                   comes toward us. No way to escape. They appeared so suddenly. They stopped us, searched us: who are you,
-                  what are you? We were terrified. What saved us: there was a village nearby, and we knew its name. So we
-                  say, “We’re from this village here, we’re just walking, looking for potatoes,” this and that. They let
-                  us go. That’s what saved us.</span
+                  what are you? We got scared. What saved us: there was a village nearby, and we knew its name. So we say,
+                  “We’re from this village here, we’re just walking, looking for potatoes,” this and that. They let us go.
+                  That’s what saved us.</span
                 >
               </p>
               <p id="t3157">
@@ -1791,8 +1834,8 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 ><span
                   >Cramped, but no one minded. He was a very hospitable man. I’d go with him to work for richer neighbors.
                   We chopped wood, and they fed us for it. And he knew the forest very well. We were always going into the
-                  forest together. He taught me to split wood into splints that were burned for light. And that’s how we
-                  lived through the winter.</span
+                  forest together. He taught me to split wood into thin strips that were burned for light. And that’s how
+                  we lived through the winter.</span
                 >
               </p>
               <p id="t3372" class="ask">
@@ -1830,9 +1873,9 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               <p id="t3411">
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=3411s" target="_blank" rel="noopener">56:51</a
                 ><span
-                  >No, I don’t. I know he was called Savva. Old Savva. Everyone knew him, Old Savva. I wove bast shoes for
-                  all my companions, for all of our kids. We’d all been sent to different homes, and I wove bast shoes for
-                  everyone.</span
+                  >No, I don’t. I know he was called Savva. Old Savva. Everyone knew him, Old Savva. I wove bark shoes for
+                  all my friends, all the kids in our group. We’d all been sent to different homes, and I wove bark shoes
+                  for everyone.</span
                 >
               </p>
               <p id="t3428" class="ask">
@@ -1958,8 +2001,8 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                   >1:02:52</a
                 ><span
                   >So, soon our troops began coming through the village of Porechye. Our Soviet troops had come. We
-                  learned they were heading for Minsk, and right away we all got together and set off for Minsk almost
-                  alongside the troops, thinking there’d be fresh buns waiting for us in Minsk.</span
+                  learned they were heading for Minsk, and without a second thought we all got together and set off for
+                  Minsk almost alongside the troops, thinking there’d be fresh buns waiting for us in Minsk.</span
                 >
               </p>
               <p id="t3800">
@@ -1967,7 +2010,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                   >1:03:20</a
                 ><span
                   >We got lifts here and there. At first the soldiers took us a little way, then they got worried about
-                  their superiors, and they put us off, and we went the rest of the way on foot. In short, Minsk was
+                  their superiors, and they made us get off, and we went the rest of the way on foot. In short, Minsk was
                   liberated on July 3, and by July 5 we were in burning Minsk.</span
                 >
               </p>
@@ -1977,7 +2020,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 ><span
                   >We came into the burning city. Where do we go now? Before we split up, we were told we could shelter in
                   the village of Masyukovshchina. We went there, and it was a military camp for our Russian, Soviet, Red
-                  Army prisoners of war. There was a canteen there, and we got a bit to eat, and put on whatever clothes
+                  Army prisoners of war. There was a mess hall there, and we got a bit to eat, and put on whatever clothes
                   we could find. They didn’t fit, of course, but we put something on. We stayed there overnight, and then
                   into the city.</span
                 >
@@ -2055,9 +2098,9 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=4037s" target="_blank" rel="noopener"
                   >1:07:17</a
                 ><span
-                  >My father had turned up. He’d found me. I stayed at my aunt’s a little longer. He’d already been moved
-                  to Krasnoye Urochishche. He was with the MVD, the Interior Ministry. There was a POW camp there, where
-                  he worked. He got settled, and after a while he took me to live with him.</span
+                  >My father had turned up. He’d found me. I stayed on a little longer. He’d already been moved to
+                  Krasnoye Urochishche. He was with the MVD, the Interior Ministry. There was a POW camp there, where he
+                  worked. He got settled, and after a while he took me to live with him.</span
                 >
               </p>
               <p id="t4058">
@@ -2129,11 +2172,11 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=4239s" target="_blank" rel="noopener"
                   >1:10:39</a
                 ><span
-                  >I’ll tell you, for me, probably not very. People were going hungry. But it wasn’t too hard for me,
-                  because my father was an officer, and his wife was an officer too, a doctor. So I wouldn’t say that the
-                  time after my father took me in was hard. It was harder in the orphanage. It was very hard in the
-                  orphanage, right after we came back. There was no food. We went begging, raided orchards. That was
-                  hard.</span
+                  >I’ll tell you, for me, probably not very. Because Father was an officer, he got... People were going
+                  hungry. But for me it wasn’t very hard, because my father was an officer, and his wife was an officer
+                  too, a doctor. So I wouldn’t say that the time after my father took me in was hard. It was harder in the
+                  orphanage. It was very hard in the orphanage, right after we came back. There was no food. We went
+                  begging, raided orchards. That was hard.</span
                 >
               </p>
               <p id="t4279">
@@ -2141,10 +2184,10 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                   >1:11:19</a
                 ><span
                   >But once I was taken in, by my aunt, and then my father... First of all, when I got to my aunt’s — I
-                  didn’t say: when I came to her, Grandmother was there, Mama’s mother. She’d always lived with them.
-                  There were so many tears. And the first thing was, they overfed me. I’d been hungry all that time. I got
-                  sick from overeating. She’s feeding me with tears in her eyes: “Vilenka, Vilenka...” And of course I ate
-                  too much.</span
+                  forgot to say, when I got there, Grandmother was there, Mama’s mother. They’d lived together all along.
+                  So many tears. And the first thing was, they overfed me. I’d been hungry all that time. I got sick from
+                  overeating. She’s feeding me with tears in her eyes: “Vilenka, Vilenka...” And of course I ate too
+                  much.</span
                 >
               </p>
               <p id="t4308">
@@ -2152,7 +2195,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                   >1:11:48</a
                 ><span
                   >So they weren’t living badly, either. I mean materially, in terms of food, because my uncle also worked
-                  somewhere in that kind of service. He got everything off me. They took off all my rags right there. He
+                  somewhere in an agency like that. He got everything off me. They took off all my rags right there. He
                   went to the Red Cross and brought me clothes, and I got dressed. Then I went to my father’s, and again,
                   as I say... So I can’t complain that this was a hard time for me.</span
                 >
@@ -2166,10 +2209,11 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=4337s" target="_blank" rel="noopener"
                   >1:12:17</a
                 ><span
-                  >Minsk was badly destroyed. All of Sovetskaya Street was destroyed. Though the area where I’d lived had
-                  basically survived. Engels Street, that little area, was still standing. But otherwise Minsk was badly
-                  destroyed. If you look at Minsk today, it’s like night and day. I know people who were in Minsk before
-                  the war and later couldn’t find anything. Minsk was badly destroyed. It suffered a great deal.</span
+                  >Minsk was destroyed. It was in ruins after the war. All of Sovetskaya Street was destroyed. Though the
+                  area where I’d lived had basically survived. Engels Street, that little area, was still standing. But
+                  the rest of Minsk was destroyed. If you look at Minsk today, it’s like night and day. I know people who
+                  were in Minsk before the war and later couldn’t find anything. Minsk was destroyed. It suffered a great
+                  deal.</span
                 >
               </p>
               <h3>Relatives who perished</h3>
@@ -2183,10 +2227,10 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                   >1:12:59</a
                 ><span
                   >Yes, many perished. From Papa’s family, two sisters perished during the war. Two sisters and a nephew,
-                  that is, my cousin. On Mama’s side, more of them were killed at the front. It so happened that... Mama
-                  had about eleven sisters and brothers, actually, but they all lived in Moscow, in the center. Only one
-                  lived in Fanipol, and they were evacuated, too. But a great many were killed in the war, in the Battle
-                  of Stalingrad. I know they were killed there.</span
+                  that is, my cousin. On Mama’s side, more were killed in the war, at the front. It so happened that...
+                  Mama had about eleven sisters and brothers, actually, but they all lived in Moscow, in the center. Only
+                  one lived in Fanipol, and they were evacuated, too. But a great many were killed in the war, in the
+                  Battle of Stalingrad. I know they were killed there.</span
                 >
               </p>
               <p id="t4424">
@@ -2197,7 +2241,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                   Khana. No. Nadya, was it? Nadya... Nekhama. I get mixed up. Nekhama. She was young, and she left. She
                   walked out of the ghetto. She said, “I won’t stay here. Whatever will be, will be.” And we never saw her
                   again. Aunt Mera perished. She was somewhere in the Baltics. We never saw her again, either. I don’t
-                  know where she died. Those are the ones who perished.</span
+                  know where she perished. Those are the ones who perished.</span
                 >
               </p>
               <p id="t4470" class="ask">
@@ -2208,12 +2252,12 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                   filtered in about what was happening at the front? Was there any source of information at all?</span
                 >
               </p>
-              <p id="t4486">
-                <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=4486s" target="_blank" rel="noopener"
-                  >1:14:46</a
+              <p id="t4483">
+                <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=4483s" target="_blank" rel="noopener"
+                  >1:14:43</a
                 ><span
-                  >Some things filtered through. Of course they did. You could tell from the pogroms. If there was a
-                  pogrom, it meant something had happened, the Germans had taken a blow.</span
+                  >Some news got through. Of course it did. You could tell from the pogroms. If there was a pogrom, it
+                  meant something happened. The Germans took a blow. News got through.</span
                 >
               </p>
               <h3>More memories of the ghetto</h3>
@@ -2239,8 +2283,8 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                   >1:15:33</a
                 ><span
                   >I had so little experience that I went and stood under the roof, and the whole thing collapsed and
-                  pinned me. I ended up under the roof. Everyone was terrified. They lifted it. Luckily the beam had
-                  landed just in front of my head. I was only scratched. So that was the chance that saved me.</span
+                  pinned me. I ended up under the roof. Everyone got scared. They lifted it. Luckily the beam had landed
+                  just in front of my head. I was only scratched. So that was the chance that saved me.</span
                 >
               </p>
               <p id="t4562" class="ask">
@@ -2261,9 +2305,9 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=4588s" target="_blank" rel="noopener"
                   >1:16:28</a
                 ><span
-                  >He was shaving, sharpening his razor on a strop. He took a tuft of my hair, pulled it out, and used it
+                  >He was shaving, sharpening his razor on a strop. He took a tuft of my hair, yanked it out, and used it
                   to test how sharp his razor was. Of course I was terrified. He had a razor in his hand. He might slash
-                  me any second. But it passed. He only tested it.</span
+                  me any second. But it was all right. He only checked how sharp his razor was.</span
                 >
               </p>
               <p id="t4612" class="ask">
@@ -2289,9 +2333,9 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=4656s" target="_blank" rel="noopener"
                   >1:17:36</a
                 ><span
-                  >I only know Mama used to say that many people she knew had joined the police: “Look, that one, and that
-                  one.” She was an adult, I was a child. “He worked at such-and-such place, even at the city council, and
-                  look, now he’s a policeman.” That I remember.</span
+                  >I only know Mama said many people she knew joined the police [for the Germans]: “Look, that one, and
+                  that one.” She was an adult, I was a child. “He worked at such-and-such place, even at the city council,
+                  and look, now he’s a policeman.” That I remember.</span
                 >
               </p>
               <p id="t4673">
@@ -2301,7 +2345,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                   >Mama had another encounter, during the shootings at the Pit. I’m remembering it now. A policeman was
                   pushing her toward the pit, and then he let her go. She said he let her go because he recognized her.
                   He’d known her before the war. What came over him, I don’t know, but the fact is, he let her go. Mama
-                  might have died at that Pit, too, because they shot people right there and buried them right there.
+                  might have perished at that Pit, too, because they shot people right there and buried them right there.
                   That’s something that has stayed with me.</span
                 >
               </p>
@@ -2346,7 +2390,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=4767s" target="_blank" rel="noopener"
                   >1:19:27</a
                 ><span
-                  >I think it was fate. Fate, I think. Fate, and that I was a boy who tried... I think the main thing is,
+                  >I think it was fate. Fate, I think. Fate, and that I was a boy who tried... I think the main thing was,
                   I didn’t stay stuck in the ghetto. I was always running off, going somewhere, to the freight station,
                   here and there. And mazal, I suppose. Luck, after all.</span
                 >
@@ -2363,10 +2407,10 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=4797s" target="_blank" rel="noopener"
                   >1:19:57</a
                 ><span
-                  >I was a calm child, really. I don’t know, a quiet one. A quiet, well-mannered child. And so when the
-                  war began, it was very hard for me at first. I envied the other kids, especially those from the
-                  settlements, the villages, the shtetls. They were quicker, bolder. But then, somehow, I got used to
-                  it.</span
+                  >I was a calm child, really. A calm child. Well, I don’t know. Quiet. I was a quiet child. A quiet,
+                  well-mannered child. And so when the war began, it was very hard for me at first. I envied the other
+                  kids, especially those from the settlements, the villages, the shtetls. They were quicker, bolder. But
+                  then, somehow, I got used to it.</span
                 >
               </p>
               <p id="t4829" class="ask">
@@ -2417,11 +2461,11 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="https://www.youtube.com/watch?v=_tdn7-uz-d0&amp;t=4895s" target="_blank" rel="noopener"
                   >1:21:35</a
                 ><span
-                  >Yes, we met later on, though I didn’t see all of them. Well... mostly, those who didn’t find family...
-                  I was lucky, you could say. I found my father and lived with his family. The rest all went to trade
-                  schools, finished trade school, and mostly became house painters, that sort of work. I used to run into
-                  them later. They all got married, they all have children. I consider that fate was kinder to me, because
-                  I managed to graduate from an institute, and from technical school.</span
+                  >Yes, we met up later, but not everyone. Well... mostly, those who didn’t find family... I was lucky,
+                  you could say. I found my father and lived with his family. The rest all went to trade schools, finished
+                  trade school, and mostly became house painters, that sort of work. I used to run into them later. They
+                  all got married, they all have children. I consider that fate was kinder to me, because I managed to
+                  graduate from an institute, and from technical school.</span
                 >
               </p>
               <p id="t4930">
@@ -2430,8 +2474,8 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 ><span
                   >I didn’t mention: after technical school I was sent to Volozhin, and while there I enrolled in the
                   Leningrad Correspondence Polytechnic Institute, and graduated. So for me it went relatively well. But
-                  the kids without parents, of course, well, a few got degrees by correspondence, but mostly it was trade
-                  school, those I know.</span
+                  the kids without parents, of course, well, a few graduated by correspondence, but most of the ones I
+                  know finished trade school.</span
                 >
               </p>
               <h3>Family, and a message</h3>
@@ -2512,9 +2556,9 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                   >1:25:06</a
                 ><span
                   >In the second row, at the top, next to Mama, Uncle Dima, her brother. And the little one, also my
-                  uncle, Natan: next to Grandmother, up in the second row. He fought in the war. He was at the front. And
-                  here, between Aunt Rakhil and Grandmother, is Aunt Rakhil’s son, Maika. He was killed in the Battle of
-                  Stalingrad. And between Grandmother and Aunt Mera is Roza.</span
+                  uncle, Natan. He fought in the war. Next to Grandmother, up in the second row. He fought in the war. He
+                  was at the front. And here, between Aunt Rakhil and Grandmother, is Aunt Rakhil’s son, Maika. He was
+                  killed in the Battle of Stalingrad. And between Grandmother and Aunt Mera is Roza.</span
                 >
               </p>
               <p id="t5145">
