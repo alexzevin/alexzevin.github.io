@@ -948,6 +948,7 @@ dialog button.close:focus-visible {
   --front: #fff;
   --far: #c8d6e6;
   --behind: #edf1f7;
+  --hover: #dbe5f1;
   --shade: #071c3a24;
   width: min(100%, 372px);
   padding: calc((var(--count) - 1) * var(--step)) 0 0;
@@ -1098,20 +1099,22 @@ dialog button.close:focus-visible {
   visibility: hidden;
   opacity: 0;
 }
-.projects .cards > li:not(.top, .spare)::before {
+/* This fades the color itself. With opacity, Safari redraws the title a little lower while it fades. */
+.projects .cards > li:not(.spare)::before {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: -1;
   border-radius: 24px;
-  pointer-events: none;
-  background: var(--wash);
-  opacity: 0;
-  transition: opacity 0.2s;
+  transition: background-color 0.2s;
 }
 @media (hover: hover) {
   .projects .cards > li:not(.top, .spare):hover::before {
-    opacity: 0.55;
+    background-color: var(--hover);
   }
+}
+.projects .cards > li:not(.top):has(.strip:focus-visible)::before {
+  background-color: var(--hover);
 }
 .projects .close {
   z-index: 30;
@@ -1148,6 +1151,7 @@ dialog button.close:focus-visible {
     --front: #1c1c1e;
     --far: #313136;
     --behind: #232326;
+    --hover: #303034;
     --shade: #0007;
   }
   .projects :focus-visible {
