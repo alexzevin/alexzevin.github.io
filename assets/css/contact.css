@@ -158,11 +158,14 @@ dialog button.close:focus-visible {
   --muted: #516076;
   --accent: #0864ae;
   --wash: #e8f2fe;
+  overflow: clip;
 }
 .banner {
   display: block;
   object-fit: cover;
   width: calc(100% + 2 * var(--pad));
+  /* The picture is four times as wide as it's tall. A height in whole pixels keeps it from flickering as the card grows. */
+  width: round(up, calc(100% + 2 * var(--pad)), 4px);
   height: 86px;
   margin-inline: calc(-1 * var(--pad));
 }
