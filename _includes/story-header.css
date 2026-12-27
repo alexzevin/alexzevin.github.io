@@ -10,6 +10,10 @@
 header {
   display: contents;
 }
+/* Safari darkens what is tapped for a moment. */
+header :is(a, button) {
+  -webkit-tap-highlight-color: transparent;
+}
 .bar {
   position: sticky;
   top: 0;
@@ -47,6 +51,7 @@ header {
 .home-link:hover,
 .stories-button:hover,
 .lang a:hover,
+.bar :is(a, button):active,
 :root:has(#stories:popover-open) .stories-button {
   color: var(--text);
 }
@@ -168,7 +173,7 @@ h1 a {
   white-space: nowrap;
   transition: color 0.2s;
 }
-.tabs a:is(:hover, [aria-current]) {
+.tabs a:is(:hover, :active, [aria-current]) {
   color: var(--text);
 }
 .tabs a::before,
@@ -210,7 +215,7 @@ h1 a {
 .tabs a .pill::before {
   background: #ffffff26;
 }
-.tabs a:hover .pill {
+.tabs a:is(:hover, :active) .pill {
   opacity: 0.4;
 }
 .tabs a[aria-current] .pill {

@@ -41,6 +41,8 @@ addEventListener("animationend", (e) => {
 // Once something has focus, end the opening fade, so nothing being used is hidden and it never plays twice.
 addEventListener("focusin", () => root.classList.add("between"), { once: true });
 addEventListener("motionchange", () => root.classList.add("between"));
+// Safari only shows :active when a page listens for touches.
+addEventListener("touchstart", () => {}, { passive: true });
 // Coming back to a page the browser kept, find its menu closed.
 addEventListener("pageshow", (e) => {
   if (e.persisted) document.getElementById("stories").hidePopover?.();
