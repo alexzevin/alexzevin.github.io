@@ -49,10 +49,33 @@ addEventListener("pageshow", (e) => {
 addEventListener(
   "keydown",
   (e) => {
-    if (e.key === "Escape" && document.querySelector("#stories:popover-open")) e.stopPropagation();
+    if (e.key === "Escape" && document.querySelector("#stories:is(.open, :popover-open)")) e.stopPropagation();
   },
   true,
 );
+// Browsers without popovers get the same menu with a class.
+if (!("popover" in HTMLElement.prototype)) {
+  const show = (open) => {
+    document.getElementById("stories").classList.toggle("open", open);
+    document.querySelector(".stories-button").setAttribute("aria-expanded", open);
+  };
+  addEventListener("click", (e) => {
+    if (e.target.closest(".stories-button")) show(!document.querySelector(".stories.open"));
+  });
+  addEventListener("pointerdown", (e) => {
+    if (!e.target.closest(".stories, .stories-button")) show(false);
+  });
+  addEventListener(
+    "keydown",
+    (e) => {
+      if (e.key !== "Escape" || !document.querySelector(".stories.open")) return;
+      show(false);
+      document.querySelector(".stories-button").focus();
+    },
+    true,
+  );
+  addEventListener("pageshow", () => show(false));
+}
 addEventListener("DOMContentLoaded", () => {
   const bar = document.querySelector(".bar");
   const watch = (element, name, gap) =>
@@ -64,6 +87,8 @@ addEventListener("DOMContentLoaded", () => {
   const sections = document.querySelector(".sections");
   if (!sections) return;
   watch(sections, "gone", 20);
+  // Without container queries the bar can't make room for the tabs, so they stay where they are.
+  if (!CSS.supports("width: 1cqi")) return;
   // On small screens the bar makes room bit by bit, and is ready just before the tabs reach it. With reduced motion it does
   // so at once, and browsers that can tie animations to scrolling need no help.
   const start = 112;

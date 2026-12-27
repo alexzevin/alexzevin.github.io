@@ -180,10 +180,8 @@ tbody th {
   font-weight: 400;
   color: var(--muted);
 }
-.scroll:has(table) {
-  overflow-x: auto;
-}
 .scroll.wide {
+  overflow-x: auto;
   margin-block: 36px;
 }
 .cmp {

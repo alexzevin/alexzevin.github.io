@@ -1,7 +1,7 @@
 @media screen {
   :root {
     --edge: max(22px, env(safe-area-inset-left), env(safe-area-inset-right));
-    --column: max(var(--edge), 50% - 440px);
+    --column: max(var(--edge), 50% - 27.5rem);
   }
   html {
     scroll-padding-top: calc(48px + 1.25rem + env(safe-area-inset-top));
@@ -58,6 +58,19 @@ header {
   margin-right: auto;
   padding-right: 12px;
 }
+/* When there's no room for everything, these shorten, first the name and then the menu. */
+.home-link,
+.stories-button {
+  min-width: 0;
+}
+.home-link {
+  flex-shrink: 9999;
+}
+.home-link span,
+.stories-button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .home-link svg {
   width: 17px;
   margin-left: -3px;
@@ -84,6 +97,7 @@ header {
 }
 .lang {
   display: inline-flex;
+  flex: none;
   align-items: center;
   margin-left: 10px;
   font-size: 0.8125rem;
@@ -219,11 +233,11 @@ h1 a {
   position: fixed;
   inset: auto;
   top: calc(50px + env(safe-area-inset-top));
-  right: max(12px, 50% - 454px);
+  right: max(12px, 50% - 27.5rem - 14px);
   --curve: 11px;
   --inset: 6px;
   width: max-content;
-  min-width: 232px;
+  min-width: min(232px, 100% - 24px);
   max-width: calc(100vw - 24px);
   max-height: calc(100dvh - 64px - env(safe-area-inset-top));
   margin: 0;
@@ -253,6 +267,16 @@ h1 a {
 .stories:popover-open {
   opacity: 1;
   transform: none;
+}
+/* Without popovers, story-page.js opens it. */
+@supports not selector(:popover-open) {
+  .stories:not(.open) {
+    display: none;
+  }
+  .stories.open {
+    opacity: 1;
+    transform: none;
+  }
 }
 @starting-style {
   .stories:popover-open {
@@ -366,7 +390,7 @@ body > .accessibility {
     font-size: 1.375rem;
   }
 }
-@media screen and (min-width: 820px) {
+@media screen and (min-width: 51.25em) {
   h1 {
     padding-right: calc(var(--edge) + 160px);
   }
@@ -412,7 +436,7 @@ body > .accessibility {
     inset-block: -10px;
   }
 }
-@media screen and (max-width: 819.98px) {
+@media screen and (max-width: 51.24875em) {
   :root {
     --pinned-edge: var(--edge);
     --left: 26px;
@@ -438,7 +462,7 @@ body > .accessibility {
     --before: calc(var(--left) + var(--pinned-edge) - var(--edge));
     --after: calc(var(--right) + var(--pinned-edge) - var(--edge));
     --room: calc(100cqi - var(--before) - var(--after));
-    --size: min(340px, var(--room));
+    --size: min(21.25rem, var(--room));
     --start: calc(var(--before) + (var(--room) - var(--size)) / 2);
     display: flex;
     flex: 1;
@@ -588,7 +612,7 @@ body > .accessibility {
     margin: var(--trim);
   }
 }
-@media screen and (min-width: 600px) and (max-width: 819.98px) {
+@media screen and (min-width: 600px) and (max-width: 51.24875em) {
   :root {
     --left: 62px;
   }
@@ -679,6 +703,64 @@ body > .accessibility {
   }
   :lang(ru) > body .home-link svg {
     width: 19px;
+  }
+}
+@media screen and (max-width: 299px) {
+  .sections .tabs {
+    font-size: 0.625rem;
+  }
+  .sections a:nth-of-type(1) {
+    --share: 0.285;
+    --place: 0.1425;
+  }
+  .sections a:nth-of-type(2) {
+    --share: 0.32;
+    --place: 0.445;
+  }
+  .sections a:nth-of-type(3) {
+    --share: 0.395;
+    --place: 0.8025;
+  }
+  :lang(ru) > body .sections a:nth-of-type(2) {
+    --share: 0.295;
+    --place: 0.5175;
+  }
+  :lang(ru) > body .sections a:nth-of-type(3) {
+    --share: 0.335;
+    --place: 0.8325;
+  }
+  .home-link {
+    min-width: 44px;
+  }
+  .home-link span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+  .home-link svg {
+    width: 19px;
+  }
+}
+@media screen and (max-width: 279px) {
+  :root {
+    --left: 22px;
+  }
+  :lang(ru) > body .sections a span {
+    --smaller: calc(11 / 13);
+  }
+}
+@media screen and (max-width: 254px) {
+  :lang(ru) > body .sections a span {
+    --smaller: calc(10 / 13);
+  }
+}
+@media screen and (max-width: 240px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+  .sections .tabs {
+    font-size: 0.5625rem;
   }
 }
 
