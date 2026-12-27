@@ -5,6 +5,7 @@
   {%- assign play = "Смотреть" -%}
   {%- assign from = "Продолжить с" -%}
   {%- assign link = "Смотреть с" -%}
+  {%- assign tape = "Кассета # из 3" -%}
   {%- assign pause = "Смотреть или остановить" -%}
   {%- assign back = "Назад на 10 секунд" -%}
   {%- assign forward = "Вперёд на 10 секунд" -%}
@@ -28,6 +29,7 @@
   {%- assign play = "Play" -%}
   {%- assign from = "Continue from" -%}
   {%- assign link = "Play from" -%}
+  {%- assign tape = "Tape # of 3" -%}
   {%- assign pause = "Play or pause" -%}
   {%- assign back = "Back 10 seconds" -%}
   {%- assign forward = "Forward 10 seconds" -%}
@@ -72,6 +74,7 @@
       </video>
       <p class="sub" aria-hidden="true"><span hidden></span></p>
       <p class="title" aria-hidden="true">{{ title }}</p>
+      <p class="title tape" aria-hidden="true" data-text="{{ tape }}"></p>
       <button class="start" type="button" aria-label="{{ play }}">
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M8 5v14l11.4-7z" /></svg></span>
         <small data-text="{{ from }}" data-link="{{ link }}" hidden></small>

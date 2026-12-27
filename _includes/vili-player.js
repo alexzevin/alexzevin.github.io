@@ -63,6 +63,8 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
         .trim()
         .split(/\n\n+/)
         .slice(1)
+        // The line that announces a new tape is only for where the browser draws the subtitles.
+        .filter((block) => !block.startsWith("tape"))
         .map((block) => {
           const [times, ...words] = block.split("\n");
           const [a, b] = times.split(" --> ").map(at);
@@ -249,8 +251,18 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
     start.setAttribute("aria-label", !on ? name : sent ? later.textContent : name + ". " + later.textContent);
   };
 
+  // He sits differently on each tape, so the next one is announced as it begins, by a subtitle or else over the picture.
+  const tape = $(".tape");
+  const announce = () => {
+    const n = cuts.findLastIndex(({ at }) => at > 0 && time > at - 1.6 && time < at + 2.4);
+    const on = n > 0 && root.classList.contains("started") && !(alone() && captions !== "off");
+    if (on) tape.textContent = tape.dataset.text.replace("#", n + 1);
+    tape.classList.toggle("on", on);
+  };
+
   const draw = () => {
     if (!root.classList.contains("started")) wait();
+    announce();
     const n = cues().findLastIndex((c) => c.a <= time + 0.02);
     const now = n >= 0 && time < cues()[n].b ? n : -1;
     if (now !== cue) {
@@ -412,8 +424,9 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
               if (player.getPlayerState() !== 1 || performance.now() - jumped < 1000) return;
               const now = player.getCurrentTime();
               time = Math.min(fromTape(now), end);
-              // It has reached a blank stretch.
+              // It has reached a blank stretch, or the one after the end.
               if (onTape(time) - now > 1) tube();
+              if (now > onTape(end)) player.pauseVideo();
               draw();
               keep(time);
             }, 250);

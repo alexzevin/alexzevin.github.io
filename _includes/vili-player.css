@@ -150,9 +150,18 @@
     opacity 0.4s,
     visibility 0.4s;
 }
-.watch:is(.started, .big) .title {
+.watch:is(.started, .big) .title,
+.watch .tape:not(.on) {
   visibility: hidden;
   opacity: 0;
+}
+.watch .tape.on {
+  visibility: visible;
+  opacity: 1;
+}
+/* Phones put their own buttons in the corners. */
+.native .tape {
+  text-align: center;
 }
 .screen::after {
   content: "";
