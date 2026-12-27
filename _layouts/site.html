@@ -49,14 +49,14 @@
       });
     </script>
     <link rel="stylesheet" href="/assets/css/home.css" />
-    <link rel="stylesheet" href="/assets/css/contact.css?2" />
+    <link rel="stylesheet" href="/assets/css/contact.css?3" />
     <style>
       {% include accessibility.css %}
       {% include page-crossing.css %}
     </style>
     <script type="application/json" id="routes">{{ site.data.routes | jsonify }}</script>
     {% comment %} An address that opens a card waits up to 2 seconds for it, so the page doesn’t show without it first. {% endcomment %}
-    <script type="module" src="/assets/contact.js?2"{% if page.url != "/" %} blocking="render"{% endif %}></script>
+    <script type="module" src="/assets/contact.js?3"{% if page.url != "/" %} blocking="render"{% endif %}></script>
     {% if page.url != "/" %}<script>
       setTimeout(() => document.querySelector("[blocking]").removeAttribute("blocking"), 2000);
     </script>{% endif %}

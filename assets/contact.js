@@ -239,7 +239,9 @@ const iconParts = [
   [17, 6.7, 14, 2.7],
 ];
 const projects = dialog.querySelector("#projects");
+const grounds = projects.querySelectorAll(".ground");
 const stackCards = () => [...projects.querySelectorAll(".cards > li:not(.spare)")];
+const withShadow = (card) => [card, grounds[stackCards().indexOf(card)]];
 function placeCards(cards) {
   cards.forEach((card, i) => {
     card.style.setProperty("--depth", i);
@@ -314,17 +316,18 @@ function bringForward(card) {
   const middle = 0.46;
   const move = (c, transform, [away, back]) => {
     const [from, to] = [before.get(c), after.get(c)];
-    animate(
-      c,
-      [
-        { transform: from.transform, easing: away },
-        { transform, offset: middle, easing: back },
-        { transform: to.transform },
-      ],
-      time,
-      0,
-      "linear",
-    );
+    for (const part of withShadow(c))
+      animate(
+        part,
+        [
+          { transform: from.transform, easing: away },
+          { transform, offset: middle, easing: back },
+          { transform: to.transform },
+        ],
+        time,
+        0,
+        "linear",
+      );
     // They change places while they don't overlap.
     animate(
       c,
@@ -356,20 +359,13 @@ function bringForward(card) {
       "ease-in-out",
     );
     if (c !== card && c !== last)
-      animate(c, [{ transform: from.transform }, { transform: to.transform }], time, 0, "ease-in-out");
+      for (const part of withShadow(c))
+        animate(part, [{ transform: from.transform }, { transform: to.transform }], time, 0, "ease-in-out");
   }
   for (const c of [card, last]) changeWords(c, before.get(c).words, after.get(c).words, time);
   animate(
     projects.querySelector(".close"),
     [{ opacity: 1 }, { opacity: 0, offset: 0.15 }, { opacity: 0, offset: 0.75 }, { opacity: 1 }],
-    time,
-    0,
-    "linear",
-  );
-  // The shadow is gone while neither card is on it.
-  animate(
-    projects.querySelector(".ground"),
-    [{ opacity: 1 }, { opacity: 0, offset: middle }, { opacity: 0, offset: 0.65 }, { opacity: 1 }],
     time,
     0,
     "linear",
@@ -383,29 +379,47 @@ function partTransform(trigger, index) {
   return `translate(${icon.left + x - home.left}px,${icon.top + y - home.top}px) scale(${width / home.width},${height / home.height})`;
 }
 function dealCards(trigger) {
-  const width = projects.querySelector(".cards").offsetWidth;
+  const stack = projects.querySelector(".cards");
+  const width = stack.offsetWidth;
+  const close = projects.querySelector(".close");
   stackCards().forEach((card, i) => {
     const { transform } = getComputedStyle(card);
     const start = partTransform(trigger, i);
     if (i === 0) {
-      animate(card, [{ transform: start }, { transform: "none" }], 400, 0, "cubic-bezier(.28,.05,.14,1)");
+      // The close button grows from the same corner as the card it's on.
+      const transformOrigin = `${stack.offsetLeft - close.offsetLeft}px ${stack.offsetTop - close.offsetTop}px`;
+      const grow = (part, look) =>
+        animate(
+          part,
+          [
+            { transform: start, ...look },
+            { transform: "none", ...look },
+          ],
+          400,
+          0,
+          "cubic-bezier(.28,.05,.14,1)",
+        );
+      for (const part of withShadow(card)) grow(part);
+      grow(close, { transformOrigin });
+      animate(close, [{ opacity: 0 }, { opacity: 1 }], 150, 70);
     } else {
       const scale = new DOMMatrix(transform).a;
-      animate(
-        card,
-        [
-          { transform: start, easing: "cubic-bezier(.28,.05,.14,1)" },
-          {
-            transform: `translate(${((1 - scale) * width) / 2}px,${-9 * i}px) scale(${scale})`,
-            offset: 0.46,
-            easing: "cubic-bezier(.2,.9,.25,1.12)",
-          },
-          { transform },
-        ],
-        860,
-        0,
-        "linear",
-      );
+      for (const part of withShadow(card))
+        animate(
+          part,
+          [
+            { transform: start, easing: "cubic-bezier(.28,.05,.14,1)" },
+            {
+              transform: `translate(${((1 - scale) * width) / 2}px,${-9 * i}px) scale(${scale})`,
+              offset: 0.46,
+              easing: "cubic-bezier(.2,.9,.25,1.12)",
+            },
+            { transform },
+          ],
+          860,
+          0,
+          "linear",
+        );
     }
     animate(card.querySelector(i ? ".strip" : ".face"), [{ opacity: 0 }, { opacity: 1 }], i ? 220 : 150, i ? 400 : 70);
   });
@@ -435,8 +449,6 @@ function dealCards(trigger) {
       "linear",
     );
   }
-  animate(projects.querySelector(".close"), [{ opacity: 0 }, { opacity: 1 }], 200, 260);
-  animate(projects.querySelector(".ground"), [{ opacity: 0 }, { opacity: 1 }], 200, 260);
 }
 const projectCards = stackCards();
 for (const card of projectCards) card.querySelector(".strip").onclick = () => bringForward(card);
@@ -510,13 +522,17 @@ function closePanel() {
   const current = panel.getBoundingClientRect();
   const opacity = getComputedStyle(panel).opacity;
   const dim = getComputedStyle(shade).opacity;
-  const stacked = panel === projects && stackCards().map((card) => getComputedStyle(card).transform);
+  const parts = panel === projects ? [...stackCards(), ...grounds, panel.querySelector(".close")] : [];
+  const looks = () =>
+    parts.map((part) => {
+      const { transform, transformOrigin, opacity } = getComputedStyle(part);
+      return { transform, transformOrigin, opacity };
+    });
+  const before = looks();
   settle();
   // Cards that were still moving finish on the way.
-  if (stacked)
-    stackCards().forEach((card, i) =>
-      animate(card, [{ transform: stacked[i] }, { transform: getComputedStyle(card).transform }], 280),
-    );
+  const after = looks();
+  parts.forEach((part, i) => animate(part, [before[i], after[i]], 280));
   const box = panel.getBoundingClientRect();
   const target = trigger.getBoundingClientRect();
   const x = target.left + target.width / 2 - box.left - box.width / 2;

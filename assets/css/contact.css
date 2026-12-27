@@ -1028,16 +1028,21 @@ dialog button.close:focus-visible {
 .projects .cards {
   display: grid;
 }
-/* The cards share this shadow. Safari falls behind when each card moves with a large one of its own. */
+/* The cards' shadows are apart from them. Safari falls behind when a card changes color with a large shadow of its own. */
 .projects .ground {
   position: absolute;
   inset: calc((var(--count) - 1) * var(--step)) 0 0;
   border-radius: 24px;
   box-shadow: var(--drop);
 }
+.projects .ground,
 .projects .cards > li {
-  --k: min(var(--depth), 3);
+  --k: min(var(--depth, 0), 3);
   --s: calc(1 - var(--k) * 0.07);
+  transform-origin: 0 0;
+  transform: translate(calc((1 - var(--s)) * 50%), calc(var(--depth, 0) * -1 * var(--step))) scale(var(--s));
+}
+.projects .cards > li {
   grid-area: 1/1;
   position: relative;
   z-index: calc(20 - var(--depth));
@@ -1045,8 +1050,6 @@ dialog button.close:focus-visible {
   border-radius: 24px;
   background: color-mix(in srgb, var(--far) calc(var(--k) * 33.33%), var(--front));
   box-shadow: 0 -6px 22px var(--shade);
-  transform-origin: 0 0;
-  transform: translate(calc((1 - var(--s)) * 50%), calc(var(--depth) * -1 * var(--step))) scale(var(--s));
 }
 @supports not (color: color-mix(in srgb, red, red)) {
   .projects .cards > li {
