@@ -3,9 +3,10 @@
   <div class="ground"></div>
   <ul class="cards">
     <li>
-      <button class="strip" type="button"><strong>{{ text.title }}</strong></button>
+      <button class="strip" type="button"><strong>{{ text.title }}</strong><span>{{ text.caption }}</span></button>
       <div class="face">
         <h2 tabindex="-1">{{ text.title }}</h2>
+        <p class="city">{{ text.caption }}</p>
         <ul class="list">
           {% for person in site.data.stories.people %}
           <li>
