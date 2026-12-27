@@ -785,6 +785,7 @@ if (dialog.showModal) {
     trigger.setAttribute("aria-haspopup", "dialog");
     trigger.setAttribute("aria-controls", dialog.id);
     trigger.onclick = () => {
+      if (dialog.open) return;
       const route = Object.values(routes).find((item) => item.panel === trigger.dataset.panel);
       if (route && currentRoute() === routes.home) navigate(route);
       openPanel(trigger);

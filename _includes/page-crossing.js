@@ -24,6 +24,8 @@ if ((isStory(cameFrom) || isStory(location.href)) && cameFrom && inEnglish(cameF
   const drawn = () => document.documentElement.classList.remove("drawing");
   requestAnimationFrame(() => requestAnimationFrame(drawn));
   setTimeout(drawn, 1500);
+  // Then forget it, so turning reduced motion off later doesn't replay the fade.
+  setTimeout(() => delete document.documentElement.dataset.arriving, 2500);
 }
 // Load pages one tap away and their first pictures early, so they arrive whole.
 const loadAhead = (links) => {
