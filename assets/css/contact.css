@@ -947,6 +947,7 @@ dialog button.close:focus-visible {
   --wash: #eef4fa;
   --front: #fff;
   --far: #c8d6e6;
+  --behind: #edf1f7;
   --shade: #071c3a24;
   width: min(100%, 372px);
   padding: calc((var(--count) - 1) * var(--step)) 0 0;
@@ -1046,6 +1047,14 @@ dialog button.close:focus-visible {
   transform-origin: 0 0;
   transform: translate(calc((1 - var(--s)) * 50%), calc(var(--depth) * -1 * var(--step))) scale(var(--s));
 }
+@supports not (color: color-mix(in srgb, red, red)) {
+  .projects .cards > li {
+    background: var(--front);
+  }
+  .projects .cards > li:not(.top) {
+    background: var(--behind);
+  }
+}
 .projects .face {
   grid-area: 1/1;
   display: flex;
@@ -1138,6 +1147,7 @@ dialog button.close:focus-visible {
     --wash: #ffffff14;
     --front: #1c1c1e;
     --far: #313136;
+    --behind: #232326;
     --shade: #0007;
   }
   .projects :focus-visible {
