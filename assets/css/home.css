@@ -107,6 +107,10 @@ h1 {
   letter-spacing: -0.01em;
   text-shadow: 8px 8px 15px #0009;
 }
+/* The first and last letters don't have the same space beside them. This puts the name in the exact middle. */
+header h1 {
+  text-indent: 0.066em;
+}
 /* When four buttons don't fit in one row, there are two in each. The labels hang below the buttons, in the gap. */
 nav {
   --gap: 1.5em;

@@ -46,6 +46,8 @@ h2 {
     300 2.625rem/1.08 "Source Sans Pro",
     sans-serif;
   letter-spacing: -0.01em;
+  /* As on the homepage, the space beside the first and last letters isn't the same. */
+  text-indent: 0.066em;
   outline: none;
 }
 dialog button,
@@ -1068,6 +1070,10 @@ dialog button.close:focus-visible {
   flex-direction: column;
   padding: 30px var(--pad) 10px;
   overflow: hidden;
+}
+.projects h2,
+.projects .strip strong {
+  text-indent: -0.08em;
 }
 .projects h2 {
   padding-inline: 34px;
