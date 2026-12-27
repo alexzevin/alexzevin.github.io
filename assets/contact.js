@@ -438,35 +438,6 @@ function dealCards(trigger) {
   animate(projects.querySelector(".close"), [{ opacity: 0 }, { opacity: 1 }], 200, 260);
   animate(projects.querySelector(".ground"), [{ opacity: 0 }, { opacity: 1 }], 200, 260);
 }
-function gatherCards(trigger, from) {
-  stackCards().forEach((card, i) => {
-    animate(
-      card,
-      [{ transform: from[i] }, { transform: partTransform(trigger, i) }],
-      320,
-      0,
-      "cubic-bezier(.5,.01,.2,1)",
-    );
-    animate(card, [{ opacity: 1 }, { opacity: 1, offset: 0.75 }, { opacity: 0 }], 320, 0, "linear");
-    animate(card.querySelector(i ? ".strip" : ".face"), [{ opacity: 1 }, { opacity: 0 }], 170, 0, "linear");
-  });
-  if (from.length === 2) {
-    const spare = projects.querySelector(".spare");
-    const { transform } = getComputedStyle(spare);
-    animate(
-      spare,
-      [
-        { visibility: "visible", transform },
-        { visibility: "visible", transform: partTransform(trigger, 2) },
-      ],
-      320,
-      0,
-      "cubic-bezier(.5,.01,.2,1)",
-    );
-    animate(spare, [{ opacity: 1 }, { opacity: 1, offset: 0.75 }, { opacity: 0 }], 320, 0, "linear");
-  }
-  animate(projects.querySelector(".close"), [{ opacity: 1 }, { opacity: 0 }], 120, 0, "linear");
-}
 const projectCards = stackCards();
 for (const card of projectCards) card.querySelector(".strip").onclick = () => bringForward(card);
 
@@ -541,12 +512,11 @@ function closePanel() {
   const dim = getComputedStyle(shade).opacity;
   const stacked = panel === projects && stackCards().map((card) => getComputedStyle(card).transform);
   settle();
-  if (stacked) {
-    trigger.classList.remove("launching");
-    gatherCards(trigger, stacked);
-    animate(shade, [{ opacity: dim }, { opacity: 0 }], 320).onfinish = finishClose;
-    return;
-  }
+  // Cards that were still moving finish on the way.
+  if (stacked)
+    stackCards().forEach((card, i) =>
+      animate(card, [{ transform: stacked[i] }, { transform: getComputedStyle(card).transform }], 280),
+    );
   const box = panel.getBoundingClientRect();
   const target = trigger.getBoundingClientRect();
   const x = target.left + target.width / 2 - box.left - box.width / 2;
