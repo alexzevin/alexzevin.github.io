@@ -1,0 +1,22 @@
+@view-transition {
+  navigation: auto;
+}
+html.crossing::view-transition-old(root) {
+  z-index: 0;
+  animation: 0.28s ease both -ua-view-transition-fade-out;
+  mix-blend-mode: plus-lighter;
+}
+html.crossing::view-transition-new(root) {
+  animation: 0.28s ease both -ua-view-transition-fade-in;
+  mix-blend-mode: plus-lighter;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+.reduce-motion::view-transition-group(*),
+html.reduce-motion::view-transition-old(*),
+html.reduce-motion::view-transition-new(*) {
+  animation: none;
+}

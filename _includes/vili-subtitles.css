@@ -10,9 +10,7 @@
   --text: #e9e9eb;
   --muted: #a5a6ab;
   --line: #ffffff24;
-  --shadow: 0 0 0 1px #ffffff1f, 0 12px 32px #000a;
   --dot: #8cc4ea;
-  --kill: #ff8a7d;
   --head: 300 2.25rem/1.2 "Source Sans Pro", Helvetica, Arial, sans-serif;
 }
 * {
@@ -42,7 +40,7 @@ main {
 h1 {
   margin: 0;
   font:
-    300 clamp(2.25rem, 11.5vw, 4rem)/1.1 "Source Sans Pro",
+    300 clamp(2.25rem, 10.5vw, 4rem)/1.12 "Source Sans Pro",
     Helvetica,
     Arial,
     sans-serif;
@@ -62,9 +60,7 @@ p {
   margin: 0 0 1.15em;
   text-wrap: pretty;
 }
-.note,
-figcaption,
-.ref a {
+.note {
   color: var(--muted);
 }
 a {
@@ -78,144 +74,20 @@ a:focus-visible,
   border-radius: 2px;
 }
 
-@view-transition {
-  navigation: auto;
-}
-h1 a {
-  color: inherit;
-  text-decoration: none;
-}
-nav {
-  display: flex;
-  gap: 28px;
-  font-size: 0.9375rem;
-}
-nav a {
-  position: relative;
-  padding: 8px 0;
-  color: var(--muted);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-nav a:hover,
-nav a[aria-current] {
-  color: var(--text);
-}
-nav a::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 3px;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.25s;
-}
-nav a:hover::after {
-  transform: none;
-  opacity: 0.45;
-}
-nav a[aria-current]::after {
-  transform: none;
-  opacity: 1;
-}
-nav a[aria-current]::after {
-  view-transition-name: nav-line;
-}
 section {
   margin-top: 88px;
   scroll-margin-top: 24px;
 }
-.lead {
-  margin-top: 48px;
-}
-.guide {
-  margin-top: 56px;
-}
-figure {
-  margin: 40px 0;
-}
-.hero {
-  margin: 0;
-}
-.hero img {
-  aspect-ratio: 1536/1002;
-  object-fit: cover;
-}
-figure img,
-figure svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-figure > img,
-.base {
-  border-radius: 3px;
-  box-shadow: var(--shadow);
-}
-.note,
-figcaption {
+.note {
   margin: 12px 0 0;
   font-size: 0.875rem;
   line-height: 1.5;
-}
-.credit {
-  display: block;
-}
-figcaption b {
-  color: var(--text);
-  font-weight: 600;
-}
-.pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin-block: 40px;
-}
-.pair figure {
-  margin: 0;
-}
-.quote {
-  margin-block: 36px;
-}
-h2 + .quote {
-  margin-top: 0;
-}
-blockquote {
-  margin: 0;
-}
-blockquote p {
-  margin: 0;
-  font:
-    300 1.75rem/1.35 "Source Sans Pro",
-    Helvetica,
-    Arial,
-    sans-serif;
-  text-wrap: balance;
-}
-.quote figcaption {
-  margin-top: 8px;
-}
-.ref {
-  font-size: 0.75rem;
-  line-height: 0;
-}
-.ref a {
-  margin-left: 3px;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.ref a:hover {
-  text-decoration: underline;
 }
 table {
   border-collapse: collapse;
   width: 100%;
   font-size: 0.9375rem;
   line-height: 1.5;
-}
-section > table {
-  margin-block: 0 32px;
 }
 th,
 td {
@@ -234,21 +106,7 @@ tbody th {
 .scroll:has(table) {
   overflow-x: auto;
 }
-.scroll.wide {
-  margin-block: 36px;
-}
-.cmp {
-  min-width: 860px;
-}
-.cmp th:first-child {
-  width: 14%;
-}
-.cmp td:not(:first-child),
-.cmp thead th {
-  width: 21.5%;
-}
-ul,
-ol {
+ul {
   margin-block: 0 1.15em;
   padding-left: 1.25em;
 }
@@ -258,41 +116,16 @@ li {
 li::marker {
   color: var(--muted);
 }
-.src {
-  padding-left: 2em;
-  font-size: 0.9375rem;
-  line-height: 1.55;
-}
-.src li {
-  margin-bottom: 1em;
-  padding-left: 0.35em;
-  scroll-margin-top: 24px;
-}
-.src b {
-  font-weight: 600;
-}
-.src a {
-  color: var(--muted);
-  overflow-wrap: anywhere;
-}
-li:target {
-  outline: 1px solid var(--line);
-  outline-offset: 8px;
-  border-radius: 2px;
-}
 section > * {
   max-width: 660px;
   margin-inline: auto;
 }
-section > .wide {
-  max-width: none;
-}
-section > .note {
-  margin: 40px auto 0;
+main > .note {
+  margin-top: 56px;
 }
 
 .title {
-  margin: 56px 0 0;
+  padding-top: 20px;
 }
 .title h2 {
   margin: 0;
@@ -306,19 +139,6 @@ section > .note {
   max-width: none;
   margin: 24px 0 0;
   text-wrap: wrap;
-}
-.jump {
-  margin: 20px 0 0;
-}
-.jump a::after {
-  content: "";
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin: 0 3px 4px 12px;
-  border: solid var(--muted);
-  border-width: 0 1.5px 1.5px 0;
-  transform: rotate(45deg);
 }
 .stats {
   display: grid;
@@ -352,6 +172,7 @@ section > .note {
   border-top: 1px solid var(--line);
 }
 .spec h2 {
+  align-self: start;
   margin: 0;
   font-family: inherit;
   font-size: 1.0625rem;
@@ -450,28 +271,12 @@ pre:focus-visible {
 .hear {
   min-width: 580px;
 }
-@media screen {
-  .unused img {
-    filter: invert(0.91) hue-rotate(180deg) saturate(0.35);
-  }
-  .paper img {
-    filter: brightness(0.88);
-  }
-}
 @media (max-width: 800px) {
   body {
     font-size: 1.0625rem;
   }
-  nav {
-    gap: 20px;
-  }
   .stats {
     grid-template-columns: 1fr 1fr;
-  }
-  @media (max-width: 480px) {
-    .title {
-      margin-top: 20px;
-    }
   }
   .stats div {
     padding: 12px 0;
@@ -494,6 +299,9 @@ pre:focus-visible {
     display: block;
     max-width: 400px;
     margin: auto;
+    position: relative;
+    /* Centers the boxes rather than the whole drawing, which has a label on one side. */
+    left: clamp(0px, (100% - 400px) / 2, 25px);
   }
   pre {
     padding: 14px;
@@ -507,7 +315,7 @@ pre:focus-visible {
   .hear th {
     padding-right: 8px;
   }
-  @media (max-width: 360px) {
+  @media (max-width: 380px) {
     .spec tbody th {
       white-space: normal;
     }
@@ -516,45 +324,23 @@ pre:focus-visible {
     font-size: 1.875rem;
     margin-bottom: 20px;
   }
-  blockquote p {
-    font-size: 1.5rem;
-  }
   section {
     margin-top: 64px;
   }
-  .lead {
-    margin-top: 36px;
-  }
-  .guide {
-    margin-top: 40px;
-  }
-  .pair {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-  }
 }
 
-#transcript {
-  padding-top: 1px;
-}
-#transcript > p {
-  margin-bottom: 32px;
-}
-#transcript > p:has(+ .other) {
-  margin-bottom: 16px;
+#transcript p + details {
+  margin-top: 20px;
 }
 details {
   border-top: 1px solid var(--line);
-}
-details:last-child {
-  border-bottom: 1px solid var(--line);
 }
 summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 18px 4px 18px 0;
+  padding: 14px 4px 14px 0;
   cursor: pointer;
   list-style: none;
   -webkit-tap-highlight-color: transparent;
@@ -569,11 +355,9 @@ summary:focus-visible {
 }
 summary b {
   display: block;
-  font:
-    300 1.625rem/1.25 "Source Sans Pro",
-    Helvetica,
-    Arial,
-    sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
 }
 summary small {
   display: block;
@@ -641,7 +425,7 @@ summary::after {
 }
 @media screen {
   #transcript {
-    --bar: calc(5.5rem + env(safe-area-inset-top));
+    --bar: calc(48px + env(safe-area-inset-top));
   }
   [open] > summary {
     position: sticky;
@@ -654,20 +438,12 @@ summary::after {
     scroll-margin-top: 4.5rem;
   }
 }
-@media screen and (max-width: 720px) {
-  #transcript {
-    --bar: calc(3.2rem + env(safe-area-inset-top));
-  }
-}
 @media (max-width: 800px) {
   .tr p {
     grid-template-columns: 3.75rem minmax(0, 1fr);
   }
   .tr h3 {
     margin-left: 3.75rem;
-  }
-  summary b {
-    font-size: 1.4375rem;
   }
 }
 
@@ -679,43 +455,10 @@ summary::after {
     animation-delay: 0.5s;
   }
 }
-/* Between the two pages, the old one fades off the new one, so the header they share stays still. */
-::view-transition-old(root) {
-  z-index: 1;
-  animation: fade-out 0.35s both;
-  mix-blend-mode: normal;
-}
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-@media (prefers-reduced-motion: reduce) {
-  @view-transition {
-    navigation: none;
-  }
-  nav a,
-  nav a::after {
-    transition: none;
-  }
-}
-.reduce-motion::view-transition-group(*),
-.reduce-motion::view-transition-old(*),
-.reduce-motion::view-transition-new(*) {
-  animation: none;
-}
-.reduce-motion nav a,
-.reduce-motion nav a::after {
-  transition: none;
-}
 @keyframes rise {
   from {
     opacity: 0;
     transform: translateY(1em);
-  }
-}
-@keyframes fade-out {
-  to {
-    opacity: 0;
   }
 }
 @page {
@@ -735,9 +478,7 @@ summary::after {
     --text: #000;
     --muted: #444;
     --line: #bbb;
-    --shadow: none;
     --dot: #1d5f8a;
-    --kill: #b3261e;
   }
   * {
     print-color-adjust: exact;
@@ -751,9 +492,6 @@ summary::after {
     max-width: none;
     padding: 0;
   }
-  nav {
-    display: none;
-  }
   h2 {
     font-size: 21pt;
     margin-bottom: 12pt;
@@ -765,73 +503,17 @@ summary::after {
   section {
     margin-top: 30pt;
   }
-  section > *,
-  section > .note {
+  section > * {
     max-width: none;
     margin-inline: 0;
   }
-  .quote,
-  figure,
   table,
   tr,
   li {
     break-inside: avoid;
   }
-  .quote {
-    break-after: avoid;
-    margin-block: 16pt;
-  }
-  blockquote p {
-    font-size: 16pt;
-  }
-  figure {
-    margin-block: 18pt;
-  }
-  .pair {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16pt;
-    margin-block: 18pt;
-  }
   .scroll {
     overflow: visible;
-  }
-  .cmp {
-    min-width: 0;
-    font-size: 8.5pt;
-  }
-  .cmp td,
-  .cmp th {
-    padding: 5pt 8pt 5pt 0;
-  }
-  .paper img {
-    width: 3.2in;
-  }
-  .map:not(.wide) {
-    max-width: 4.6in;
-  }
-  .card {
-    display: none;
-  }
-  .print {
-    display: block;
-  }
-  .screen {
-    display: none;
-  }
-  .map.wide .base {
-    width: 100%;
-  }
-  .points button {
-    font-size: 8pt;
-  }
-  .points .b::before {
-    box-shadow: 0 0 0 1.5px #1d5f8a;
-  }
-  .map.wide .r span {
-    left: 24px;
-  }
-  #places ul {
-    break-inside: avoid;
   }
   p {
     orphans: 3;

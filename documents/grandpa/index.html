@@ -10,16 +10,16 @@ redirect_from:
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Vili Zevin</title>
+    <title>{{ site.data.stories.people[0].en.heading }}: Vili Zevin’s story</title>
+    {% include font-preload.html %}
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <meta name="robots" content="noindex" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#161618" />
     <meta
       name="description"
       content="Vili Zevin survived the Holocaust as a boy in Minsk. He recorded his testimony in 1995."
     />
-    <meta property="og:title" content="Vili Zevin" />
+    <meta property="og:title" content="{{ site.data.stories.people[0].en.heading }}: Vili Zevin’s story" />
     <meta
       property="og:description"
       content="Vili Zevin survived the Holocaust as a boy in Minsk. He recorded his testimony in 1995."
@@ -29,6 +29,7 @@ redirect_from:
     <meta property="og:image" content="https://www.alexzevin.com/documents/grandpa/images/share.jpg" />
     <meta property="og:image:alt" content="Vili Zevin at the table with his grandson" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://www.alexzevin.com/dedushka-vili/" />
     <link rel="alternate" hreflang="en" href="https://www.alexzevin.com/dedushka-vili/" />
     <link rel="alternate" hreflang="ru" href="https://www.alexzevin.com/dedushka-vili/ru/" />
     <link rel="alternate" hreflang="x-default" href="https://www.alexzevin.com/dedushka-vili/" />
@@ -36,10 +37,7 @@ redirect_from:
       try {
         if (localStorage.getItem("reduceMotion") === "true") document.documentElement.classList.add("reduce-motion");
       } catch {}
-      // Skip the entrance when coming from the other page.
-      if (document.referrer.startsWith(location.origin + "/dedushka-vili/"))
-        document.documentElement.classList.add("between");
-      {% include vili-navigation.js %}
+      {% include story-page.js %}
       // Have the other page's first photo ready.
       addEventListener("load", () => {
         new Image().src = "/documents/grandpa/images/1941-06-engels-street.webp";
@@ -47,24 +45,14 @@ redirect_from:
     </script>
     <style>
       {% include vili-story.css %}
-      {% include vili-navigation.css %}
+      {% include story-header.css %}
+      {% include accessibility.css %}
+      {% include page-crossing.css %}
     </style>
+    <script type="module" src="/assets/motion.js"></script>
   </head>
   <body>
-    <header>
-      <div class="bar">
-        <h1><a href="/dedushka-vili/">Vili Zevin</a></h1>
-        <nav aria-label="Pages about Vili">
-          <a href="/dedushka-vili/" aria-current="page">Story</a><a href="/dedushka-vili/history/">History</a
-          ><a href="/dedushka-vili/subtitles/">Subtitles</a>
-          <span class="lang"
-            ><span>EN</span><span aria-hidden="true">/</span
-            ><a lang="ru" hreflang="ru" href="/dedushka-vili/ru/" aria-label="RU, Русский">RU</a></span
-          >
-        </nav>
-      </div>
-      <p class="dates">July 10, 1931 – June 2, 2020</p>
-    </header>
+    {% include story-header.html %}
     <main>
       <figure>
         <img
@@ -176,9 +164,8 @@ redirect_from:
           He grew up to be an electrical power engineer in Minsk and had two children, my aunt Natasha and my dad, Igor.
         </p>
         <p>
-          On paper he was Vilij, and later, in Israel, Williy. To his wife and family he was Vilya, or Vilik when they
-          were being tender. It was hardly a Russian name, and my dad remembers that in his time it could be enough to
-          provoke antisemites.
+          On paper he was Vilij, and later, in Israel, Williy. To family he was Vilya or, tenderly, Vilik. His name
+          didn’t sound Russian, and my dad remembers that in his time it stirred up antisemites.
         </p>
         <p>
           He spent his later years in Ashkelon, Israel. He didn’t talk about the war, and the people he worked with
@@ -217,6 +204,7 @@ redirect_from:
         </figure>
       </div>
 
+      <p class="note">{{ site.data.stories.en.closing }}</p>
       <p class="note">
         His story is taken from
         <a href="https://vha.usc.edu/testimony/7547">his interview in the USC Shoah Foundation archive</a>. The history
@@ -225,5 +213,6 @@ redirect_from:
         and <a href="https://www.yadvashem.org/odot_pdf/Microsoft%20Word%20-%206501.pdf">Yad Vashem</a>.
       </p>
     </main>
+    {% include accessibility.html %}
   </body>
 </html>

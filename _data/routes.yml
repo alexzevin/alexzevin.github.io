@@ -7,6 +7,12 @@ profile:
   panel: linkedin
   title: Profile | Alex Zevin
   description: Explore Alex Zevin’s work as a software engineer at Apple, previous experience, and degrees from UT Austin and the University of Connecticut.
+projects:
+  path: /projects/
+  panel: projects
+  title: Projects | Alex Zevin
+  description: Family Stories and FireTweet, two projects by Alex Zevin.
+  noindex: true
 github:
   path: /github/
   panel: github

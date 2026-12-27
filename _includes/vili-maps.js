@@ -37,7 +37,8 @@ const open = (li = null) => {
   tip.innerHTML = li.querySelector(".card").innerHTML;
   place(li);
   const below = tip.getBoundingClientRect().bottom + 12 - innerHeight;
-  if (below > 0) scrollBy({ top: below, behavior: "smooth" });
+  const still = document.documentElement.classList.contains("reduce-motion");
+  if (below > 0) scrollBy({ top: below, behavior: still ? "auto" : "smooth" });
 };
 
 document.querySelectorAll(".points li").forEach((li) => {
@@ -67,7 +68,7 @@ document.addEventListener("keydown", (e) => {
   touch = onNote = false;
   if (e.key === "Escape") {
     open();
-    document.activeElement.blur();
+    document.activeElement.closest(".points button")?.blur();
   }
 });
 let width = innerWidth;

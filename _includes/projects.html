@@ -1,0 +1,48 @@
+{% assign text = site.data.stories.en %}
+<section id="projects" class="card github projects" style="--count: {{ site.data.projects.size | plus: 1 }}" hidden>
+  <ul class="cards">
+    {% for project in site.data.projects %}
+    <li>
+      <button class="strip" type="button"><strong>{{ project.name }}</strong><span>{{ project.caption }}</span></button>
+      <div class="face">
+        <h2 tabindex="-1">{{ project.name }}</h2>
+        <p class="city">{{ project.caption }}</p>
+        <ul class="list">
+          {% for link in project.links %}
+          <li>
+            <a class="row" href="{{ link.url }}" target="_blank" rel="noopener">
+              <span><strong>{{ link.label }}</strong><span>{{ link.where }}</span></span>
+              <span class="sr-only">(opens in a new tab)</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M6.5 5H15v8.5" /></svg>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </li>
+    {% endfor %}
+    <li>
+      <button class="strip" type="button"><strong>{{ text.title }}</strong></button>
+      <div class="face">
+        <h2 tabindex="-1">{{ text.title }}</h2>
+        <ul class="list">
+          {% for person in site.data.stories.people %}
+          <li>
+            <a class="row" href="{{ person.path }}">
+              <span class="person"><span>{{ person.en.heading }}</span> <strong>{{ person.en.who }}</strong></span>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10H16.5M11 4.5 16.5 10 11 15.5" /></svg>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </li>
+    <li class="spare" aria-hidden="true"></li>
+  </ul>
+  <button class="close" aria-label="Close projects">
+    <svg viewBox="0 0 30 30" aria-hidden="true">
+      <circle cx="15" cy="15" r="15" fill="currentColor" fill-opacity=".08" />
+      <path d="M10 10L20 20M20 10L10 20" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" />
+    </svg>
+  </button>
+</section>

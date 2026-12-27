@@ -1,0 +1,624 @@
+@media screen {
+  :root {
+    --edge: max(22px, env(safe-area-inset-left), env(safe-area-inset-right));
+    --column: max(var(--edge), 50% - 440px);
+  }
+  html {
+    scroll-padding-top: calc(48px + 1.25rem + env(safe-area-inset-top));
+  }
+}
+header {
+  display: contents;
+}
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  height: calc(48px + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) var(--column) 0;
+  background: rgb(22 22 24 / 0.82);
+  -webkit-backdrop-filter: blur(22px) saturate(1.8);
+  backdrop-filter: blur(22px) saturate(1.8);
+  box-shadow: 0 1px #fff0;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  transition: box-shadow 0.25s;
+}
+.past .bar {
+  box-shadow: 0 1px #ffffff1a;
+}
+.bar svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.home-link,
+.stories-button,
+.lang a {
+  color: #b2b3b8;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.home-link:hover,
+.stories-button:hover,
+.lang a:hover,
+:root:has(#stories:popover-open) .stories-button {
+  color: var(--text);
+}
+.home-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  margin-right: auto;
+  padding-right: 12px;
+}
+.home-link svg {
+  width: 17px;
+  margin-left: -3px;
+  transition: transform 0.25s;
+}
+.stories-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.stories-button svg {
+  width: 15px;
+  transition: transform 0.28s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+:root:has(#stories:popover-open) .stories-button svg {
+  transform: rotate(180deg);
+}
+.lang {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 10px;
+  font-size: 0.8125rem;
+}
+.lang [aria-hidden] {
+  margin-inline: 6px;
+  color: #ffffff59;
+}
+.lang a {
+  margin: -12px -10px;
+  padding: 12px 10px;
+}
+
+.story-title {
+  max-width: 924px;
+  margin: 48px auto 0;
+  padding-inline: var(--edge);
+  font:
+    300 1.625rem/1.3 "Source Sans Pro",
+    Helvetica,
+    Arial,
+    sans-serif;
+  color: #c6c7cc;
+}
+h1 {
+  max-width: 924px;
+  margin: 2px auto 0;
+  padding-inline: var(--edge);
+  text-wrap: balance;
+}
+h1 a {
+  color: inherit;
+  text-decoration: none;
+}
+.dates {
+  max-width: 924px;
+  margin: 8px auto 24px;
+  padding-inline: var(--edge);
+  color: var(--muted);
+}
+
+/* On wide screens the bar shows the tabs again once these are out of view. On small ones the same tabs scroll up into the
+   bar, which makes room for them: --pin goes from 0 to 1 on the way. */
+.tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 99px;
+  background: #ffffff0f;
+  font-size: 0.875rem;
+  line-height: 1;
+}
+.tabs a {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 99px;
+  color: #d0d1d6;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.tabs a:is(:hover, [aria-current]) {
+  color: var(--text);
+}
+.tabs a::before {
+  content: "";
+  position: absolute;
+  inset: -5px 0;
+}
+.tabs a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 99px;
+  background: #ffffff26;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.tabs a:hover::after {
+  opacity: 0.4;
+}
+.tabs a[aria-current]::after {
+  opacity: 1;
+}
+.tabs a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+  border-radius: 99px;
+}
+.sections {
+  display: flex;
+  max-width: 924px;
+  margin: 0 auto;
+  padding-inline: var(--edge);
+}
+.sections a[aria-current]::after {
+  view-transition-name: tab;
+}
+.again {
+  display: none;
+}
+
+.stories {
+  position: fixed;
+  inset: auto;
+  top: calc(50px + env(safe-area-inset-top));
+  right: max(12px, 50% - 454px);
+  --curve: 11px;
+  --inset: 6px;
+  width: max-content;
+  min-width: 232px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 64px - env(safe-area-inset-top));
+  margin: 0;
+  padding: var(--inset);
+  border: 0;
+  border-radius: calc(var(--curve) + var(--inset));
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: rgb(36 37 40 / 0.95);
+  -webkit-backdrop-filter: blur(30px) saturate(1.8);
+  backdrop-filter: blur(30px) saturate(1.8);
+  box-shadow:
+    0 0 0 0.5px #ffffff2e,
+    0 12px 36px #0008;
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  opacity: 0;
+  transform: scale(0.97);
+  transform-origin: calc(100% - 118px) 0;
+  transition:
+    opacity 0.15s,
+    transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    overlay 0.15s allow-discrete,
+    display 0.15s allow-discrete;
+}
+.stories:popover-open {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .stories:popover-open {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+.stories ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stories li {
+  margin: 0;
+}
+.stories li + li {
+  margin-top: 2px;
+}
+.entry {
+  display: block;
+  padding: 8px 12px 9px;
+  border-radius: var(--curve);
+  color: var(--text);
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.entry small {
+  display: block;
+  margin-bottom: 1px;
+  color: #a5a6ab;
+  font-size: 0.8125rem;
+}
+.entry strong {
+  display: block;
+  font-weight: 500;
+}
+.entry:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+  border-radius: var(--curve);
+}
+.entry[aria-current] {
+  background: #ffffff26;
+}
+.entry[aria-current] small {
+  color: #c6c7cc;
+}
+.entry:not([aria-current]):active {
+  background: #ffffff1a;
+}
+@media (hover: hover) and (pointer: fine) {
+  .stories {
+    --curve: 8px;
+    --inset: 5px;
+    min-width: 200px;
+    font-size: 0.875rem;
+  }
+  .entry {
+    padding: 6px 10px 7px;
+  }
+  .entry small {
+    font-size: 0.75rem;
+  }
+}
+@media (hover: hover) {
+  .home-link:hover svg {
+    transform: translateX(-2px);
+  }
+  .entry:not([aria-current], :active):hover {
+    background: #ffffff0f;
+  }
+}
+
+body {
+  position: relative;
+}
+body > .accessibility {
+  --ink: #b2b3b8;
+  --ring: #161618;
+  --panel: #2a2b2ef5;
+  --knob: #161618;
+  z-index: 3;
+}
+.accessibility button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.accessibility :is(button:hover, [aria-expanded="true"], #motion-settings) {
+  color: var(--text);
+}
+.accessibility [hidden] {
+  display: none !important;
+}
+@media (min-width: 1080px) {
+  body:not(:has(#player:not([hidden]))) > .accessibility {
+    position: fixed;
+  }
+}
+
+@media screen and (max-width: 720px) {
+  main {
+    display: flow-root;
+  }
+  .story-title {
+    margin-top: 24px;
+    font-size: 1.375rem;
+  }
+}
+@media screen and (min-width: 820px) {
+  h1 {
+    padding-right: calc(var(--edge) + 160px);
+  }
+  .dates {
+    line-height: 40px;
+  }
+  .dates:has(+ .sections) {
+    margin-bottom: 0;
+  }
+  .sections {
+    justify-content: flex-end;
+    margin: -40px auto 24px;
+    pointer-events: none;
+  }
+  .sections .tabs {
+    pointer-events: auto;
+  }
+  .again {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    left: 50%;
+    top: env(safe-area-inset-top);
+    height: 48px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 8px);
+    transition:
+      opacity 0.3s,
+      transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 0.3s;
+  }
+  .gone .again {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+  .again .tabs a {
+    height: 28px;
+    padding: 0 13px;
+  }
+  .again .tabs a::before {
+    inset: -10px 0;
+  }
+}
+@media screen and (max-width: 819.98px) {
+  .bar:has(.again) {
+    --side: calc(var(--edge) - var(--pin, 0) * (var(--edge) - var(--pinned-edge)));
+    padding-inline: var(--side);
+  }
+  :root {
+    --pinned-edge: var(--edge);
+    --left: 26px;
+    --right: 62px;
+  }
+  .dates {
+    line-height: 1.5;
+  }
+  .dates:has(+ .sections) {
+    margin-bottom: 16px;
+  }
+  .sections {
+    justify-content: center;
+    margin-bottom: 16px;
+    padding: 0 calc(var(--edge) + var(--pin, 0) * (var(--pinned-edge) - var(--edge) + var(--right))) 0
+      calc(var(--edge) + var(--pin, 0) * (var(--pinned-edge) - var(--edge) + var(--left)));
+    pointer-events: none;
+  }
+  .follow .sections {
+    position: sticky;
+    top: calc(4px + env(safe-area-inset-top));
+    z-index: 5;
+  }
+  .sections .tabs {
+    display: flex;
+    flex: 1;
+    max-width: calc(100% - var(--pin, 0) * max(0px, 100% - 340px));
+    pointer-events: auto;
+  }
+  .sections .tabs a {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0;
+  }
+  .bar:has(.again) :is(.home-link span, .stories-button span, .lang > span) {
+    opacity: calc(1 - 2 * var(--pin, 0));
+    overflow: hidden;
+  }
+  .bar:has(.again) :is(.home-link span, .stories-button span) {
+    max-width: calc((1 - var(--pin, 0)) * 9.5em);
+  }
+  .bar:has(.again) .lang > span {
+    max-width: calc((1 - var(--pin, 0)) * 2em);
+    margin-inline: calc((1 - var(--pin, 0)) * var(--space, 0px));
+  }
+  .lang > [aria-hidden] {
+    --space: 6px;
+  }
+  .bar:has(.again) :is(.home-link, .stories-button) {
+    position: relative;
+  }
+  .bar:has(.again) :is(.home-link, .stories-button)::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 -12px;
+  }
+  .bar:has(.again) .stories-button {
+    gap: calc((1 - var(--pin, 0)) * 4px);
+  }
+}
+@media screen and (min-width: 600px) and (max-width: 819.98px) {
+  :root {
+    --left: 62px;
+  }
+}
+@media screen and (max-width: 399px) {
+  :lang(ru) > body .bar {
+    font-size: 0.8125rem;
+    letter-spacing: -0.01em;
+  }
+  :lang(ru) > body .stories-button {
+    padding-inline: 4px;
+  }
+  :lang(ru) > body .home-link {
+    gap: 4px;
+    padding-right: 4px;
+  }
+  :lang(ru) > body .lang {
+    margin-left: 6px;
+    font-size: 0.75rem;
+  }
+  :lang(ru) > body .sections {
+    --right: 54px;
+  }
+  :lang(ru) > body .sections .tabs {
+    font-size: calc(0.875rem - var(--pin, 0) * 0.0625rem);
+  }
+}
+/* The Russian names only fit in the bar here if the longest gets a little more room than the others. */
+@media screen and (max-width: 374px) {
+  :lang(ru) > body .sections a:first-child {
+    flex-grow: calc(1 + var(--pin, 0) * 0.14);
+  }
+  :lang(ru) > body .sections a:nth-child(2) {
+    flex-grow: calc(1 - var(--pin, 0) * 0.06);
+  }
+}
+@media screen and (max-width: 360px) {
+  .bar {
+    font-size: 0.8125rem;
+  }
+  .stories-button {
+    padding-inline: 5px;
+  }
+  .home-link {
+    gap: 4px;
+    padding-right: 4px;
+  }
+  .lang {
+    margin-left: 6px;
+    font-size: 0.75rem;
+  }
+  .lang > [aria-hidden] {
+    --space: 4px;
+    margin-inline: 4px;
+  }
+  .sections .tabs {
+    font-size: 0.8125rem;
+  }
+  :lang(ru) > body .sections .tabs {
+    font-size: calc(0.8125rem - var(--pin, 0) * 0.0625rem);
+  }
+}
+@media screen and (max-width: 345px) {
+  :root {
+    --pinned-edge: 12px;
+  }
+  :lang(ru) > body .home-link {
+    min-width: 44px;
+  }
+  :lang(ru) > body .home-link span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  :lang(ru) > body .home-link svg {
+    width: 19px;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion, .between) :is(.story-title, h1) {
+    animation: rise 0.75s 0.2s backwards;
+  }
+  html:not(.reduce-motion, .between) .dates {
+    animation: rise 0.75s 0.35s backwards;
+  }
+}
+@media screen and (prefers-reduced-transparency: reduce) {
+  .bar,
+  .stories {
+    background: var(--page);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Between story pages, the old one fades off the new one, so the header they share stays still. */
+::view-transition-old(root) {
+  z-index: 1;
+  animation: fade-out 0.35s both;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+/* The highlight slides to the chosen tab. If the tabs have moved, because the last page was scrolled, it fades in instead;
+   see story-page.js. */
+::view-transition-group(tab) {
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+::view-transition-old(tab),
+::view-transition-new(tab) {
+  height: 100%;
+}
+.crossing .tabs a::after {
+  view-transition-name: none;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.menu-moved:not(.reduce-motion) .sections a[aria-current]::after {
+    animation: show-tab 0.46s 0.11s cubic-bezier(0.3, 0.7, 0.2, 1) backwards;
+    view-transition-name: none;
+  }
+}
+@keyframes show-tab {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.reduce-motion *,
+.reduce-motion ::before,
+.reduce-motion ::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media print {
+  .bar,
+  .stories,
+  .sections,
+  body > .accessibility {
+    display: none;
+  }
+  .story-title,
+  h1,
+  .dates {
+    max-width: none;
+    margin-inline: 0;
+    padding: 0;
+  }
+}

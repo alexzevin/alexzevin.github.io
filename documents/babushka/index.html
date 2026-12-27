@@ -10,25 +10,26 @@ redirect_from:
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>The Road to Yeysk: Babushka Tamara’s story</title>
+    <title>The Road to Yeysk: Tamara Pogorelova’s story</title>
+    {% include font-preload.html %}
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <meta name="robots" content="noindex" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#161618" />
     <meta
       name="description"
-      content="Tamara’s childhood in exile in the Urals and her journey to Yeysk in 1944, in her own words."
+      content="Tamara Pogorelova’s childhood in exile in the Urals and her journey to Yeysk in 1944, in her own words."
     />
-    <meta property="og:title" content="The Road to Yeysk: Babushka Tamara’s story" />
+    <meta property="og:title" content="The Road to Yeysk: Tamara Pogorelova’s story" />
     <meta
       property="og:description"
-      content="Tamara’s childhood in exile in the Urals and her journey to Yeysk in 1944, in her own words."
+      content="Tamara Pogorelova’s childhood in exile in the Urals and her journey to Yeysk in 1944, in her own words."
     />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://www.alexzevin.com/babushka-tamara/" />
     <meta property="og:image" content="https://www.alexzevin.com/documents/babushka/images/share.jpg" />
     <meta property="og:image:alt" content="Tamara in a dark sweater and white collar, looking into the camera" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://www.alexzevin.com/babushka-tamara/" />
     <link rel="alternate" hreflang="en" href="https://www.alexzevin.com/babushka-tamara/" />
     <link rel="alternate" hreflang="ru" href="https://www.alexzevin.com/babushka-tamara/ru/" />
     <link rel="alternate" hreflang="x-default" href="https://www.alexzevin.com/babushka-tamara/" />
@@ -36,43 +37,33 @@ redirect_from:
       try {
         if (localStorage.getItem("reduceMotion") === "true") document.documentElement.classList.add("reduce-motion");
       } catch {}
-      // Skip the entrance when switching languages.
-      if (document.referrer.startsWith(location.origin + "/babushka-tamara/"))
-        document.documentElement.classList.add("between");
+      {% include story-page.js %}
     </script>
     <style>
       {% include babushka.css %}
       {% include map-swipe.css %}
+      {% include story-header.css %}
+      {% include accessibility.css %}
+      {% include page-crossing.css %}
     </style>
+    <script type="module" src="/assets/motion.js"></script>
   </head>
   <body>
-    <header>
-      <div class="bar">
-        <h1>The Road to Yeysk</h1>
-        <nav class="lang" aria-label="Language">
-          <span aria-current="true">EN</span><span aria-hidden="true">/</span
-          ><a lang="ru" hreflang="ru" href="/babushka-tamara/ru/" aria-label="RU, Русский">RU</a>
-        </nav>
-      </div>
-      <p class="sub">Babushka Tamara’s story</p>
-    </header>
+    {% include story-header.html %}
     <main>
       <div class="lead">
         <div>
           <p>
-            My grandmother, Tamara Sergeevna Pogorelova, grew up in exile in the Ural Mountains, where the Soviet
-            government had sent her family when she was a small child. In the summer of 1944, with the war still on, she
-            crossed the country with her seven-year-old brother to live with their grandmother in Yeysk, a town by the
-            sea.
+            Babushka Tamara grew up in exile in the Ural Mountains. The Soviet government had sent her family there when
+            she was a small child. In the summer of 1944, with the war still on, she crossed the country with her
+            seven-year-old brother to live with their grandmother in Yeysk, a town by the sea.
           </p>
+          <p>She told me her story in July 2018, when I visited Minsk, Belarus.</p>
           <p>
-            She told us about it on July 18, 2018, and we recorded her. This page follows her story in the order it
-            happened, with her words beside the history of those years.
-          </p>
-          <p>
-            The large quotes are her own words, translated from Russian. The time under each one shows where it comes in
-            the recording{% if site.data.babushka.first %}, and opens the video at that moment{% endif %}. One quote
-            comes from a letter she wrote in 1997. The small numbers lead to the sources at the end.
+            The large quotes are her own words from the videos we recorded during that visit, translated from Russian.
+            The time under each one shows where it comes in the recording{% if site.data.babushka.first %}, and opens
+            the video at that moment{% endif %}. One quote comes from a letter she wrote in 1997. The small numbers lead
+            to the sources at the end.
           </p>
         </div>
         <figure>
@@ -81,6 +72,7 @@ redirect_from:
             width="753"
             height="1100"
             fetchpriority="high"
+            decoding="sync"
             alt="Tamara in a dark sweater and white collar, looking into the camera"
           />
         </figure>
@@ -118,6 +110,10 @@ redirect_from:
         <table class="family">
           <tbody>
             <tr>
+              <th scope="row">Her full name</th>
+              <td>Tamara Sergeevna Pogorelova</td>
+            </tr>
+            <tr>
               <th scope="row">Her parents</th>
               <td>
                 Sergei Grigorievich Pogorelov and Alexandra Mitrofanovna Pogorelova, born Babakina. My dad calls them
@@ -153,8 +149,12 @@ redirect_from:
               <td>He was not yet a year old when the family was exiled.</td>
             </tr>
             <tr>
+              <th scope="row">Vili Zevin</th>
+              <td>Natasha and Igor’s father, my grandpa.</td>
+            </tr>
+            <tr>
               <th scope="row">Natasha</th>
-              <td>Tamara’s daughter, my aunt. She was there that day and asked her to tell more.</td>
+              <td>Tamara’s daughter, my aunt. She was there too and asked her to tell more.</td>
             </tr>
             <tr>
               <th scope="row">Igor</th>
@@ -512,13 +512,13 @@ redirect_from:
         </figure>
         <p>
           Penza is a city southeast of Moscow where several railway lines meet. Tamara remembered tracks running off in
-          every direction and no station at all. She said it had been bombed. (By local accounts the city was not, so
-          what happened to the station isn’t clear.)<sup class="ref"><a href="#s9">9</a></sup>
+          every direction and no station at all. “It had all been bombed,” she said. “Somehow the tracks survived.”
         </p>
         <p>
-          Here they had to run for a freight train. The young woman told Tamara to follow her when she ran, and not to
-          say anything to the mother with the two children. Tamara told her anyway, in the words above, and all of them
-          got on. When the young woman asked her why she had said anything, she kept quiet.
+          Here they had to run for a freight train. The young woman from Yeysk, who was looking after Tamara and Vitya,
+          told Tamara to follow her when she ran, and not to tell the mother with the two children. But Tamara told the
+          mother to run after her and Vitya, and they all got on. Afterward the young woman asked, “Why did you tell
+          them?” Tamara kept quiet.
         </p>
         <p>
           They rode in a freight car for seven days and nights, with Tamara and Vitya sitting on their little suitcase.
@@ -533,7 +533,7 @@ redirect_from:
         </figure>
         <p>
           The Battle of Stalingrad, a turning point of the Great Patriotic War, ended on February 2, 1943, more than a
-          year before Tamara came through.<sup class="ref"><a href="#s10">10</a></sup> Tamara mentioned the German
+          year before Tamara came through.<sup class="ref"><a href="#s9">9</a></sup> Tamara mentioned the German
           commander, Friedrich Paulus, whose Sixth Army was surrounded there and surrendered. The city was renamed
           Volgograd in 1961.
         </p>
@@ -559,10 +559,10 @@ redirect_from:
         </p>
         <p>
           German and Romanian troops had occupied the town from August 9, 1942,<sup class="ref"
-            ><a href="#s11">11</a></sup
+            ><a href="#s10">10</a></sup
           >
-          to February 5, 1943.<sup class="ref"><a href="#s12">12</a></sup> The railway station had been blown up shortly
-          before they arrived, to keep it from falling into their hands.<sup class="ref"><a href="#s11">11</a></sup>
+          to February 5, 1943.<sup class="ref"><a href="#s11">11</a></sup> The railway station had been blown up shortly
+          before they arrived, to keep it from falling into their hands.<sup class="ref"><a href="#s10">10</a></sup>
         </p>
         <figure class="map wide">
           <div class="maphead">
@@ -640,7 +640,7 @@ redirect_from:
         <p>
           Uncle Vanya got her into Railway School No. 51, where one of her uncles had studied. It stood at 30 Karl
           Liebknecht Street, in a house that had become a school for railway workers’ children in 1925, and it closed in
-          1987.<sup class="ref"><a href="#s13">13</a></sup> That is about 200 meters from the nearest part of Odesskaya
+          1987.<sup class="ref"><a href="#s12">12</a></sup> That is about 200 meters from the nearest part of Odesskaya
           Street, where the young woman had brought her and Vitya.
         </p>
         <figure class="map">
@@ -903,11 +903,21 @@ redirect_from:
               width="1200"
               height="909"
               loading="lazy"
-              alt="Tamara in a flowered dress, sitting with her arm around a boy who holds a toy car"
+              alt="Tamara in a flowered dress, sitting with her arm around Igar, who holds a toy car"
             />
-            <figcaption>Tamara by the bookcase.</figcaption>
+            <figcaption>Tamara by the bookcase with my older brother, Igar.</figcaption>
           </figure>
         </div>
+        <figure>
+          <img
+            src="/documents/babushka/images/sofa.webp"
+            width="1320"
+            height="933"
+            loading="lazy"
+            alt="Igar, wearing headphones, Igor and Tamara sit close together on a patterned sofa"
+          />
+          <figcaption>Igar and Tamara with my dad, Igor.</figcaption>
+        </figure>
       </section>
       <section id="advice">
         <h2>What she wanted us to know</h2>
@@ -1629,15 +1639,6 @@ redirect_from:
             >
           </li>
           <li id="s9">
-            <b>Behind the front: how Penza became an evacuation center</b><br />Interview with historian V. A. Vlasov,
-            Penza State University. AiF Penza, 2018 (in Russian)<br /><a
-              href="https://penza.aif.ru/society/za_liniey_fronta_kak_penza_v_gody_voyny_stala_evakocentrom"
-              target="_blank"
-              rel="noopener"
-              >https://penza.aif.ru/society/za_liniey_fronta_kak_penza_v_gody_voyny_stala_evakocentrom</a
-            >
-          </li>
-          <li id="s10">
             <b>Stalingrad at 75, the Turning Point of World War II in Europe</b><br />Ian Johnson, <i>Origins</i>, Ohio
             State University, 2017<br /><a
               href="https://origins.osu.edu/milestones/august-2017-stalingrad-75-turning-point-world-war-ii-europe"
@@ -1646,7 +1647,7 @@ redirect_from:
               >https://origins.osu.edu/milestones/august-2017-stalingrad-75-turning-point-world-war-ii-europe</a
             >
           </li>
-          <li id="s11">
+          <li id="s10">
             <b>The day Yeysk was liberated</b><br />Center for Patriotic Education of Kuban Youth, Krasnodar Krai (in
             Russian)<br /><a
               href="https://patriotkuban.ru/press-tsentr/calendar/details.php?ELEMENT_ID=6440"
@@ -1655,7 +1656,7 @@ redirect_from:
               >https://patriotkuban.ru/press-tsentr/calendar/details.php?ELEMENT_ID=6440</a
             >
           </li>
-          <li id="s12">
+          <li id="s11">
             <b>The liberation of Yeysk: new facts</b><br />V. V. Fostiychuk, Samsonov Museum, Yeysk (in Russian)<br /><a
               href="https://muzeisamsonova.ru/osvobozhdenie-eyska-ot-nemecko-fashistskih-okkupantov-novye-fakty/"
               target="_blank"
@@ -1663,7 +1664,7 @@ redirect_from:
               >https://muzeisamsonova.ru/osvobozhdenie-eyska-ot-nemecko-fashistskih-okkupantov-novye-fakty/</a
             >
           </li>
-          <li id="s13">
+          <li id="s12">
             <b>The Pishkov house and the 51st railway school</b><br />Samsonov Museum, Yeysk (in Russian)<br /><a
               href="https://muzeisamsonova.ru/zhile-i-kontora-vchk-i-shkola-dom-pishkovyh-v-eyske/"
               target="_blank"
@@ -1672,13 +1673,14 @@ redirect_from:
             >
           </li>
         </ol>
+        <p class="note">{{ site.data.stories.en.closing }}</p>
         <p class="note">
-          Put together by Alex Zevin in December 2026, with research and writing help from Claude (Opus 5.6 Medium), an
-          AI model. The Bible verse is from the King James Version. Distances are measured in a straight line unless
-          they are Tamara’s own.
+          The Bible verse is from the King James Version. Distances are measured in a straight line unless they are
+          Tamara’s own.
         </p>
       </section>
     </main>
+    {% include accessibility.html %}
     <aside id="player" hidden aria-label="First video">
       <div></div>
       <p><span></span><button type="button">Close video</button></p>

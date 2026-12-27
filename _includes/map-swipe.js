@@ -24,10 +24,10 @@ document.querySelectorAll(".map .scroll").forEach((view) => {
   ["pointerdown", "wheel", "focusin"].forEach((type) => view.addEventListener(type, stop, { passive: true }));
 
   const start = () => center(view.querySelector(".points li"));
-  const still =
+  const still = () =>
     matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.matches(".reduce-motion");
   // Begin a little to the side that has more room, so the slide ends on the first place.
-  const aside = () => (still ? 0 : start() > room() / 2 ? -110 : 110);
+  const aside = () => (still() ? 0 : start() > room() / 2 ? -110 : 110);
   const slide = () => {
     const to = start();
     const from = view.scrollLeft;
@@ -43,7 +43,7 @@ document.querySelectorAll(".map .scroll").forEach((view) => {
     ([e]) => {
       if (!e.isIntersecting) return;
       seen.disconnect();
-      if (!touched && !still) slide();
+      if (!touched && !still()) slide();
     },
     { threshold: 0.45 },
   );
@@ -67,6 +67,6 @@ document.querySelectorAll(".map .scroll").forEach((view) => {
     const left = Math.min(name.left, dot - 14);
     const right = Math.max(name.right, dot + 14);
     if (left < box.left + 24 || right > box.right - 24)
-      view.scrollBy({ left: (left + right - box.left - box.right) / 2, behavior: still ? "auto" : "smooth" });
+      view.scrollBy({ left: (left + right - box.left - box.right) / 2, behavior: still() ? "auto" : "smooth" });
   });
 });

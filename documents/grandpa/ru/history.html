@@ -11,8 +11,8 @@ redirect_from:
   <head>
     <meta charset="utf-8" />
     <title>Вили Зевин: История</title>
+    {% include font-preload.html %}
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <meta name="robots" content="noindex" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#161618" />
     <meta name="description" content="История, стоящая за свидетельством Вили Зевина: карты, фотографии и источники." />
@@ -26,6 +26,7 @@ redirect_from:
     <meta property="og:image" content="https://www.alexzevin.com/documents/grandpa/images/share.jpg" />
     <meta property="og:image:alt" content="Вили Зевин за столом с внуком" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://www.alexzevin.com/dedushka-vili/ru/history/" />
     <link rel="alternate" hreflang="en" href="https://www.alexzevin.com/dedushka-vili/history/" />
     <link rel="alternate" hreflang="ru" href="https://www.alexzevin.com/dedushka-vili/ru/history/" />
     <link rel="alternate" hreflang="x-default" href="https://www.alexzevin.com/dedushka-vili/history/" />
@@ -33,10 +34,7 @@ redirect_from:
       try {
         if (localStorage.getItem("reduceMotion") === "true") document.documentElement.classList.add("reduce-motion");
       } catch {}
-      // Skip the entrance when coming from the other page.
-      if (document.referrer.startsWith(location.origin + "/dedushka-vili/"))
-        document.documentElement.classList.add("between");
-      {% include vili-navigation.js %}
+      {% include story-page.js %}
       // Have the other page's first photo ready.
       addEventListener("load", () => {
         new Image().src = "/documents/grandpa/images/2002-11-05-tea-and-cake.webp";
@@ -52,24 +50,14 @@ redirect_from:
         font-display: swap;
         unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
       }
-      {% include vili-navigation.css %}
+      {% include story-header.css %}
+      {% include accessibility.css %}
+      {% include page-crossing.css %}
     </style>
+    <script type="module" src="/assets/motion.js"></script>
   </head>
   <body>
-    <header>
-      <div class="bar">
-        <h1><a href="/dedushka-vili/ru/">Вили Зевин</a></h1>
-        <nav aria-label="Страницы о Вили">
-          <a href="/dedushka-vili/ru/">О дедушке</a><a aria-current="page" href="/dedushka-vili/ru/history/">История</a
-          ><a href="/dedushka-vili/ru/subtitles/">Субтитры</a>
-          <span class="lang"
-            ><a lang="en" hreflang="en" href="/dedushka-vili/history/" aria-label="EN, English">EN</a
-            ><span aria-hidden="true">/</span><span>RU</span></span
-          >
-        </nav>
-      </div>
-      <p class="dates">10 июля 1931 – 2 июня 2020</p>
-    </header>
+    {% include story-header.html %}
     <main>
       <figure class="hero">
         <img
@@ -1066,8 +1054,10 @@ redirect_from:
         <ol class="src">
           <li id="s1">
             Зевин, Вили. Интервью 7547. Интервьюер Мария Лакман. Ашкелон, Израиль, 21 декабря 1995 г. Архив визуальной
-            истории, Фонд Шоа Университета Южной Калифорнии (USC Shoah Foundation). На русском языке. Дата обращения: 25
-            декабря 2026 г.<br /><a href="https://vha.usc.edu/testimony/7547" rel="noopener" target="_blank"
+            истории, Фонд Шоа Университета Южной Калифорнии (USC Shoah Foundation). На русском языке.<br /><a
+              href="https://vha.usc.edu/testimony/7547"
+              rel="noopener"
+              target="_blank"
               >https://vha.usc.edu/testimony/7547</a
             >
           </li>
@@ -1075,7 +1065,7 @@ redirect_from:
             Bronstein, Hilda, and Bett Demby, eds.
             <i>We Remember Lest the World Forget: Memories of the Minsk Ghetto</i>. New York: JewishGen, 2018. ISBN
             978-1-939561-67-1. Английский перевод книги <i>«Мы помним! Миру помнить завещаем…»</i> (Минск: И. П.
-            Логвинов, 2012). Страницы указаны по английскому изданию. Дата обращения: 25 декабря 2026 г.<br /><a
+            Логвинов, 2012). Страницы указаны по английскому изданию.<br /><a
               href="https://www.jewishgen.org/yizkor/weremember/files/WeRemember.pdf"
               rel="noopener"
               target="_blank"
@@ -1085,14 +1075,15 @@ redirect_from:
           <li id="s3">
             Speckhard, Anne. “Minsk.” In
             <i>The United States Holocaust Memorial Museum Encyclopedia of Camps and Ghettos, 1933–1945</i>, vol. II,
-            <i>Ghettos in German-Occupied Eastern Europe</i>, начиная со с. 1233. На английском языке. Дата обращения:
-            25 декабря 2026 г.<br /><a href="https://doi.org/10.1353/document.3067" rel="noopener" target="_blank"
+            <i>Ghettos in German-Occupied Eastern Europe</i>, начиная со с. 1233. На английском языке.<br /><a
+              href="https://doi.org/10.1353/document.3067"
+              rel="noopener"
+              target="_blank"
               >https://doi.org/10.1353/document.3067</a
             >
           </li>
           <li id="s4">
-            “Minsk.” <i>Holocaust Encyclopedia</i>. Мемориальный музей Холокоста США. На английском языке. Дата
-            обращения: 25 декабря 2026 г.<br /><a
+            “Minsk.” <i>Holocaust Encyclopedia</i>. Мемориальный музей Холокоста США. На английском языке.<br /><a
               href="https://encyclopedia.ushmm.org/content/en/article/minsk"
               rel="noopener"
               target="_blank"
@@ -1101,7 +1092,7 @@ redirect_from:
           </li>
           <li id="s5">
             “The Story of the Minsk Ghetto, Part One.” Расшифровка подкаста с участием историка Даниила Романовского. Яд
-            ва-Шем. На английском языке. Дата обращения: 25 декабря 2026 г.<br /><a
+            ва-Шем. На английском языке.<br /><a
               href="https://www.yadvashem.org/podcast/minsk-ghetto-part-one.html"
               rel="noopener"
               target="_blank"
@@ -1110,7 +1101,7 @@ redirect_from:
           </li>
           <li id="s6">
             “Murder Story of Minsk Jews at the Tuchinka NKVD Penal Colony.” <i>The Untold Stories</i>. Яд ва-Шем. На
-            английском языке. Дата обращения: 25 декабря 2026 г.<br /><a
+            английском языке.<br /><a
               href="https://collections.yadvashem.org/en/untold-stories/killing-site/14627701"
               rel="noopener"
               target="_blank"
@@ -1118,8 +1109,7 @@ redirect_from:
             >
           </li>
           <li id="s7">
-            “Murder Story of Minsk Jews in Yama.” <i>The Untold Stories</i>. Яд ва-Шем. На английском языке. Дата
-            обращения: 25 декабря 2026 г.<br /><a
+            “Murder Story of Minsk Jews in Yama.” <i>The Untold Stories</i>. Яд ва-Шем. На английском языке.<br /><a
               href="https://collections.yadvashem.org/en/untold-stories/killing-site/14627706"
               rel="noopener"
               target="_blank"
@@ -1129,7 +1119,7 @@ redirect_from:
           <li id="s8">
             Герасимова И. П., Кирильченко Е. М., Мовзон М. А., Шульман А. Л. (сост.).
             <i>Праведники Народов Мира Беларуси</i>. 2-е изд. Минск, 2015. По документам Яд ва-Шем и Музея истории и
-            культуры евреев Беларуси. Дата обращения: 25 декабря 2026 г.<br /><a
+            культуры евреев Беларуси.<br /><a
               href="https://www.mishpoha.org/library/20/20_pravedniki-narodov-mira-belarusi.pdf"
               rel="noopener"
               target="_blank"
@@ -1138,7 +1128,7 @@ redirect_from:
           </li>
           <li id="s9">
             «„За это им грозил расстрел“. История о белорусах, которые спасли 40 детей из Минского гетто».
-            <i>Onliner</i>, 9 мая 2026 г. Дата обращения: 25 декабря 2026 г.<br /><a
+            <i>Onliner</i>, 9 мая 2026 г.<br /><a
               href="https://people.onliner.by/2026/05/09/derevnya-pravednikov"
               rel="noopener"
               target="_blank"
@@ -1149,15 +1139,12 @@ redirect_from:
             Kruglov, Alexander. “Mannschaftsstammlager (Stalag) 352.” In
             <i>The United States Holocaust Memorial Museum Encyclopedia of Camps and Ghettos, 1933–1945</i>, vol. IV,
             <i>Camps and Other Detention Facilities under the German Armed Forces</i>, начиная со с. 354. На английском
-            языке. Дата обращения: 25 декабря 2026 г.<br /><a
-              href="https://doi.org/10.1353/document.4637"
-              rel="noopener"
-              target="_blank"
+            языке.<br /><a href="https://doi.org/10.1353/document.4637" rel="noopener" target="_blank"
               >https://doi.org/10.1353/document.4637</a
             >
           </li>
           <li id="s11">
-            “Minsk.” Shoah Resource Center. Яд ва-Шем. На английском языке. Дата обращения: 25 декабря 2026 г.<br /><a
+            “Minsk.” Shoah Resource Center. Яд ва-Шем. На английском языке.<br /><a
               href="https://www.yadvashem.org/odot_pdf/Microsoft%20Word%20-%206501.pdf"
               rel="noopener"
               target="_blank"
@@ -1167,7 +1154,7 @@ redirect_from:
 
           <li id="s12">
             Сребник, Борис. «Мальчик под колючей проволокой». Интервью Яне Любарской, записано в 2020 г. СТМЭГИ, 8
-            ноября 2026 г. Дата обращения: 25 декабря 2026 г.<br /><a
+            ноября 2026 г.<br /><a
               href="https://stmegi.com/posts/149754/malchik-pod-kolyuchey-provolokoy-istoriya-borisa-srebnika/"
               rel="noopener"
               target="_blank"
@@ -1179,12 +1166,11 @@ redirect_from:
             имён Раиса, Эстер и Илюша.
           </li>
         </ol>
-        <p class="note">
-          Страницу подготовил Алекс Зевин в декабре 2026 года. В исследовании и работе над текстом помогал Claude (Opus
-          5.6 Medium), модель ИИ. Расстояния измерены по прямой.
-        </p>
+        <p class="note">{{ site.data.stories.ru.closing }}</p>
+        <p class="note">Расстояния измерены по прямой.</p>
       </section>
     </main>
+    {% include accessibility.html %}
     <script>
       {% include vili-maps.js %}
       {% include map-swipe.js %}

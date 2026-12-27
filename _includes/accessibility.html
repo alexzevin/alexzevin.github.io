@@ -1,0 +1,32 @@
+{% assign accessibility = "Accessibility" %}{% assign settings = "Accessibility settings" %}
+{% assign reduce = "Reduce motion" %}{% assign note = "Reduce motion is on in your device settings." %}
+{% if page.url contains "/ru/" %}
+{% assign accessibility = "Универсальный доступ" %}{% assign settings = "Настройки универсального доступа" %}
+{% assign reduce = "Уменьшение движения" %}{% assign note = "Уменьшение движения включено в настройках устройства." %}
+{% endif %}
+<aside class="accessibility" aria-label="{{ settings }}">
+  <button aria-label="{{ accessibility }}" aria-expanded="false" aria-controls="motion-settings" hidden>
+    <svg
+      width="26"
+      height="26"
+      viewBox="0 0 28 28"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+    >
+      <circle cx="14" cy="14" r="12" />
+      <circle cx="14" cy="7.65" r="1.95" fill="currentColor" stroke="none" />
+      <path
+        d="M7.55 10.75Q14 12.55 20.45 10.75M14 11.8V15.8L10.55 21.15M14 15.8L17.45 21.15"
+        stroke-width="2.2"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </button>
+  <div id="motion-settings" hidden>
+    <button role="switch" aria-checked="false">{{ reduce }}<span class="track" aria-hidden="true"></span></button>
+    <span id="motion-note" hidden>{{ note }}</span>
+  </div>
+</aside>

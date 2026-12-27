@@ -10,16 +10,16 @@ redirect_from:
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
-    <title>Вили Зевин</title>
+    <title>{{ site.data.stories.people[0].ru.heading }}: рассказ Вили Зевина</title>
+    {% include font-preload.html %}
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <meta name="robots" content="noindex" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#161618" />
     <meta
       name="description"
       content="Вили Зевин ребёнком пережил Холокост в Минске. В 1995 году он рассказал об этом."
     />
-    <meta property="og:title" content="Вили Зевин" />
+    <meta property="og:title" content="{{ site.data.stories.people[0].ru.heading }}: рассказ Вили Зевина" />
     <meta
       property="og:description"
       content="Вили Зевин ребёнком пережил Холокост в Минске. В 1995 году он рассказал об этом."
@@ -29,6 +29,7 @@ redirect_from:
     <meta property="og:image" content="https://www.alexzevin.com/documents/grandpa/images/share.jpg" />
     <meta property="og:image:alt" content="Вили Зевин за столом с внуком" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://www.alexzevin.com/dedushka-vili/ru/" />
     <link rel="alternate" hreflang="en" href="https://www.alexzevin.com/dedushka-vili/" />
     <link rel="alternate" hreflang="ru" href="https://www.alexzevin.com/dedushka-vili/ru/" />
     <link rel="alternate" hreflang="x-default" href="https://www.alexzevin.com/dedushka-vili/" />
@@ -36,10 +37,7 @@ redirect_from:
       try {
         if (localStorage.getItem("reduceMotion") === "true") document.documentElement.classList.add("reduce-motion");
       } catch {}
-      // Skip the entrance when coming from the other page.
-      if (document.referrer.startsWith(location.origin + "/dedushka-vili/"))
-        document.documentElement.classList.add("between");
-      {% include vili-navigation.js %}
+      {% include story-page.js %}
       // Have the other page's first photo ready.
       addEventListener("load", () => {
         new Image().src = "/documents/grandpa/images/1941-06-engels-street.webp";
@@ -54,24 +52,14 @@ redirect_from:
         font-display: swap;
         unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
       }
-      {% include vili-navigation.css %}
+      {% include story-header.css %}
+      {% include accessibility.css %}
+      {% include page-crossing.css %}
     </style>
+    <script type="module" src="/assets/motion.js"></script>
   </head>
   <body>
-    <header>
-      <div class="bar">
-        <h1><a href="/dedushka-vili/ru/">Вили Зевин</a></h1>
-        <nav aria-label="Страницы о Вили">
-          <a href="/dedushka-vili/ru/" aria-current="page">О дедушке</a><a href="/dedushka-vili/ru/history/">История</a
-          ><a href="/dedushka-vili/ru/subtitles/">Субтитры</a>
-          <span class="lang"
-            ><a lang="en" hreflang="en" href="/dedushka-vili/" aria-label="EN, English">EN</a
-            ><span aria-hidden="true">/</span><span>RU</span></span
-          >
-        </nav>
-      </div>
-      <p class="dates">10 июля 1931 – 2 июня 2020</p>
-    </header>
+    {% include story-header.html %}
     <main>
       <figure>
         <img
@@ -181,8 +169,8 @@ redirect_from:
           Он стал инженером-энергетиком, работал в Минске и вырастил двоих детей: мою тётю Наташу и моего папу Игоря.
         </p>
         <p>
-          По документам он был Вилий, а позже, в Израиле, Williy. Для жены и родных он был Виля, а ласково Вилик.
-          Русским это имя едва ли назовёшь, и папа вспоминает, что в его время оно раздражало антисемитов.
+          По документам он был Вилий, а позже, в Израиле, Williy. Для родных он был Виля, а ласково Вилик. Его имя
+          звучало не по-русски, и папа вспоминает, что в его время оно раздражало антисемитов.
         </p>
         <p>
           Последние годы он жил в Ашкелоне, в Израиле. О войне он не рассказывал, и на работе никто ничего не знал.
@@ -218,6 +206,7 @@ redirect_from:
         </figure>
       </div>
 
+      <p class="note">{{ site.data.stories.ru.closing }}</p>
       <p class="note">
         Его история взята из
         <a href="https://vha.usc.edu/testimony/7547">интервью в архиве Фонда Шоа (USC Shoah Foundation)</a>. Сведения об
@@ -226,5 +215,6 @@ redirect_from:
         <a href="https://www.yadvashem.org/odot_pdf/Microsoft%20Word%20-%206501.pdf">Яд ва-Шем</a>.
       </p>
     </main>
+    {% include accessibility.html %}
   </body>
 </html>

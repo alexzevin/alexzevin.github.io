@@ -21,7 +21,7 @@ const place = (li) => {
   const x = point.left - frame.left;
   if (x < 0 || x > frame.width) return open();
   const height = tip.offsetHeight + 34;
-  const top = Math.max(0, ...[...document.querySelectorAll(".bar, nav")].map((e) => e.getBoundingClientRect().bottom));
+  const top = document.querySelector(".bar").getBoundingClientRect().bottom;
   const above = innerHeight - point.top < height && point.top - top >= height;
   tip.classList.toggle("up", above);
   tip.style.setProperty("--x", Math.min(Math.max(x, 18), frame.width - 18) + "px");
@@ -37,7 +37,8 @@ const open = (li = null) => {
   tip.innerHTML = li.querySelector(".card").innerHTML;
   place(li);
   const below = tip.getBoundingClientRect().bottom + 12 - innerHeight;
-  if (below > 0) scrollBy({ top: below, behavior: "smooth" });
+  const still = document.documentElement.classList.contains("reduce-motion");
+  if (below > 0) scrollBy({ top: below, behavior: still ? "auto" : "smooth" });
 };
 
 document.querySelectorAll(".points li").forEach((li) => {
@@ -67,7 +68,7 @@ document.addEventListener("keydown", (e) => {
   touch = onNote = false;
   if (e.key === "Escape") {
     open();
-    document.activeElement.blur();
+    document.activeElement.closest(".points button")?.blur();
   }
 });
 let width = innerWidth;
@@ -113,20 +114,4 @@ document.querySelectorAll(".at").forEach((span) => {
 player.querySelector("button").addEventListener("click", () => {
   player.hidden = true;
   player.firstElementChild.replaceChildren();
-});
-
-// Closing a long text from its pinned title returns to the title instead of jumping down the page.
-document.querySelectorAll("summary").forEach((summary) =>
-  summary.addEventListener("click", () => {
-    const fold = summary.parentElement;
-    if (fold.open && fold.getBoundingClientRect().top < 0) scrollTo(0, scrollY + fold.getBoundingClientRect().top);
-  }),
-);
-
-// Switching languages keeps the reader in the same chapter.
-document.querySelector(".lang a").addEventListener("click", (e) => {
-  const here = [...document.querySelectorAll("section[id]")]
-    .filter((s) => s.getBoundingClientRect().top < innerHeight / 2)
-    .pop();
-  if (here && scrollY > innerHeight / 2) e.currentTarget.hash = here.id;
 });

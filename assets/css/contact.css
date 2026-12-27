@@ -923,6 +923,215 @@ dialog button.close:focus-visible {
   }
 }
 
+/* --depth is how many cards are in front of this one. */
+.projects {
+  --step: 64px;
+  --soft: #516076;
+  --rule: #dde4ec;
+  --wash: #eef4fa;
+  --front: #fff;
+  --far: #c8d6e6;
+  --shade: #071c3a24;
+  width: min(100%, 372px);
+  padding: calc((var(--count) - 1) * var(--step)) 0 0;
+  overflow: visible;
+  background: none;
+  border-radius: 0;
+}
+.projects ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.projects .list > li {
+  border-top: 1px solid var(--rule);
+}
+.projects .row {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  height: 100%;
+  min-height: 66px;
+  padding: 11px 0;
+  border-radius: 0;
+  text-align: left;
+  color: inherit;
+  font-size: 0.875rem;
+  line-height: 1.38;
+}
+.projects strong {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.projects .row span span {
+  color: var(--soft);
+}
+.projects .person > * {
+  display: block;
+  font:
+    300 1.0625rem/1.3 "Source Sans Pro",
+    Helvetica,
+    sans-serif;
+}
+.projects .person strong {
+  font-size: 1.4375rem;
+  line-height: 1.2;
+}
+.projects .row svg {
+  flex: none;
+  width: 18px;
+  color: var(--soft);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.projects .row:focus-visible {
+  outline-offset: -1px;
+  border-radius: 12px;
+}
+@media (hover: hover) {
+  .projects .row:hover::before {
+    content: "";
+    position: absolute;
+    inset: 4px -10px;
+    z-index: -1;
+    border-radius: 13px;
+    background: var(--wash);
+  }
+}
+.projects .cards {
+  display: grid;
+}
+.projects .cards > li {
+  --k: min(var(--depth), 3);
+  --s: calc(1 - var(--k) * 0.07);
+  grid-area: 1/1;
+  position: relative;
+  z-index: calc(20 - var(--depth));
+  display: grid;
+  border-radius: 21px;
+  background: color-mix(in srgb, var(--far) calc(var(--k) * 33.33%), var(--front));
+  box-shadow: 0 -6px 22px var(--shade);
+  transform-origin: 0 0;
+  transform: translate(calc((1 - var(--s)) * 50%), calc(var(--depth) * -1 * var(--step))) scale(var(--s));
+}
+.projects .face {
+  grid-area: 1/1;
+  display: flex;
+  flex-direction: column;
+  padding: 30px var(--pad) 10px;
+  overflow: hidden;
+}
+.projects h2 {
+  padding-inline: 34px;
+  text-wrap: balance;
+}
+.projects .list {
+  flex: 1;
+  display: grid;
+  margin-top: 20px;
+}
+.projects .strip {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: calc(var(--step) / var(--s));
+  padding: 0 var(--pad);
+  border-radius: 21px 21px 0 0;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--soft);
+}
+.projects .strip strong {
+  color: #14263b;
+  font:
+    300 1.4375rem/1.15 "Source Sans Pro",
+    Helvetica,
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+.projects li:not(.top) > .face,
+.projects .top > .strip {
+  visibility: hidden;
+  opacity: 0;
+}
+.projects .cards > li:not(.top, .spare)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 21px;
+  pointer-events: none;
+  background: var(--wash);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+@media (hover: hover) {
+  .projects .cards > li:not(.top, .spare):hover::before {
+    opacity: 0.55;
+  }
+}
+.projects .close {
+  z-index: 30;
+  top: calc((var(--count) - 1) * var(--step) + 13px);
+  right: 13px;
+}
+.projects .cards > .spare {
+  --depth: 1;
+  z-index: 0;
+  visibility: hidden;
+  box-shadow: none;
+}
+.projects .strip:focus-visible {
+  outline-offset: -5px;
+}
+@media (max-width: 360px) {
+  .projects .face {
+    padding-top: 52px;
+  }
+  .projects h2 {
+    padding-inline: 0;
+  }
+}
+@media (max-height: 640px) {
+  .projects {
+    --step: 56px;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .projects {
+    --soft: #b8bbc3;
+    --rule: #ffffff24;
+    --wash: #ffffff14;
+    --front: #161618;
+    --far: #3c3c42;
+    --shade: #0007;
+  }
+  .projects :focus-visible {
+    outline-color: #84c1ff;
+  }
+  .projects .strip strong {
+    color: #f5f5f7;
+  }
+}
+@media (forced-colors: active) {
+  .projects {
+    border: 0;
+  }
+  .projects .cards > li:not(.spare) {
+    border: 1px solid ButtonText;
+  }
+}
+
 .reduce-motion .shade {
   background: #071c3a96;
   -webkit-backdrop-filter: none;

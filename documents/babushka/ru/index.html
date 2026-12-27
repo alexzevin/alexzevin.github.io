@@ -10,25 +10,26 @@ redirect_from:
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
-    <title>Дорога в Ейск: рассказ бабушки Тамары</title>
+    <title>Дорога в Ейск: рассказ Тамары Погореловой</title>
+    {% include font-preload.html %}
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <meta name="robots" content="noindex" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#161618" />
     <meta
       name="description"
-      content="Детство Тамары в ссылке на Урале и дорога в Ейск в 1944 году. Её собственными словами."
+      content="Детство Тамары Погореловой в ссылке на Урале и дорога в Ейск в 1944 году. Её собственными словами."
     />
-    <meta property="og:title" content="Дорога в Ейск: рассказ бабушки Тамары" />
+    <meta property="og:title" content="Дорога в Ейск: рассказ Тамары Погореловой" />
     <meta
       property="og:description"
-      content="Детство Тамары в ссылке на Урале и дорога в Ейск в 1944 году. Её собственными словами."
+      content="Детство Тамары Погореловой в ссылке на Урале и дорога в Ейск в 1944 году. Её собственными словами."
     />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://www.alexzevin.com/babushka-tamara/ru/" />
     <meta property="og:image" content="https://www.alexzevin.com/documents/babushka/images/share.jpg" />
     <meta property="og:image:alt" content="Тамара в тёмном свитере с белым воротничком смотрит в объектив" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://www.alexzevin.com/babushka-tamara/ru/" />
     <link rel="alternate" hreflang="en" href="https://www.alexzevin.com/babushka-tamara/" />
     <link rel="alternate" hreflang="ru" href="https://www.alexzevin.com/babushka-tamara/ru/" />
     <link rel="alternate" hreflang="x-default" href="https://www.alexzevin.com/babushka-tamara/" />
@@ -36,42 +37,33 @@ redirect_from:
       try {
         if (localStorage.getItem("reduceMotion") === "true") document.documentElement.classList.add("reduce-motion");
       } catch {}
-      // Skip the entrance when switching languages.
-      if (document.referrer.startsWith(location.origin + "/babushka-tamara/"))
-        document.documentElement.classList.add("between");
+      {% include story-page.js %}
     </script>
     <style>
       {% include babushka.css %}
       {% include map-swipe.css %}
+      {% include story-header.css %}
+      {% include accessibility.css %}
+      {% include page-crossing.css %}
     </style>
+    <script type="module" src="/assets/motion.js"></script>
   </head>
   <body>
-    <header>
-      <div class="bar">
-        <h1>Дорога в Ейск</h1>
-        <nav class="lang" aria-label="Язык">
-          <a lang="en" hreflang="en" href="/babushka-tamara/" aria-label="EN, English">EN</a
-          ><span aria-hidden="true">/</span><span aria-current="true">RU</span>
-        </nav>
-      </div>
-      <p class="sub">Рассказ бабушки Тамары</p>
-    </header>
+    {% include story-header.html %}
     <main>
       <div class="lead">
         <div>
           <p>
-            Моя бабушка, Тамара Сергеевна Погорелова, выросла на Урале, в ссылке. Её семью увезли туда, когда она была
-            совсем маленькой. Летом 1944 года, когда ещё шла война, она вместе с семилетним братом поехала через
-            полстраны к бабушке в Ейск, город у Азовского моря.
+            Бабушка Тамара выросла на Урале, в ссылке. Её семью увезли туда, когда она была совсем маленькой. Летом
+            1944 года, когда ещё шла война, она вместе с семилетним братом поехала через полстраны к бабушке в Ейск,
+            город у Азовского моря.
           </p>
+          <p>Она рассказала мне свою историю в июле 2018 года, когда я приезжал в Беларусь, в Минск.</p>
           <p>
-            Она рассказала нам об этом 18 июля 2018 года, и мы записали её на видео. На этой странице её история идёт
-            по порядку, а рядом с её словами приведено то, что известно о тех годах.
-          </p>
-          <p>
-            Крупным шрифтом набраны её собственные слова. Время под цитатой показывает, где она звучит в записи{% if
-            site.data.babushka.first %}, и открывает видео на этом месте{% endif %}. Одна цитата взята из её письма
-            1997 года. Маленькие цифры ведут к источникам в конце страницы.
+            Крупным шрифтом набраны её собственные слова из видеозаписей, которые мы сделали во время той поездки. Время
+            под цитатой показывает, где она звучит в записи{% if site.data.babushka.first %}, и открывает видео на этом
+            месте{% endif %}. Одна цитата взята из её письма 1997 года. Маленькие цифры ведут к источникам в конце
+            страницы.
           </p>
         </div>
         <figure>
@@ -80,6 +72,7 @@ redirect_from:
             width="753"
             height="1100"
             fetchpriority="high"
+            decoding="sync"
             alt="Тамара в тёмном свитере с белым воротничком смотрит в объектив"
           />
         </figure>
@@ -117,6 +110,10 @@ redirect_from:
         <table class="family">
           <tbody>
             <tr>
+              <th scope="row">Полное имя</th>
+              <td>Тамара Сергеевна Погорелова</td>
+            </tr>
+            <tr>
               <th scope="row">Родители</th>
               <td>
                 Сергей Григорьевич Погорелов и Александра Митрофановна Погорелова, урождённая Бабакина. Мой папа
@@ -152,8 +149,12 @@ redirect_from:
               <td>Когда семью выслали, ему не было и года.</td>
             </tr>
             <tr>
+              <th scope="row">Вили Зевин</th>
+              <td>Отец Наташи и Игоря, мой дедушка.</td>
+            </tr>
+            <tr>
               <th scope="row">Наташа</th>
-              <td>Дочь Тамары, моя тётя. В тот день она была рядом и просила рассказать ещё.</td>
+              <td>Дочь Тамары, моя тётя. Она тоже была рядом и просила рассказать ещё.</td>
             </tr>
             <tr>
               <th scope="row">Игорь</th>
@@ -510,13 +511,13 @@ redirect_from:
         </figure>
         <p>
           Пенза — город к юго-востоку от Москвы, где сходятся несколько железных дорог. Тамаре запомнилось, что пути там
-          расходились во все стороны, а вокзала не было совсем. Она говорила, что его разбомбили. (По местным данным,
-          город не бомбили, и что случилось с вокзалом, неясно.)<sup class="ref"><a href="#s9">9</a></sup>
+          расходились во все стороны, а вокзала не было совсем. «Разбомбили там это всё, — говорила она, — дороги как-то
+          сохранились».
         </p>
         <p>
-          Здесь нужно было бежать к товарному поезду. Девушка велела Тамаре идти за ней, когда она побежит, и ничего
-          не говорить женщине с двумя детьми. Тамара всё равно ей сказала, теми самыми словами, и сели все. «Зачем ты им
-          сказала?» — спросила потом девушка. Тамара промолчала.
+          Здесь нужно было бежать к товарному поезду. Девушка из Ейска, которая присматривала за Тамарой и Витей, велела
+          Тамаре бежать за ней и ничего не говорить женщине с двумя детьми. Но Тамара сказала этой женщине бежать за ней
+          и Витей, и сели все. «Зачем ты им сказала?» — спросила потом девушка. Тамара промолчала.
         </p>
         <p>
           В товарняке они ехали семь суток. Тамара с Витей сидели на своём чемоданчике. На остановках пили только
@@ -531,7 +532,7 @@ redirect_from:
         </figure>
         <p>
           Сталинградская битва, переломная в Великой Отечественной войне, закончилась 2 февраля 1943 года, больше чем
-          за год до приезда Тамары.<sup class="ref"><a href="#s10">10</a></sup> Тамара вспомнила и Паулюса, командующего
+          за год до приезда Тамары.<sup class="ref"><a href="#s9">9</a></sup> Тамара вспомнила и Паулюса, командующего
           6-й немецкой армией, которую здесь окружили и которая капитулировала. Волгоградом город стал в 1961 году.
         </p>
         <p>
@@ -553,9 +554,9 @@ redirect_from:
           мы с тобой!» — сказала она брату, но еды не хватало и там.
         </p>
         <p>
-          Немецкие и румынские войска занимали город с 9 августа 1942 года<sup class="ref"><a href="#s11">11</a></sup>
-          по 5 февраля 1943 года.<sup class="ref"><a href="#s12">12</a></sup> Вокзал взорвали незадолго до их прихода,
-          чтобы он не достался врагу.<sup class="ref"><a href="#s11">11</a></sup>
+          Немецкие и румынские войска занимали город с 9 августа 1942 года<sup class="ref"><a href="#s10">10</a></sup>
+          по 5 февраля 1943 года.<sup class="ref"><a href="#s11">11</a></sup> Вокзал взорвали незадолго до их прихода,
+          чтобы он не достался врагу.<sup class="ref"><a href="#s10">10</a></sup>
         </p>
         <figure class="map wide">
           <div class="maphead">
@@ -632,7 +633,7 @@ redirect_from:
         <p>
           Дядя Ваня устроил её в 51-ю железнодорожную школу, где когда-то учился один из её дядей. Школа стояла на улице
           Карла Либкнехта, 30. В 1925 году этот дом отдали под школу для детей железнодорожников, а в 1987 году
-          её закрыли.<sup class="ref"><a href="#s13">13</a></sup> Оттуда метров двести до ближайшей части Одесской
+          её закрыли.<sup class="ref"><a href="#s12">12</a></sup> Оттуда метров двести до ближайшей части Одесской
           улицы, куда девушка привела Тамару с Витей.
         </p>
         <figure class="map">
@@ -890,11 +891,21 @@ redirect_from:
               width="1200"
               height="909"
               loading="lazy"
-              alt="Тамара в платье с цветами обнимает мальчика с игрушечной машинкой"
+              alt="Тамара в платье с цветами обнимает Игара с игрушечной машинкой"
             />
-            <figcaption>Тамара у книжного шкафа.</figcaption>
+            <figcaption>Тамара у книжного шкафа с моим старшим братом Игаром.</figcaption>
           </figure>
         </div>
+        <figure>
+          <img
+            src="/documents/babushka/images/sofa.webp"
+            width="1320"
+            height="933"
+            loading="lazy"
+            alt="Игар в наушниках, Игорь и Тамара сидят рядом на узорчатом диване"
+          />
+          <figcaption>Игар и Тамара с моим папой Игорем.</figcaption>
+        </figure>
       </section>
       <section id="advice">
         <h2>Что она хотела нам передать</h2>
@@ -1536,15 +1547,6 @@ redirect_from:
             >
           </li>
           <li id="s9">
-            <b>За линией фронта. Как Пенза в годы войны стала эвакоцентром</b><br />Интервью с историком В. А. Власовым,
-            Пензенский государственный университет. «АиФ-Пенза», 2018<br /><a
-              href="https://penza.aif.ru/society/za_liniey_fronta_kak_penza_v_gody_voyny_stala_evakocentrom"
-              target="_blank"
-              rel="noopener"
-              >https://penza.aif.ru/society/za_liniey_fronta_kak_penza_v_gody_voyny_stala_evakocentrom</a
-            >
-          </li>
-          <li id="s10">
             <b>Stalingrad at 75, the Turning Point of World War II in Europe</b><br />Ian Johnson, <i>Origins</i>,
             Университет штата Огайо, 2017 (на английском)<br /><a
               href="https://origins.osu.edu/milestones/august-2017-stalingrad-75-turning-point-world-war-ii-europe"
@@ -1553,7 +1555,7 @@ redirect_from:
               >https://origins.osu.edu/milestones/august-2017-stalingrad-75-turning-point-world-war-ii-europe</a
             >
           </li>
-          <li id="s11">
+          <li id="s10">
             <b>День освобождения города Ейск от немецко-фашистских захватчиков</b><br />Центр патриотического воспитания
             молодёжи Кубани, Краснодарский край<br /><a
               href="https://patriotkuban.ru/press-tsentr/calendar/details.php?ELEMENT_ID=6440"
@@ -1562,7 +1564,7 @@ redirect_from:
               >https://patriotkuban.ru/press-tsentr/calendar/details.php?ELEMENT_ID=6440</a
             >
           </li>
-          <li id="s12">
+          <li id="s11">
             <b>Освобождение Ейска от немецко-фашистских оккупантов: новые факты</b><br />В. В. Фостийчук, Ейский музей
             имени В. В. Самсонова<br /><a
               href="https://muzeisamsonova.ru/osvobozhdenie-eyska-ot-nemecko-fashistskih-okkupantov-novye-fakty/"
@@ -1571,7 +1573,7 @@ redirect_from:
               >https://muzeisamsonova.ru/osvobozhdenie-eyska-ot-nemecko-fashistskih-okkupantov-novye-fakty/</a
             >
           </li>
-          <li id="s13">
+          <li id="s12">
             <b>Жильё и контора, ВЧК и школа. Дом Пишковых в Ейске</b><br />Ейский музей имени В. В. Самсонова<br /><a
               href="https://muzeisamsonova.ru/zhile-i-kontora-vchk-i-shkola-dom-pishkovyh-v-eyske/"
               target="_blank"
@@ -1580,13 +1582,14 @@ redirect_from:
             >
           </li>
         </ol>
+        <p class="note">{{ site.data.stories.ru.closing }}</p>
         <p class="note">
-          Страницу подготовил Алекс Зевин в декабре 2026 года. В исследовании и работе над текстом помогал Claude (Opus
-          5.6 Medium), модель ИИ. Библейский стих приведён по Синодальному переводу. Расстояния измерены по прямой,
-          кроме тех, что назвала сама Тамара.
+          Библейский стих приведён по Синодальному переводу. Расстояния измерены по прямой, кроме тех, что назвала сама
+          Тамара.
         </p>
       </section>
     </main>
+    {% include accessibility.html %}
     <aside id="player" hidden aria-label="Первое видео">
       <div></div>
       <p><span></span><button type="button">Закрыть видео</button></p>

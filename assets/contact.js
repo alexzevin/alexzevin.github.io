@@ -1,6 +1,7 @@
+import { reduceMotion } from "./motion.js";
+
 const dialog = document.querySelector("#contact");
 const shade = dialog.querySelector(".shade");
-const systemMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const email = document.querySelector("#email");
 const copy = email.querySelector(".copy");
 const manual = email.querySelector("#manual");
@@ -214,7 +215,10 @@ function unfoldLetter(origin, ghost) {
   );
   animate(
     email.querySelector(".letter"),
-    [{ transform: "translateY(calc(var(--lip) + var(--tuck) + var(--pocket) * var(--fold-depth, .42)))" }, { transform: "none" }],
+    [
+      { transform: "translateY(calc(var(--lip) + var(--tuck) + var(--pocket) * var(--fold-depth, .42)))" },
+      { transform: "none" },
+    ],
     565,
     522,
     "cubic-bezier(.36,.02,.18,1)",
@@ -241,12 +245,281 @@ function unfoldLetter(origin, ghost) {
   );
 }
 
+// The icon is drawn as a card with two edges above it. Each of its parts becomes the card in the same place.
+const iconParts = [
+  [9, 20.5, 30, 19.5],
+  [13, 12.9, 22, 2.7],
+  [17, 6.7, 14, 2.7],
+];
+const projects = dialog.querySelector("#projects");
+const stackCards = () => [...projects.querySelectorAll(".cards > li:not(.spare)")];
+function placeCards(cards) {
+  cards.forEach((card, i) => {
+    card.style.setProperty("--depth", i);
+    card.classList.toggle("top", !i);
+    if (i) card.parentNode.insertBefore(card, card.parentNode.lastElementChild);
+  });
+}
+// Each word pair is the same text at two sizes: on a card behind, and on the front card.
+const cardWords = [
+  [".strip strong", "h2"],
+  [".strip span", ".city"],
+];
+const wordsOf = (card) =>
+  cardWords.map((names) => names.map((name) => card.querySelector(name))).filter(([small]) => small);
+const lookOfWords = (card) => {
+  const strip = getComputedStyle(card.querySelector(".strip"));
+  const behind = getComputedStyle(card.querySelector(".face")).visibility === "hidden";
+  return {
+    strip: strip.visibility === "hidden" ? 0 : strip.opacity,
+    list: behind ? 0 : getComputedStyle(card.querySelector(".list")).opacity,
+    poses: wordsOf(card).map(([small, big]) => {
+      if (!behind) return getComputedStyle(big).transform;
+      const middle = (words) => words.offsetTop + words.offsetHeight / 2;
+      const size = (words) => parseFloat(getComputedStyle(words).fontSize);
+      return `translateY(${middle(small) - middle(big)}px) scale(${size(small) / size(big)})`;
+    }),
+  };
+};
+function changeWords(card, before, after, time) {
+  const forward = card.classList.contains("top");
+  const shown = { opacity: 1, visibility: "visible" };
+  animate(card.querySelector(".face"), [shown, shown], time);
+  wordsOf(card).forEach(([, big], i) =>
+    animate(big, [{ transform: before.poses[i] }, { transform: after.poses[i] }], time, 0, "ease-in-out"),
+  );
+  const fade = (name, from, to, duration, delay) =>
+    animate(
+      card.querySelector(name),
+      [
+        { opacity: from, visibility: "visible" },
+        { opacity: to, visibility: "visible" },
+      ],
+      duration,
+      delay,
+      "linear",
+    );
+  fade(".strip", before.strip, after.strip, 90, forward ? 0 : time - 90);
+  fade(".list", before.list, after.list, forward ? 140 : 180, forward ? 0 : time * 0.65);
+}
+function bringForward(card) {
+  if (closing) return;
+  const cards = stackCards();
+  const last = cards[0];
+  // Reading the looks before and after lets a quick second click carry on from where the cards are.
+  const looks = () =>
+    new Map(
+      cards.map((c) => {
+        const { transform, backgroundColor, zIndex } = getComputedStyle(c);
+        return [c, { transform, backgroundColor, zIndex, words: lookOfWords(c) }];
+      }),
+    );
+  const before = looks();
+  settle();
+  placeCards([card, ...cards.filter((c) => c !== card)]);
+  try {
+    sessionStorage.setItem("projectCard", projectCards.indexOf(card));
+  } catch {}
+  card.querySelector("h2").focus({ preventScroll: true });
+  if (reduceMotion()) return;
+  const after = looks();
+  const time = 620;
+  const middle = 0.46;
+  const move = (c, transform, [away, back]) => {
+    const [from, to] = [before.get(c), after.get(c)];
+    animate(
+      c,
+      [
+        { transform: from.transform, easing: away },
+        { transform, offset: middle, easing: back },
+        { transform: to.transform },
+      ],
+      time,
+      0,
+      "linear",
+    );
+    // They change places while they don't overlap.
+    animate(
+      c,
+      [
+        { zIndex: from.zIndex },
+        { zIndex: from.zIndex, offset: middle },
+        { zIndex: to.zIndex, offset: middle },
+        { zIndex: to.zIndex },
+      ],
+      time,
+      0,
+      "linear",
+    );
+  };
+  const scale = new DOMMatrix(before.get(card).transform).a;
+  const side = ((1 - scale) * card.offsetWidth) / 2;
+  move(card, `translate(${side}px,${12 - card.offsetHeight * scale}px) scale(${scale})`, [
+    "cubic-bezier(.3,0,.4,1)",
+    "cubic-bezier(.45,0,.15,1)",
+  ]);
+  move(last, "translateY(14px)", ["ease-in-out", "cubic-bezier(.4,0,.2,1)"]);
+  for (const c of cards) {
+    const [from, to] = [before.get(c), after.get(c)];
+    animate(
+      c,
+      [{ backgroundColor: from.backgroundColor }, { backgroundColor: to.backgroundColor }],
+      500,
+      0,
+      "ease-in-out",
+    );
+    if (c !== card && c !== last)
+      animate(c, [{ transform: from.transform }, { transform: to.transform }], time, 0, "ease-in-out");
+  }
+  for (const c of [card, last]) changeWords(c, before.get(c).words, after.get(c).words, time);
+  animate(
+    projects.querySelector(".close"),
+    [{ opacity: 1 }, { opacity: 0, offset: 0.15 }, { opacity: 0, offset: 0.75 }, { opacity: 1 }],
+    time,
+    0,
+    "linear",
+  );
+}
+// Card transforms start at the top left corner of the stack.
+function partTransform(trigger, index) {
+  const icon = trigger.querySelector("svg").getBoundingClientRect();
+  const home = projects.querySelector(".cards").getBoundingClientRect();
+  const [x, y, width, height] = iconParts[Math.min(index, 2)].map((n) => (n * icon.width) / 48);
+  return `translate(${icon.left + x - home.left}px,${icon.top + y - home.top}px) scale(${width / home.width},${height / home.height})`;
+}
+function dealCards(trigger) {
+  const width = projects.querySelector(".cards").offsetWidth;
+  stackCards().forEach((card, i) => {
+    const { transform, backgroundColor } = getComputedStyle(card);
+    const start = partTransform(trigger, i);
+    if (i === 0) {
+      animate(card, [{ transform: start }, { transform: "none" }], 400, 0, "cubic-bezier(.28,.05,.14,1)");
+      animate(
+        card,
+        [
+          { backgroundColor: "#ffffff14", boxShadow: "inset 0 0 0 28px white" },
+          { backgroundColor, boxShadow: "inset 0 0 0 0 white" },
+        ],
+        150,
+      );
+    } else {
+      const scale = new DOMMatrix(transform).a;
+      animate(
+        card,
+        [
+          { transform: start, easing: "cubic-bezier(.28,.05,.14,1)" },
+          {
+            transform: `translate(${((1 - scale) * width) / 2}px,${-9 * i}px) scale(${scale})`,
+            offset: 0.46,
+            easing: "cubic-bezier(.2,.9,.25,1.12)",
+          },
+          { transform },
+        ],
+        860,
+        0,
+        "linear",
+      );
+      animate(card, [{ backgroundColor: "white" }, { backgroundColor }], 300, 60);
+    }
+    animate(card.querySelector(i ? ".strip" : ".face"), [{ opacity: 0 }, { opacity: 1 }], i ? 220 : 150, i ? 400 : 70);
+  });
+  // With two cards, the icon's top edge slides in behind the second one.
+  const spare = projects.querySelector(".spare");
+  if (stackCards().length === 2) {
+    const { transform, backgroundColor } = getComputedStyle(spare);
+    const scale = new DOMMatrix(transform).a;
+    animate(
+      spare,
+      [
+        {
+          visibility: "visible",
+          transform: partTransform(trigger, 2),
+          backgroundColor: "white",
+          easing: "cubic-bezier(.28,.05,.14,1)",
+        },
+        {
+          visibility: "visible",
+          transform: `translate(${((1 - scale) * width) / 2}px,-16px) scale(${scale})`,
+          backgroundColor,
+          offset: 0.46,
+          easing: "cubic-bezier(.2,.9,.25,1.12)",
+        },
+        { visibility: "visible", transform, backgroundColor },
+      ],
+      860,
+      0,
+      "linear",
+    );
+  }
+  animate(projects.querySelector(".close"), [{ opacity: 0 }, { opacity: 1 }], 200, 260);
+}
+function gatherCards(trigger, from) {
+  stackCards().forEach((card, i) => {
+    const { backgroundColor } = getComputedStyle(card);
+    animate(
+      card,
+      [{ transform: from[i] }, { transform: partTransform(trigger, i) }],
+      320,
+      0,
+      "cubic-bezier(.5,.01,.2,1)",
+    );
+    animate(
+      card,
+      [
+        { backgroundColor, opacity: 1 },
+        { backgroundColor, opacity: 1, offset: 0.45 },
+        { backgroundColor: "white", opacity: 1, offset: 0.75 },
+        { backgroundColor: "white", opacity: 0 },
+      ],
+      320,
+      0,
+      "linear",
+    );
+    animate(card.querySelector(i ? ".strip" : ".face"), [{ opacity: 1 }, { opacity: 0 }], 170, 0, "linear");
+  });
+  if (from.length === 2) {
+    const spare = projects.querySelector(".spare");
+    const { transform, backgroundColor } = getComputedStyle(spare);
+    animate(
+      spare,
+      [
+        { visibility: "visible", transform },
+        { visibility: "visible", transform: partTransform(trigger, 2) },
+      ],
+      320,
+      0,
+      "cubic-bezier(.5,.01,.2,1)",
+    );
+    animate(
+      spare,
+      [
+        { backgroundColor, opacity: 1 },
+        { backgroundColor: "white", opacity: 1, offset: 0.75 },
+        { backgroundColor: "white", opacity: 0 },
+      ],
+      320,
+      0,
+      "linear",
+    );
+  }
+  animate(projects.querySelector(".close"), [{ opacity: 1 }, { opacity: 0 }], 120, 0, "linear");
+}
+const projectCards = stackCards();
+for (const card of projectCards) card.querySelector(".strip").onclick = () => bringForward(card);
+
 function openPanel(trigger) {
   finishEntrance();
   if (dialog.open) return;
   const panel = document.getElementById(trigger.dataset.panel);
   active = { trigger, panel };
   panel.hidden = false;
+  if (panel === projects) {
+    let front = projectCards[0];
+    try {
+      front = projectCards[sessionStorage.getItem("projectCard")] ?? front;
+    } catch {}
+    placeCards([front, ...projectCards.filter((c) => c !== front)]);
+  }
   dialog.setAttribute("aria-label", trigger.getAttribute("aria-label"));
   panel.querySelector("h2").autofocus = true;
   dialog.showModal();
@@ -271,7 +544,8 @@ function openPanel(trigger) {
       height: origin.height + "px",
     });
     animate(ghost, [{ opacity: 1 }, { opacity: 0 }], 85).onfinish = () => ghost.remove();
-    expandCard(panel, origin);
+    if (panel === projects) dealCards(trigger);
+    else expandCard(panel, origin);
     if (panel.id === "linkedin") animateEmployers();
   }
 }
@@ -285,6 +559,7 @@ function finishClose() {
   if (panel.id === "linkedin") setEmployersExpanded(false);
   trigger.classList.remove("launching");
   trigger.focus({ preventScroll: true });
+  closedAt = performance.now();
   active = null;
   closing = false;
   resetCopy();
@@ -301,7 +576,14 @@ function closePanel() {
   const current = panel.getBoundingClientRect();
   const opacity = getComputedStyle(panel).opacity;
   const dim = getComputedStyle(shade).opacity;
+  const stacked = panel === projects && stackCards().map((card) => getComputedStyle(card).transform);
   settle();
+  if (stacked) {
+    trigger.classList.remove("launching");
+    gatherCards(trigger, stacked);
+    animate(shade, [{ opacity: dim }, { opacity: 0 }], 320).onfinish = finishClose;
+    return;
+  }
   const box = panel.getBoundingClientRect();
   const target = trigger.getBoundingClientRect();
   const x = target.left + target.width / 2 - box.left - box.width / 2;
@@ -330,26 +612,28 @@ dialog.oncancel = (e) => {
   dismissPanel();
 };
 dialog.onclick = (e) => {
-  if (e.target.closest(".close") || e.target.matches("dialog,.frame,.shade")) dismissPanel();
+  if (e.target.closest(".close") || e.target.matches("dialog,.frame,.shade,#projects,.cards")) dismissPanel();
 };
 dialog.onkeydown = (e) => {
   if (e.key === "Tab") stopMotion();
 };
 window.addEventListener("resize", stopMotion);
 
-function traceProfile() {
+function traceProfile(slow = false) {
   const icon = document.querySelector(".profile-icon");
-  if (reduceMotion() || !icon.animate) return;
+  const pace = slow ? 1.5 : 1;
 
   function write(path, delay, duration, opacity) {
     const ink = path.cloneNode();
     const length = path.getTotalLength() + 2;
     ink.style.opacity = "0";
     path.after(ink);
-    path.animate(
-      [{ opacity: 1 }, { opacity, offset: 0.18 }, { opacity, offset: 0.81 }, { opacity: 1 }],
-      { delay, duration: duration + 125, easing: "ease-in-out" },
-    );
+    const dim = slow ? 0.3 : 0.18;
+    path.animate([{ opacity: 1 }, { opacity, offset: dim }, { opacity, offset: 1 - dim }, { opacity: 1 }], {
+      delay: delay * pace,
+      duration: (duration + 125) * pace,
+      easing: "ease-in-out",
+    });
     ink.style.strokeDasharray = String(length);
     const stroke = ink.animate(
       [
@@ -357,15 +641,14 @@ function traceProfile() {
         { strokeDashoffset: 0, opacity: 1, offset: duration / (duration + 65) },
         { strokeDashoffset: 0, opacity: 0 },
       ],
-      { delay: delay + 78, duration: duration + 65 },
+      { delay: (delay + 78) * pace, duration: (duration + 65) * pace },
     );
     stroke.onfinish = stroke.oncancel = () => ink.remove();
   }
 
-  const start = 3150;
   const [outline, ...lines] = icon.querySelectorAll("path");
-  write(outline, start, 570, 0.37);
-  lines.forEach((line, i) => write(line, start + 178 + i * 100, 175, 0.12));
+  write(outline, 0, 570, slow ? 0.55 : 0.37);
+  lines.forEach((line, i) => write(line, 178 + i * 100, 175, slow ? 0.4 : 0.12));
   const badge = icon.querySelector("use");
   badge.style.transformOrigin = "34.5px 34px";
   badge.animate(
@@ -375,80 +658,99 @@ function traceProfile() {
       { transform: "scale(1.055)", offset: 0.76 },
       { transform: "scale(1)" },
     ],
-    { delay: start, duration: 690, easing: "ease-in-out" },
+    { duration: 690 * pace, easing: "ease-in-out" },
   );
+}
+function spreadStack(icon) {
+  icon.querySelectorAll("path").forEach((part, i) => {
+    const move = (y) => ({ transform: `translateY(${y}px)` });
+    part.animate(
+      [
+        { ...move(0), easing: "cubic-bezier(.3,.1,.3,1)" },
+        { ...move([1.7, -1.5, -4][i]), offset: 0.36, easing: "cubic-bezier(.45,0,.3,1)" },
+        { ...move([-0.4, 0.4, 0.9][i]), offset: 0.76, easing: "ease-in-out" },
+        move(0),
+      ],
+      { duration: 640, delay: i * 35 },
+    );
+  });
+}
+// The tail is part of the cat's outline, so it bends by moving points, more towards the tip.
+function wagTail(icon) {
+  const path = icon.querySelector("path");
+  const rest = path.getAttribute("d");
+  const root = [187, 400];
+  const bend = (angle) =>
+    rest.replace(/[CM][^a-zA-Z]+/g, (part) => {
+      const n = part
+        .slice(1)
+        .match(/-?\d*\.?\d+/g)
+        .map(Number);
+      for (let i = 0; i < n.length; i += 2) {
+        const [x, y] = [n[i] - root[0], n[i + 1] - root[1]];
+        if (x >= 0 || y < -80) continue;
+        const turn = angle * Math.min(-x / 113, 1);
+        n[i] = root[0] + x * Math.cos(turn) - y * Math.sin(turn);
+        n[i + 1] = root[1] + x * Math.sin(turn) + y * Math.cos(turn);
+      }
+      return part[0] + n.map((v) => v.toFixed(2)).join(" ");
+    });
+  const wag = icon.animate([], { duration: 760 });
+  const step = () => {
+    if (wag.playState !== "running") return path.setAttribute("d", rest);
+    const t = wag.effect.getComputedTiming().progress ?? 0;
+    path.setAttribute("d", bend(0.3 * Math.sin(t * 4 * Math.PI) * Math.sin(Math.PI * Math.sqrt(t))));
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function liftFlap(icon) {
+  const [body, flap] = icon.querySelectorAll("path");
+  flap.style.transformOrigin = "256px 64px";
+  const lift = (part, frames) =>
+    part.animate(
+      [
+        { transform: "none", easing: "cubic-bezier(.3,.1,.3,1)" },
+        { transform: frames[0], offset: 0.38, easing: "cubic-bezier(.45,0,.3,1)" },
+        { transform: frames[1], offset: 0.78, easing: "ease-in-out" },
+        { transform: "none" },
+      ],
+      { duration: 680 },
+    );
+  lift(flap, ["scaleY(.7)", "scaleY(1.05)"]);
+  lift(body, ["translateY(14px)", "translateY(-3px)"]);
+}
+let closedAt = -Infinity;
+function playIcon(trigger) {
+  const icon = trigger.querySelector("svg");
+  if (reduceMotion() || !icon.getAnimations || icon.getAnimations({ subtree: true }).length) return;
+  ({ linkedin: () => traceProfile(), projects: spreadStack, github: wagTail, email: liftFlap })[trigger.dataset.panel](
+    icon,
+  );
+}
+let busy = false;
+async function inviteToProfile() {
+  const arriving = document.querySelector("main").getAnimations?.({ subtree: true }) ?? [];
+  await Promise.allSettled(arriving.map((animation) => animation.finished));
+  await new Promise((done) => setTimeout(done, 700));
+  if (!busy && !active && !document.hidden && !reduceMotion()) traceProfile(true);
 }
 
 function finishEntrance() {
   for (const animation of preferences.getAnimations?.() ?? []) animation.finish();
   for (const animation of document.querySelector("main").getAnimations?.({ subtree: true }) ?? []) {
     if (animation.animationName) animation.finish();
-    else if (animation.effect?.target?.closest(".profile-icon")) animation.cancel();
+    else if (animation.effect?.target?.closest(".trigger svg")) animation.cancel();
   }
 }
 
 const preferences = document.querySelector(".accessibility");
-const disclosure = preferences.querySelector("button");
-const settings = document.getElementById("motion-settings");
-const motionSwitch = settings.querySelector("button");
-const motionNote = document.getElementById("motion-note");
 const root = document.documentElement;
-let siteMotionReduced = root.classList.contains("reduce-motion");
-
-function reduceMotion() {
-  return systemMotion.matches || siteMotionReduced;
-}
-
-function syncMotion() {
-  const reduce = reduceMotion();
-  root.classList.toggle("reduce-motion", reduce);
-  motionSwitch.setAttribute("aria-checked", reduce);
-  motionSwitch.setAttribute("aria-disabled", systemMotion.matches);
-  motionNote.hidden = !systemMotion.matches;
-  if (systemMotion.matches) motionSwitch.setAttribute("aria-describedby", motionNote.id);
-  else motionSwitch.removeAttribute("aria-describedby");
-}
-
-function updateMotion() {
+preferences.addEventListener("focusin", finishEntrance);
+addEventListener("motionchange", () => {
   finishEntrance();
   stopMotion();
-  root.classList.add("entered");
-  syncMotion();
-}
-
-function showSettings(open) {
-  settings.hidden = !open;
-  disclosure.setAttribute("aria-expanded", open);
-  if (open) motionSwitch.focus({ preventScroll: true });
-}
-
-disclosure.onclick = () => showSettings(settings.hidden);
-motionSwitch.onclick = () => {
-  if (systemMotion.matches) return;
-  siteMotionReduced = !siteMotionReduced;
-  updateMotion();
-  try {
-    if (siteMotionReduced) localStorage.setItem("reduceMotion", "true");
-    else localStorage.removeItem("reduceMotion");
-  } catch {}
-};
-preferences.onkeydown = (event) => {
-  if (event.key === "Escape" && !settings.hidden) {
-    showSettings(false);
-    disclosure.focus({ preventScroll: true });
-  }
-};
-
-function dismissSettings(event) {
-  if (!settings.hidden && !preferences.contains(event.target)) showSettings(false);
-}
-
-document.addEventListener("pointerdown", dismissSettings);
-document.addEventListener("focusin", dismissSettings);
-systemMotion.addEventListener?.("change", updateMotion);
-syncMotion();
-preferences.addEventListener("focusin", finishEntrance);
-disclosure.hidden = false;
+});
 
 function upgradeLink(link) {
   const button = document.createElement("button");
@@ -523,6 +825,7 @@ nav.addEventListener("focusin", finishEntrance);
 const emailTrigger = nav.querySelector("[data-panel=email]");
 emailTrigger.hidden = false;
 if (dialog.showModal) {
+  nav.querySelector("[data-panel=projects]").hidden = false;
   for (const link of nav.querySelectorAll("a[data-panel]")) upgradeLink(link);
   for (const trigger of nav.querySelectorAll("button[data-panel]")) {
     trigger.setAttribute("aria-haspopup", "dialog");
@@ -534,8 +837,22 @@ if (dialog.showModal) {
     };
   }
   window.addEventListener("popstate", syncRoute);
-  if (currentRoute()?.panel) syncRoute();
+  if (currentRoute()?.panel) {
+    syncRoute();
+    if (root.classList.contains("entered")) settle();
+  }
 } else {
   emailTrigger.onclick = launchMail;
 }
-if (!active) traceProfile();
+for (const trigger of nav.querySelectorAll(".trigger")) {
+  trigger.addEventListener("pointerenter", (e) => {
+    // Closing a card over its own button isn't a new hover.
+    if (e.pointerType !== "touch" && performance.now() - closedAt > 300) playIcon(trigger);
+    busy = true;
+  });
+  trigger.addEventListener("keyup", (e) => {
+    if (e.key === "Tab") playIcon(trigger);
+  });
+}
+for (const type of ["pointerdown", "keydown"]) addEventListener(type, () => (busy = true), { once: true });
+if (!active && !reduceMotion() && !root.classList.contains("entered")) inviteToProfile();

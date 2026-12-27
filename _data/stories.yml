@@ -1,0 +1,32 @@
+en:
+  title: Family Stories
+  home: Alex Zevin
+  closing: Put together by Alex Zevin in December 2026, with research and writing help from Claude Opus 5.6, an AI model.
+ru:
+  title: Семейные истории
+  home: Алекс Зевин
+  closing: Страницу подготовил Алекс Зевин в декабре 2026 года. В исследовании и работе над текстом помогал Claude Opus 5.6, модель ИИ.
+people:
+  - path: /dedushka-vili/
+    sections: ["", history/, subtitles/]
+    en:
+      heading: The Boy from Engels Street
+      who: Vili Zevin
+      line: July 10, 1931 – June 2, 2020
+      label: Pages about Vili
+      sections: [Story, History, Subtitles]
+    ru:
+      heading: Мальчик с улицы Энгельса
+      who: Вили Зевин
+      line: 10 июля 1931 – 2 июня 2020
+      label: Страницы о Вили
+      sections: [О дедушке, История, Субтитры]
+  - path: /babushka-tamara/
+    en:
+      heading: The Road to Yeysk
+      who: Tamara Pogorelova
+      line: 1927 – June 26, 2019
+    ru:
+      heading: Дорога в Ейск
+      who: Тамара Погорелова
+      line: 1927 – 26 июня 2019
