@@ -388,16 +388,17 @@ function dealCards(trigger) {
     if (i === 0) {
       // The close button grows from the same corner as the card it's on.
       const transformOrigin = `${stack.offsetLeft - close.offsetLeft}px ${stack.offsetTop - close.offsetTop}px`;
+      // The easing is on the keyframe, as it is for the card behind. Safari can ignore it on the whole animation.
       const grow = (part, look) =>
         animate(
           part,
           [
-            { transform: start, ...look },
+            { transform: start, easing: "cubic-bezier(.28,.05,.14,1)", ...look },
             { transform: "none", ...look },
           ],
           400,
           0,
-          "cubic-bezier(.28,.05,.14,1)",
+          "linear",
         );
       for (const part of withShadow(card)) grow(part);
       grow(close, { transformOrigin });

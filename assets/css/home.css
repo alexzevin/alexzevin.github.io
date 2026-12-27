@@ -111,7 +111,7 @@ h1 {
 nav {
   --gap: 1.5em;
   width: fit-content;
-  max-width: max(8.75em + var(--gap), (100% - 17.5em - 3 * var(--gap)) * 9999);
+  max-width: max(8.75em + var(--gap), 999900% - (17.5em + 3 * var(--gap)) * 9999);
   margin-inline: auto;
   display: flex;
   flex-wrap: wrap;
