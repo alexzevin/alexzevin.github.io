@@ -395,7 +395,7 @@
 }
 /* Fonts leave different room above and below their letters. This centers the capitals themselves. */
 @supports (text-box: trim-both cap alphabetic) {
-  .watch :is(.pick button, .opener, .now-button) > span,
+  .watch :is(.pick button, .word, .languages button, .now-button) > span,
   .say b,
   .time > * {
     display: block;
@@ -412,8 +412,8 @@
     align-content: start;
   }
 }
-.watch .opener {
-  display: none;
+.watch .word {
+  display: flex;
   height: 2.75rem;
   align-items: center;
   gap: 0.3125rem;
@@ -422,10 +422,13 @@
   white-space: nowrap;
   transition: color 0.2s;
 }
-.opener svg {
+.word svg {
   width: 1.25rem;
 }
-.watch .opener:is(:hover, [aria-expanded="true"]) {
+.watch .opener {
+  display: none;
+}
+.watch .word:is(:hover, [aria-expanded="true"]) {
   color: var(--text);
 }
 .gap {
@@ -440,12 +443,83 @@
   display: none;
 }
 .speak {
+  position: relative;
+}
+.watch .speak .word {
+  padding-right: 0.5rem;
+}
+/* In the style of the menu at the top of the page. It stands over its button, as wide as what the button shows. */
+.languages {
+  --pad: 0.625rem;
+  --inset: 5px;
+  position: absolute;
+  right: calc(0.5rem - var(--pad) - var(--inset));
+  bottom: 4.5rem;
+  left: calc(0.3125rem - var(--pad) - var(--inset));
+  display: grid;
+  gap: 2px;
+  padding: var(--inset);
+  border-radius: calc(8px + var(--inset));
+  background: rgb(36 37 40 / 0.95);
+  -webkit-backdrop-filter: blur(30px) saturate(1.8);
+  backdrop-filter: blur(30px) saturate(1.8);
+  box-shadow:
+    0 0 0 0.5px #ffffff2e,
+    0 12px 36px #0008;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px) scale(0.97);
+  transform-origin: 50% 100%;
+  transition:
+    opacity 0.15s,
+    transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0.15s;
+}
+.choosing .languages {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-duration: 0.15s, 0.22s, 0s;
+}
+.watch .languages button {
+  position: relative;
   display: flex;
   align-items: center;
-  height: 2.75rem;
-  margin-right: 3px;
+  height: 1.875rem;
+  padding: 0 var(--pad);
+  border-radius: 8px;
+  color: var(--text);
+  white-space: nowrap;
+  transition: background 0.15s;
 }
-/* Where the pill has no room, the menu under the picture takes its place. */
+/* No space between the choices is left without one. */
+.languages button::after {
+  content: "";
+  position: absolute;
+  inset: -1px 0;
+}
+.watch .languages button:focus-visible {
+  outline-offset: -2px;
+}
+.watch .languages [aria-pressed="true"] {
+  background: #ffffff26;
+}
+.languages button:not([aria-pressed="true"]):active {
+  background: #ffffff1a;
+}
+@media (hover: hover) {
+  .watch .languages button:not([aria-pressed="true"], :active):hover {
+    background: #ffffff0f;
+  }
+}
+/* The line steps aside, and the subtitles move over the menu. */
+.choosing .seek {
+  pointer-events: none;
+}
+.choosing.started:not(.idle) .sub {
+  bottom: 11.75rem;
+}
+/* Where the button has no room, the menu under the picture takes its place. */
 @container (max-width: 43.7488rem) {
   .speak {
     display: none;
@@ -497,33 +571,6 @@
     opacity 0.2s,
     transform var(--glide),
     width var(--glide);
-}
-
-.controls .pick {
-  background: rgb(52 53 56 / 0.8);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-}
-
-.controls .spoken {
-  align-self: center;
-  width: 1.25rem;
-  margin: 0 0.125rem 0 0.5625rem;
-}
-/* The Russian words are longer, and the time needs its place beside the volume. */
-@container (max-width: 51.25rem) {
-  .watch .controls:lang(ru) .pick button {
-    padding: 0 0.5rem;
-  }
-  .watch .opener:lang(ru) {
-    padding-right: 0.75rem;
-  }
-  .loud:lang(ru):is(:hover, :focus-within) > div {
-    width: 4rem;
-  }
-  .volume:lang(ru) {
-    width: 3.25rem;
-  }
 }
 
 .tools {
@@ -827,6 +874,7 @@
 /* Browsers drop these backgrounds when someone has chosen their own colors. */
 @media (forced-colors: active) {
   .pick > i,
+  .languages [aria-pressed="true"],
   .watch .line .now,
   .panel .chapter[aria-current] {
     outline: 2px solid Highlight;
@@ -861,7 +909,10 @@
 }
 .now-button svg {
   width: 1rem;
-  transition: rotate 0.25s;
+}
+.watch .now-button.up {
+  top: 0.75rem;
+  bottom: auto;
 }
 .now-button.up svg {
   rotate: 180deg;
@@ -870,6 +921,9 @@
   opacity: 0;
   visibility: hidden;
   translate: -50% 8px;
+}
+.watch .now-button.up.off {
+  translate: -50% -8px;
 }
 /* The line under everything steps aside while a panel is open above it. */
 .under {
@@ -941,7 +995,7 @@
   .beside.open .stage {
     translate: none;
   }
-  .beside .opener {
+  .watch.beside .opener {
     display: flex;
   }
   .beside :is(.tools, .side) {
@@ -1042,7 +1096,7 @@
   padding-top: 3.5rem;
   padding-bottom: max(0.875rem, env(safe-area-inset-bottom));
 }
-.big .controls .opener {
+.watch.big .opener {
   display: none;
 }
 .big:not(.idle) .sub {
@@ -1050,6 +1104,10 @@
 }
 .big:not(.idle) .screen:has(.seek:hover, .dragging) .sub {
   bottom: 7.875rem;
+}
+/* On a wide screen the menu stands beside the subtitles, and they stay. */
+.big.choosing:not(.idle) .sub {
+  bottom: clamp(5.875rem, (23.25rem - 100cqw + 100cqh) * 99, 12.375rem);
 }
 @media print {
   .watch {

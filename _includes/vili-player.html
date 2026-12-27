@@ -107,13 +107,14 @@
           </div>
           <div class="time"><b></b><span></span></div>
           <div class="gap"></div>
-          <button class="opener" type="button" aria-label="{{ both }}" aria-expanded="false" aria-controls="chapters transcript">
+          <button class="word opener" type="button" aria-label="{{ both }}" aria-expanded="false" aria-controls="chapters transcript">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9" /></svg><span>{{ chapters }}</span>
           </button>
           <div class="speak">
-            <div class="pick" role="group" aria-label="{{ subtitles }}" title="{{ subtitles }}">
-              <i></i>
-              {{ mark }}
+            <button class="word" type="button" aria-expanded="false" aria-controls="languages">
+              {{ mark }}<span>{{ subtitles }}</span>
+            </button>
+            <div class="languages" id="languages" role="group" aria-label="{{ subtitles }}">
               {% for l in languages %}<button type="button" data-captions="{{ l }}" aria-pressed="false"><span>{% if l == "en" %}{{ en }}{% else %}{{ ru }}{% endif %}</span></button>{% endfor %}
               <button type="button" data-captions="off" aria-pressed="false"><span>{{ off }}</span></button>
             </div>

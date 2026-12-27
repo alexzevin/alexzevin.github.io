@@ -131,25 +131,98 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
     cue = -2;
   };
 
+  // How far a panel has to scroll to bring something to its place, a third of the way down.
+  const away = (el) => {
+    const box = panel[shown];
+    const b = box.getBoundingClientRect();
+    const top = box.scrollTop + el.getBoundingClientRect().top - b.top - b.height * 0.36;
+    return Math.min(Math.max(top, 0), box.scrollHeight - box.clientHeight) - box.scrollTop;
+  };
   const reveal = (el) => {
     const box = panel[shown];
     if (!el || !follow || !box || box.hidden) return;
-    const a = el.getBoundingClientRect();
-    const b = box.getBoundingClientRect();
-    const top = box.scrollTop + a.top - b.top - b.height * 0.36;
-    if (Math.abs(top - box.scrollTop) > 8) box.scrollTo({ top, behavior: still() ? "auto" : "smooth" });
+    const top = away(el);
+    if (Math.abs(top) > 8) box.scrollBy({ top, behavior: still() ? "auto" : "smooth" });
   };
-  // The arrow points to where the words being spoken are.
-  const point = () => {
-    const el = shown === "transcript" && current();
-    if (!el) return;
+  // The button shows only while the words being spoken are out of view, on the side where they are.
+  const back = $(".now-button");
+  let side = 0;
+  let turning;
+  const place = (to) => {
+    if (to === side) return;
+    side = to;
+    if (back === document.activeElement) move(buttons.find((b) => b.dataset.panel === shown));
+    back.classList.add("off");
+    clearTimeout(turning);
+    if (!to) return;
+    // It fades out where it was before it comes in on the other side.
+    turning = setTimeout(() => {
+      back.style.transition = "none";
+      back.classList.toggle("up", to < 0);
+      void back.offsetWidth;
+      back.style.transition = "";
+      back.classList.remove("off");
+    }, 200);
+  };
+  // 0 when the words can be read, -1 when they are further up and 1 when they are further down. While the button shows,
+  // they have to come clear of its place too, so it doesn't blink at the border.
+  const where = () => {
+    const words = spans[cue] ?? spans[last()];
+    if (!words || Math.abs(away(words[0])) < 8) return 0;
     const box = panel.transcript.getBoundingClientRect();
-    $(".now-button").classList.toggle("up", el.getBoundingClientRect().top < box.top + box.height * 0.36);
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const from = box.top + (side ? 3 : 0.875) * rem;
+    const to = box.bottom - (side ? 3 : 1.75) * rem;
+    const { top } = words[0].getBoundingClientRect();
+    const { bottom } = words.at(-1).getBoundingClientRect();
+    const long = bottom - top > to - from;
+    if (top >= from && (long ? top < to - 2 * rem : bottom <= to)) return 0;
+    if (long && top < from && bottom > to) return 0;
+    return top < from ? -1 : 1;
   };
-  panel.transcript.addEventListener("scroll", point, { passive: true });
+  // Scrolling by hand stops the panel from following. It follows again once the words are in view and the reader has
+  // been still for a moment, with no finger on the text, nothing selected and no key's focus in it.
+  let near = false;
+  let moved = 0;
+  let touching = false;
+  let resting;
+  const selecting = () => {
+    const s = getSelection();
+    return !s.isCollapsed && panel.transcript.contains(s.anchorNode);
+  };
+  const busy = () =>
+    touching ||
+    selecting() ||
+    (root.classList.contains("keys") && panel.transcript.firstElementChild.contains(document.activeElement));
+  const look = () => {
+    clearTimeout(resting);
+    if (follow || shown !== "transcript") return;
+    const to = where();
+    near = !to;
+    place(to);
+    if (near)
+      resting = setTimeout(() => {
+        if (busy()) return look();
+        follow = true;
+        draw();
+      }, 1200);
+  };
+  const leave = () => {
+    if (shown !== "transcript" || !root.classList.contains("started")) return;
+    moved = performance.now();
+    if (follow) {
+      follow = false;
+      draw();
+    }
+    look();
+  };
   const current = () =>
     shown === "chapters" ? panel.chapters.querySelector("[aria-current]") : (spans[cue] ?? spans[last()])?.[0];
-  const last = () => cues().findLastIndex((c) => c.a <= time);
+  const last = () =>
+    Math.max(
+      0,
+      cues().findLastIndex((c) => c.a <= time),
+    );
 
   const draw = () => {
     const n = cues().findLastIndex((c) => c.a <= time + 0.02);
@@ -162,8 +235,12 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
       const words = say.join("\n");
       sub.firstElementChild.textContent = words;
       sub.firstElementChild.hidden = !words;
-      if (shown === "transcript" && now >= 0) reveal(spans[now]?.[0]);
-      if (!follow) point();
+      if (shown === "transcript") {
+        // The next words may start just out of view.
+        if (!follow && near && performance.now() - moved > 300 && !busy()) follow = true;
+        if (now >= 0) reveal(spans[now]?.[0]);
+        look();
+      }
     }
     // Short pauses between his words change nothing.
     const reading = follow && n >= 0 && time < cues()[n].b + 4 && root.classList.contains("started");
@@ -199,7 +276,7 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
   const go = (t, run) => {
     time = Math.min(Math.max(t, 0), end - 0.1);
     follow = true;
-    $(".now-button").classList.add("off");
+    place(0);
     if (ready) video.currentTime = time;
     draw();
     reveal(current());
@@ -281,6 +358,7 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
     const left = document.fullscreenElement && document.exitFullscreen();
     if (video.webkitDisplayingFullscreen) video.webkitExitFullscreen();
     if (wide()) open("");
+    offer(false);
     root.classList.remove("beside", "playing", "waiting", "idle");
     root.classList.add("elsewhere", "started");
     tube();
@@ -350,6 +428,7 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
   // A finger brings the controls or puts them away, since it can't hover. A mouse plays or stops.
   if (!native)
     video.onclick = (e) => {
+      if (closing) return;
       if (e.pointerType === "touch") return root.classList.contains("idle") || video.paused ? awake() : rest();
       toggle();
       focus();
@@ -439,10 +518,15 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
     }
   };
   const menu = $(".say select");
+  const speaker = $(".speak .word");
   const speak = () => {
     root
       .querySelectorAll("[data-captions]")
       .forEach((b) => b.setAttribute("aria-pressed", b.dataset.captions === captions));
+    speaker.setAttribute(
+      "aria-label",
+      `${speaker.textContent.trim()}: ${$(`[data-captions=${captions}]`).textContent}`,
+    );
     menu.value = captions;
     root.querySelectorAll("[data-word]").forEach((b) => b.classList.toggle("on", b.dataset.word === captions));
     if (captions !== "off") sub.lang = captions;
@@ -464,8 +548,41 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
     slide();
     requestAnimationFrame(() => reveal(current()));
   };
+  // The languages open over their button, and close on a choice, on a click anywhere else or on Escape.
+  const choosing = () => root.classList.contains("choosing");
+  const offer = (yes) => {
+    root.classList.toggle("choosing", yes);
+    speaker.setAttribute("aria-expanded", yes);
+  };
+  speaker.onclick = () => offer(!choosing());
   root.querySelectorAll("[data-captions]").forEach((b) => {
-    b.onclick = () => choose(b.dataset.captions);
+    b.onclick = () => {
+      choose(b.dataset.captions);
+      offer(false);
+      move(speaker);
+    };
+  });
+  let closing = false;
+  addEventListener(
+    "pointerdown",
+    (e) => {
+      closing = choosing() && !$(".speak").contains(e.target);
+      if (closing) offer(false);
+    },
+    true,
+  );
+  addEventListener(
+    "keydown",
+    (e) => {
+      if (e.key !== "Escape" || !choosing()) return;
+      e.stopPropagation();
+      if ($(".languages").contains(document.activeElement)) move(speaker);
+      offer(false);
+    },
+    true,
+  );
+  $(".speak").addEventListener("focusout", (e) => {
+    if (e.relatedTarget && !$(".speak").contains(e.relatedTarget)) offer(false);
   });
   addEventListener("keydown", () => root.classList.add("keys"), true);
   addEventListener("pointerdown", () => root.classList.remove("keys"), true);
@@ -485,7 +602,7 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
     for (const key in panel) panel[key].hidden = key !== name;
     write();
     follow = true;
-    $(".now-button").classList.add("off");
+    place(0);
     const box = panel[name];
     const el = current();
     if (el) box.scrollTop += el.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight * 0.36;
@@ -510,22 +627,21 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
     move(opener);
   };
   root.addEventListener("keydown", (e) => e.key === "Escape" && shown && !document.fullscreenElement && shut());
-  // Scrolling by hand stops the panel from following, until the button brings it back.
-  for (const box of Object.values(panel))
-    for (const e of ["wheel", "touchmove"])
-      box.addEventListener(
-        e,
-        () => {
-          if (shown !== "transcript" || !root.classList.contains("started")) return;
-          follow = false;
-          $(".now-button").classList.remove("off");
-          draw();
-        },
-        { passive: true },
-      );
-  $(".now-button").onclick = () => {
+  for (const e of ["wheel", "touchmove"]) panel.transcript.addEventListener(e, leave, { passive: true });
+  for (const e of ["touchstart", "touchend", "touchcancel"])
+    panel.transcript.addEventListener(e, ({ touches }) => (touching = touches.length > 0), { passive: true });
+  panel.transcript.addEventListener("scroll", () => {
+    moved = performance.now();
+    look();
+  });
+  // Its scrollbar, and the keys that scroll or move through it.
+  panel.transcript.addEventListener("pointerdown", (e) => e.target === panel.transcript && leave());
+  panel.transcript.addEventListener("focusin", () => root.classList.contains("keys") && leave());
+  panel.transcript.addEventListener("keydown", (e) => /^(Arrow(Up|Down)|Page|Home|End)/.test(e.key) && leave());
+  document.addEventListener("selectionchange", () => selecting() && leave());
+  back.onclick = () => {
     follow = true;
-    $(".now-button").classList.add("off");
+    place(0);
     draw();
     reveal(current());
   };
@@ -563,6 +679,7 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
   const started = () => root.classList.contains("started");
   const used = () =>
     dragging ||
+    choosing() ||
     (!finger && (started() ? controls : screen).matches(":hover")) ||
     controls.querySelector(started() ? ":focus-visible:not(.play)" : ":focus-visible");
   const rest = () => {
@@ -583,6 +700,7 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
   $(".whole").onclick = enlarge;
   document.addEventListener("fullscreenchange", () => {
     root.classList.toggle("big", whole());
+    offer(false);
     const b = $(".whole");
     b.setAttribute("aria-label", whole() ? b.dataset.out : b.dataset.in);
     awake();
@@ -621,7 +739,10 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
     e.preventDefault();
   });
 
-  new ResizeObserver(slide).observe(root);
+  new ResizeObserver(() => {
+    slide();
+    look();
+  }).observe(root);
   $(".time span").textContent = " / " + clock(Math.round(end));
   seek.setAttribute("aria-valuemin", 0);
   seek.setAttribute("aria-valuemax", end);
