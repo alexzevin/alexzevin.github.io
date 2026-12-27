@@ -40,7 +40,7 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
   let chapter = -1;
   let follow = true;
   let dragging = false;
-  if (time > end - 10) time = 0;
+  if (time < 10 || time > end - 10) time = 0;
 
   const texts = {};
   const read = async (lang) => {
@@ -224,7 +224,22 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
       cues().findLastIndex((c) => c.a <= time),
     );
 
+  // Before the video starts, a place it will continue from stands under the button. The browser's own controls don't show
+  // one, so there they wait until then.
+  const start = $(".start");
+  const later = start.querySelector("small");
+  const name = start.getAttribute("aria-label");
+  const wait = () => {
+    const on = time > 0 && !start.hidden;
+    root.classList.toggle("later", on);
+    video.controls = native && !on;
+    later.hidden = !on;
+    later.textContent = later.dataset.text + " " + clock(time);
+    start.setAttribute("aria-label", on ? name + ". " + later.textContent : name);
+  };
+
   const draw = () => {
+    if (!root.classList.contains("started")) wait();
     const n = cues().findLastIndex((c) => c.a <= time + 0.02);
     const now = n >= 0 && time < cues()[n].b ? n : -1;
     if (now !== cue) {
@@ -301,7 +316,8 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
   video.addEventListener("play", () => {
     if (!root.classList.contains("started")) cue = -2;
     root.classList.add("playing", "started");
-    $(".start").hidden = true;
+    start.hidden = true;
+    wait();
     tick();
     awake();
   });
@@ -418,7 +434,7 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
     if (!e.persisted || screen.hidden) return;
     root.classList.remove("started", "playing", "waiting");
     root.classList.add("idle");
-    $(".start").hidden = false;
+    start.hidden = false;
     cue = -2;
     video.load();
     draw();
@@ -433,7 +449,7 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
       toggle();
       focus();
     };
-  $(".start").onclick = () => {
+  start.onclick = () => {
     video.addEventListener("play", focus, { once: true });
     play();
   };
@@ -606,6 +622,7 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
     const box = panel[name];
     const el = current();
     if (el) box.scrollTop += el.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight * 0.36;
+    draw();
   };
   // On a wide page one button among the video's controls opens and closes the panel beside it.
   const opener = $(".opener");
@@ -747,7 +764,6 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
   seek.setAttribute("aria-valuemin", 0);
   seek.setAttribute("aria-valuemax", end);
   root.classList.add("on", "idle", native ? "native" : "beside");
-  video.controls = native;
   speak();
   slide();
   loud();

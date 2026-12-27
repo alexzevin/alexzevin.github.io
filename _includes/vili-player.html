@@ -3,6 +3,7 @@
 {%- if include.lang == "ru" -%}
   {%- assign other = "en" -%}
   {%- assign play = "Смотреть" -%}
+  {%- assign from = "Продолжить с" -%}
   {%- assign pause = "Смотреть или остановить" -%}
   {%- assign back = "Назад на 10 секунд" -%}
   {%- assign forward = "Вперёд на 10 секунд" -%}
@@ -24,6 +25,7 @@
 {%- else -%}
   {%- assign other = "ru" -%}
   {%- assign play = "Play" -%}
+  {%- assign from = "Continue from" -%}
   {%- assign pause = "Play or pause" -%}
   {%- assign back = "Back 10 seconds" -%}
   {%- assign forward = "Forward 10 seconds" -%}
@@ -70,6 +72,7 @@
       <p class="title" aria-hidden="true">{{ title }}</p>
       <button class="start" type="button" aria-label="{{ play }}">
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M8 5v14l11.4-7z" /></svg></span>
+        <small data-text="{{ from }}" hidden></small>
       </button>
       <div class="controls">
         <div class="seek" role="slider" tabindex="0" aria-label="{{ position }}">

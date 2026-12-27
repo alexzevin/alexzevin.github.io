@@ -95,11 +95,15 @@
   place-items: center;
   width: 100%;
 }
+/* On a very small picture the button and the words under it shrink with it. */
+.watch .start {
+  font-size: min(1rem, 9.5cqh);
+}
 .start span {
   display: grid;
   place-items: center;
-  width: 4.75rem;
-  height: 4.75rem;
+  width: 4.75em;
+  height: 4.75em;
   border-radius: 50%;
   background: rgb(36 37 40 / 0.72);
   -webkit-backdrop-filter: blur(22px) saturate(1.8);
@@ -110,7 +114,19 @@
   background: rgb(66 67 70 / 0.8);
 }
 .start svg {
-  width: 2rem;
+  width: 2em;
+}
+.start small {
+  position: absolute;
+  top: calc(50% + 3.846em);
+  padding: 0.4615em 0.923em;
+  border-radius: 99px;
+  background: rgb(36 37 40 / 0.72);
+  -webkit-backdrop-filter: blur(22px) saturate(1.8);
+  backdrop-filter: blur(22px) saturate(1.8);
+  font-size: 0.8125em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
 }
 .watch .start:focus-visible {
   outline: 0;
@@ -400,6 +416,10 @@
   .time > * {
     display: block;
     width: fit-content;
+    text-box: trim-both cap alphabetic;
+  }
+  .start small {
+    padding-block: 0.7308em;
     text-box: trim-both cap alphabetic;
   }
   .pick button > span {
@@ -1050,7 +1070,8 @@
 
 /* The browser's own controls bring its own subtitles, which it keeps clear of them. Sizes and colors someone has chosen
    for subtitles in the phone's settings come before these. */
-.native :is(.sub, .start, .controls) {
+.native :is(.sub, .controls),
+.native:not(.later) .start {
   display: none;
 }
 .native video::cue {
