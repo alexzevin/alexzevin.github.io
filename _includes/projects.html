@@ -1,6 +1,22 @@
 {% assign text = site.data.stories.en %}
 <section id="projects" class="card github projects" style="--count: {{ site.data.projects.size | plus: 1 }}" hidden>
   <ul class="cards">
+    <li>
+      <button class="strip" type="button"><strong>{{ text.title }}</strong></button>
+      <div class="face">
+        <h2 tabindex="-1">{{ text.title }}</h2>
+        <ul class="list">
+          {% for person in site.data.stories.people %}
+          <li>
+            <a class="row" href="{{ person.path }}">
+              <span class="person"><span>{{ person.en.heading }}</span> <strong>{{ person.en.who }}</strong></span>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10H16.5M11 4.5 16.5 10 11 15.5" /></svg>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </li>
     {% for project in site.data.projects %}
     <li>
       <button class="strip" type="button"><strong>{{ project.name }}</strong><span>{{ project.caption }}</span></button>
@@ -21,22 +37,6 @@
       </div>
     </li>
     {% endfor %}
-    <li>
-      <button class="strip" type="button"><strong>{{ text.title }}</strong></button>
-      <div class="face">
-        <h2 tabindex="-1">{{ text.title }}</h2>
-        <ul class="list">
-          {% for person in site.data.stories.people %}
-          <li>
-            <a class="row" href="{{ person.path }}">
-              <span class="person"><span>{{ person.en.heading }}</span> <strong>{{ person.en.who }}</strong></span>
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10H16.5M11 4.5 16.5 10 11 15.5" /></svg>
-            </a>
-          </li>
-          {% endfor %}
-        </ul>
-      </div>
-    </li>
     <li class="spare" aria-hidden="true"></li>
   </ul>
   <button class="close" aria-label="Close projects">
