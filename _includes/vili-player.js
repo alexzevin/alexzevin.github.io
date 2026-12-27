@@ -2,7 +2,7 @@
 // marked on the line. Both share the subtitles, the chapters and the transcript.
 // A browser too old for this layout keeps its own player, with subtitles.
 if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
-  const { chapters, paragraphs, youtube, length: end } = interview;
+  const { chapters, paragraphs, youtube, length: end, cuts = [] } = interview;
   const root = document.querySelector(".watch");
   const $ = (s) => root.querySelector(s);
   const video = $("video");
@@ -33,19 +33,28 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
     },
   };
   const page = document.documentElement.lang;
+  // From this video's time to the whole one's on YouTube, and back.
+  const onTape = (t) => cuts.reduce((sum, { at, skip }) => (t < at ? sum : sum + skip), t);
+  const fromTape = (t) => cuts.reduce((left, { at, skip }) => (left <= at ? left : Math.max(at, left - skip)), t);
   let captions = store.get("captions-" + page) ?? page;
   let shown = "";
-  let time = Math.min(+store.get("time") || 0, end);
+  // Kept in the whole video's time, so it stays right if the cuts change.
+  const keep = (t) => store.set("time", Math.round(onTape(t)));
+  let time = Math.min(fromTape(+store.get("time") || 0), end);
   let cue = -2;
   let chapter = -1;
   let follow = true;
   let dragging = false;
   if (time < 10 || time > end - 10) time = 0;
+  // A link can ask for a moment, in whole seconds of the whole video: ?t=739. Coming back to the page or loading it again
+  // goes on from where the reader was instead.
+  const asked = Math.floor(new URLSearchParams(location.search).get("t"));
+  const [visit] = performance.getEntriesByType("navigation");
+  let sent = asked > 0 && asked < onTape(end) && visit?.type === "navigate";
+  if (sent) time = fromTape(asked);
 
   const texts = {};
-  const read = async (lang) => {
-    if (texts[lang]) return;
-    texts[lang] = [];
+  const load = async (lang) => {
     try {
       const file = await fetch(video.querySelector(`track[srclang=${lang}]`).src);
       if (!file.ok) throw file.status;
@@ -60,9 +69,11 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
           return { a, b, words };
         });
     } catch {
-      delete texts[lang];
+      delete files[lang];
     }
   };
+  const files = {};
+  const read = (lang) => (files[lang] ??= load(lang));
   const both = (words) => words.length === 2 && words.every((w) => w.startsWith("- "));
   const spoken = () => (captions === "off" ? page : captions);
   const cues = () => texts[spoken()] ?? [];
@@ -234,8 +245,8 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
     root.classList.toggle("later", on);
     video.controls = native && !on;
     later.hidden = !on;
-    later.textContent = later.dataset.text + " " + clock(time);
-    start.setAttribute("aria-label", on ? name + ". " + later.textContent : name);
+    later.textContent = (sent ? later.dataset.link : later.dataset.text) + " " + clock(time);
+    start.setAttribute("aria-label", !on ? name : sent ? later.textContent : name + ". " + later.textContent);
   };
 
   const draw = () => {
@@ -311,7 +322,7 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
   let saved = 0;
   video.addEventListener("timeupdate", () => {
     if (video.paused && !dragging && !video.seeking && ready) tick();
-    if (Math.abs(time - saved) > 4) store.set("time", (saved = Math.round(time)));
+    if (Math.abs(time - saved) > 4) keep((saved = time));
   });
   video.addEventListener("play", () => {
     if (!root.classList.contains("started")) cue = -2;
@@ -325,7 +336,7 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
     root.classList.remove("playing");
     awake();
   });
-  video.addEventListener("ended", () => store.set("time", 0));
+  video.addEventListener("ended", () => keep(0));
   for (const e of ["waiting", "seeking"])
     video.addEventListener(e, () => root.classList.toggle("waiting", !video.paused));
   for (const e of ["playing", "seeked", "canplay", "pause"])
@@ -344,7 +355,7 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
       hl: page,
       cc_load_policy: captions === "off" ? 0 : 1,
       cc_lang_pref: spoken(),
-      start: Math.floor(time),
+      start: Math.floor(onTape(time)),
       enablejsapi: 1,
       origin: location.origin,
     });
@@ -394,14 +405,17 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
             if (video.muted) player.mute();
             tube = () => {
               jumped = performance.now();
-              player.seekTo(time, true);
+              player.seekTo(onTape(time), true);
               player.playVideo();
             };
             setInterval(() => {
               if (player.getPlayerState() !== 1 || performance.now() - jumped < 1000) return;
-              time = Math.min(player.getCurrentTime(), end);
+              const now = player.getCurrentTime();
+              time = Math.min(fromTape(now), end);
+              // It has reached a blank stretch.
+              if (onTape(time) - now > 1) tube();
               draw();
-              store.set("time", Math.round(time));
+              keep(time);
             }, 250);
           },
           onStateChange: ({ data }) => data === 1 && root.classList.add("youtube"),
@@ -426,7 +440,7 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
   // Safari empties the video of a page that's left, so coming back to it starts from the still picture and the saved place.
   addEventListener("pagehide", () => {
     if (!ready) return;
-    store.set("time", video.ended ? 0 : time);
+    keep(video.ended ? 0 : time);
     ready = false;
     video.pause();
   });
@@ -434,6 +448,7 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
     if (!e.persisted || screen.hidden) return;
     root.classList.remove("started", "playing", "waiting");
     root.classList.add("idle");
+    sent = false;
     start.hidden = false;
     cue = -2;
     video.load();
@@ -765,6 +780,16 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
   seek.setAttribute("aria-valuemax", end);
   root.classList.add("on", "idle", native ? "native" : "beside");
   speak();
+  // The moment a link asks for is where the words of that second start. The picture waits there, with the time under the
+  // button, unless the browser lets the video start by itself.
+  if (sent)
+    read(spoken()).then(() => {
+      if (start.hidden || frame) return;
+      time = cues().find(({ a }) => Math.floor(onTape(a) + 0.001) === asked)?.a ?? time;
+      if (ready) video.currentTime = time;
+      draw();
+      if (document.referrer.startsWith(location.origin + "/")) play();
+    });
   slide();
   loud();
   requestAnimationFrame(() => picks.forEach((pick) => pick.classList.add("ready")));

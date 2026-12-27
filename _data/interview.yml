@@ -1,6 +1,9 @@
 # The interview's video. The YouTube one opens if the first can't be played.
 video: https://video.azevin.com/vili-zevin-1995.mp4
 youtube: _tdn7-uz-d0
+subtitles:
+  en: /documents/grandpa/subtitles-en.vtt
+  ru: /documents/grandpa/subtitles-ru.vtt
 # Over the still picture, and for screen readers and phones' lock screens.
 title:
   en: "Vili Zevin Testimony, 1995"
