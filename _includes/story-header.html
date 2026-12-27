@@ -24,8 +24,9 @@
       </ul>
     </nav>
   </div>
-  <p class="story-title">{{ about.heading }}</p>
-  <h1><a href="{{ start }}">{{ about.who }}</a></h1>
+  {% assign straight = "BDEFHIKLMNPRВГЕЁИЙКМНПРЦЧШЩ" %}{% assign heading = about.heading | slice: 0 %}{% assign who = about.who | slice: 0 %}
+  <p class="story-title{% if straight contains heading %} straight{% endif %}">{{ about.heading }}</p>
+  <h1{% if straight contains who %} class="straight"{% endif %}><a href="{{ start }}">{{ about.who }}</a></h1>
   <p class="dates">{{ about.line }}</p>
   {% if person.sections %}<nav class="sections" aria-label="{{ about.label }}"><div class="tabs"><i class="pill"></i>{{ sections }}</div></nav>{% endif %}
 </header>
