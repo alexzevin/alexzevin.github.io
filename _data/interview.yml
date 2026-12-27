@@ -1,98 +1,106 @@
 # The interview's video. The YouTube one opens if the first can't be played.
-video: https://video.azevin.com/vili-zevin-1995.mp4
+video: https://video.azevin.com/vili-zevin-1995-v2.mp4
 youtube: _tdn7-uz-d0
+# What the video leaves out of the whole one on YouTube: where in it, and how many seconds.
+cuts:
+  - at: 0
+    skip: 34.040
+  - at: 1643.508
+    skip: 60.409
+  - at: 3356.468
+    skip: 61.023
 subtitles:
-  en: /documents/grandpa/subtitles-en.vtt
-  ru: /documents/grandpa/subtitles-ru.vtt
+  en: /documents/grandpa/subtitles-en-2.vtt
+  ru: /documents/grandpa/subtitles-ru-2.vtt
 # Over the still picture, and for screen readers and phones' lock screens.
 title:
   en: "Vili Zevin Testimony, 1995"
   ru: "Свидетельство Вили Зевина, 1995"
 picture: /documents/grandpa/images/1995-interview-smile.webp
 # In seconds.
-length: 5258.68
+length: 5042.75
 # "from" is where a chapter starts in the transcript, when that is at the question before it.
 chapters:
   - at: 0
     en: "Introduction"
     ru: "Вступление"
-  - at: 152
+  - at: 118
     en: "Childhood in Minsk"
     ru: "Детство в Минске"
-  - at: 726
+  - at: 692
     en: "The first day of the war"
     ru: "Первый день войны"
-  - at: 843
-    from: 840
+  - at: 809
+    from: 806
     en: "The bombing and the flight"
     ru: "Бомбёжка и бегство"
-  - at: 1074
+  - at: 1040
     en: "Return to occupied Minsk"
     ru: "Возвращение в оккупированный Минск"
-  - at: 1186
+  - at: 1152
     en: "Into the ghetto"
     ru: "Переселение в гетто"
-  - at: 1265
+  - at: 1231
     en: "The first pogrom, November 7, 1941"
     ru: "Первый погром, 7 ноября 1941 года"
-  - at: 1412
+  - at: 1378
     en: "The note in the attic"
     ru: "Записка на чердаке"
-  - at: 1523
+  - at: 1489
     en: "Life in the ghetto"
     ru: "Жизнь в гетто"
-  - at: 1737
+  - at: 1643.798
     en: "Forced labor"
     ru: "Принудительный труд"
-  - at: 1887
+  - at: 1792
     en: "The loss of Valentina"
     ru: "Гибель Валентины"
-  - at: 2060
+  - at: 1965
     en: "At the Fischer firm"
     ru: "На фирме «Фишер»"
-  - at: 2519
+  - at: 2425
     en: "At the freight station"
     ru: "На товарной станции"
-  - at: 2625
+  - at: 2530
     en: "Hiding from the night raids"
     ru: "Как прятались от ночных облав"
-  - at: 2729
+  - at: 2635
     en: "The last pogrom"
     ru: "Последний погром"
-  - at: 2952
+  - at: 2858
     en: "The walk to the partisans"
     ru: "Путь к партизанам"
-  - at: 3261
+  - at: 3166
     en: "Porechye and Savva"
     ru: "Поречье и дед Савва"
-  - at: 3511
+  - at: 3356.468
     en: "Winter in Porechye"
     ru: "Зима в Поречье"
-  - at: 3643
+  - at: 3487
     en: "The German blockade"
     ru: "Немецкая блокада"
-  - at: 3772
+  - at: 3617
     en: "Liberation and the return to Minsk"
     ru: "Освобождение и возвращение в Минск"
-  - at: 4000
+  - at: 3844
     en: "Finding his father"
     ru: "Встреча с отцом"
-  - at: 4115
+  - at: 3959
     en: "School, army and work"
     ru: "Учёба, армия и работа"
-  - at: 4372
+  - at: 4217
     en: "Relatives who perished"
     ru: "Погибшие родственники"
-  - at: 4504
+  - at: 4348
     en: "More memories of the ghetto"
     ru: "Ещё о гетто"
-  - at: 4710
+  - at: 4555
     en: "Looking back"
     ru: "Взгляд в прошлое"
-  - at: 4953
+  - at: 4798
     en: "Family, and a message"
     ru: "Семья и обращение к миру"
-  - at: 5049
+  - at: 4893
     en: "Family photographs"
     ru: "Семейные фотографии"
 # How many subtitles each paragraph of the transcript has. A minus sign marks the interviewer. A subtitle with two
