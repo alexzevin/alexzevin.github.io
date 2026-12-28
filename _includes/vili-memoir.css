@@ -400,3 +400,11 @@ main {
     display: none !important;
   }
 }
+footer p {
+  text-wrap: balance;
+}
+@media (max-width: 800px) {
+  footer p:first-child span {
+    display: block;
+  }
+}
