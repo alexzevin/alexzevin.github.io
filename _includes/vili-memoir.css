@@ -78,6 +78,8 @@
   outline-offset: 2px;
 }
 .view {
+  position: relative;
+  isolation: isolate;
   display: flex;
   width: max-content;
   max-width: 100%;
@@ -88,6 +90,31 @@
 }
 .view[hidden] {
   display: none;
+}
+/* The same glide as in the video player. Safari moves a transform on its own while the page is busy, but not a width, so
+   the highlight's place and width are both left to the page. */
+.view > i {
+  position: absolute;
+  z-index: -1;
+  top: 3px;
+  bottom: 3px;
+  left: var(--x, 0);
+  width: var(--w, 0);
+  border-radius: 1.875rem;
+  background: #434347;
+}
+.view.gliding > i {
+  --glide: 0.42s cubic-bezier(0.3, 0.7, 0.2, 1);
+  transition:
+    left var(--glide),
+    width var(--glide);
+}
+/* Browsers drop this background when someone has chosen their own colors. */
+@media (forced-colors: active) {
+  .view > i {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
 }
 .view button {
   margin: 0;
@@ -102,16 +129,11 @@
   line-height: 1.2;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition:
-    color 0.2s,
-    background-color 0.2s;
+  transition: color 0.2s;
 }
 .view button:hover,
 .view [aria-pressed="true"] {
   color: var(--text);
-}
-.view [aria-pressed="true"] {
-  background: #434347;
 }
 .view button:focus-visible {
   outline: 2px solid #fff;

@@ -30,6 +30,17 @@
   const press = (name) => {
     for (const button of buttons) button.setAttribute("aria-pressed", button.dataset.view === name);
   };
+  const slide = () => {
+    const box = view.querySelector("[aria-pressed=true]").getBoundingClientRect();
+    view.style.setProperty("--x", box.left - view.getBoundingClientRect().left + "px");
+    view.style.setProperty("--w", box.width + "px");
+  };
+  // The highlight glides only after a choice. When the page opens or changes size, it's simply in its place.
+  const sizes = new ResizeObserver(() => {
+    view.classList.remove("gliding");
+    slide();
+  });
+  for (const button of buttons) sizes.observe(button);
   let saved;
   try {
     saved = localStorage.getItem("memoir");
@@ -52,16 +63,20 @@
   };
   let chosen = 0;
   view.addEventListener("click", async (e) => {
-    const name = e.target.closest("button")?.dataset.view;
-    if (!name) return;
+    const button = e.target.closest("button");
+    if (!button || button.getAttribute("aria-pressed") === "true") return;
+    const name = button.dataset.view;
     try {
       localStorage.setItem("memoir", name);
     } catch {}
     press(name);
+    view.classList.add("gliding");
+    slide();
     const turn = ++chosen;
     const fade = (frames, options) => [words, rail].map((part) => part.animate(frames, options));
     if (!calm()) {
-      await Promise.all(fade([{}, { opacity: 0 }], { duration: 130, fill: "forwards" }).map((a) => a.finished));
+      // By the end of this fade the highlight has all but arrived, so the work of changing the page doesn't hold it up.
+      await Promise.all(fade([{}, { opacity: 0 }], { duration: 300, fill: "forwards" }).map((a) => a.finished));
       if (turn !== chosen) return;
     }
     keepPlace(() => root.classList.toggle("words-only", name === "words"));
