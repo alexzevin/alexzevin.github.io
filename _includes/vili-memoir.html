@@ -1,6 +1,6 @@
 {% assign lang = include.lang %}{% assign text = site.data.memoir.text[lang] %}{% assign total = site.data.memoir.pages.size %}
 <nav class="sheets" aria-label="{{ text.pages }}">
-  {% for leaf in site.data.memoir.pages %}<a href="#page-{{ leaf.number }}" aria-label="{{ text.page }} {{ leaf.number }}"><img src="/documents/grandpa/images/memoir/page-{{ leaf.number }}-small.webp" width="176" height="{{ leaf.height | times: 176 | divided_by: leaf.width }}" alt="" /><span>{{ leaf.number }}</span></a>
+  {% for leaf in site.data.memoir.pages %}<a href="#page-{{ leaf.number }}" aria-label="{{ text.page }} {{ leaf.number }}" style="--number: {{ leaf.number }}"><img src="/documents/grandpa/images/memoir/page-{{ leaf.number }}-small.webp" width="600" height="{{ leaf.height | divided_by: 2 }}" alt="" /></a>
   {% endfor %}
 </nav>
 <div class="view" role="group" aria-label="{{ text.view }}" hidden>

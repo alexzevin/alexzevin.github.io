@@ -69,7 +69,7 @@
     if (!calm()) fade([{ opacity: 0 }, {}], { duration: 280, easing: "ease-out" });
   });
 
-  // The small pages lead to the handwriting where it stands between the paragraphs.
+  // The pages at the top lead to the handwriting where it stands between the paragraphs.
   document.querySelector(".sheets").addEventListener("click", (e) => {
     const turn = turns[[...e.currentTarget.children].indexOf(e.target.closest("a"))];
     if (!turn) return;
