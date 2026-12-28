@@ -121,8 +121,15 @@ figcaption {
 figcaption a[href*="/licenses/"] {
   white-space: nowrap;
 }
+/* Larger text on a phone may still break these. */
+@media (min-width: 22em) {
+  .two {
+    white-space: nowrap;
+  }
+}
 @media (min-width: 801px) {
-  .last {
+  .last,
+  .ref {
     white-space: nowrap;
   }
 }
