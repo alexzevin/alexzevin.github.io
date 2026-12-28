@@ -11,7 +11,7 @@ projects:
   path: /projects/
   panel: projects
   title: Projects | Alex Zevin
-  description: Family History, a project by Alex Zevin.
+  description: Family Archive, a project by Alex Zevin.
   noindex: true
 github:
   path: /github/
