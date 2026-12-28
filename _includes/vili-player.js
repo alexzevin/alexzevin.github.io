@@ -245,7 +245,7 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
   const wait = () => {
     const on = time > 0 && !start.hidden;
     root.classList.toggle("later", on);
-    video.controls = native && !on;
+    video.controls = native && !on && !frame;
     later.hidden = !on;
     later.textContent = (sent ? later.dataset.link : later.dataset.text) + " " + clock(time);
     start.setAttribute("aria-label", !on ? name : sent ? later.textContent : name + ". " + later.textContent);
@@ -359,7 +359,7 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
   let on = false;
   let frame;
   let jumped = 0;
-  let tube = () => {
+  const embed = () => {
     const q = new URLSearchParams({
       autoplay: 1,
       playsinline: 1,
@@ -373,11 +373,16 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
     });
     frame.src = `https://www.youtube-nocookie.com/embed/${youtube}?${q}`;
   };
+  let tube = embed;
+  const file = video.src;
+  // YouTube's player speaks up as soon as it has loaded, even if it then waits for a click.
+  let answered;
+  addEventListener("message", (e) => frame && e.source === frame.contentWindow && answered());
   video.addEventListener("play", () => (on = true));
   // A broken connection pauses the video too, but that isn't someone's choice.
   video.addEventListener("pause", () => (on = !!video.error));
   const broken = () => {
-    if (screen.hidden) return;
+    if (frame) return;
     if (ready && performance.now() - tried > 60000) {
       tried = performance.now();
       ready = false;
@@ -398,46 +403,89 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
     if (video.webkitDisplayingFullscreen) video.webkitExitFullscreen();
     if (wide()) open("");
     offer(false);
-    root.classList.remove("beside", "playing", "waiting", "idle");
-    root.classList.add("elsewhere", "started");
-    tube();
-    screen.hidden = true;
+    root.classList.remove("beside", "playing", "idle");
+    root.classList.add("elsewhere", "started", "waiting");
+    start.hidden = true;
+    video.controls = false;
+    embed();
     screen.before(frame);
-    // Nothing outside the screen can take the focus before full screen has ended.
-    if (lost) Promise.resolve(left).then(() => move(frame));
-    $(".told").textContent = $(".told").dataset.text;
+    const told = $(".told");
+    const silent = setTimeout(() => {
+      tube = again;
+      root.classList.remove("started", "waiting");
+      root.classList.add("failed");
+      start.hidden = false;
+      told.textContent = told.dataset.failed;
+      draw();
+      if (lost) move(start);
+    }, 20000);
+    answered = () => {
+      answered = () => {};
+      clearTimeout(silent);
+      tube = embed;
+      root.classList.remove("waiting", "failed");
+      root.classList.add("started");
+      screen.hidden = true;
+      told.textContent = told.dataset.text;
+      // Nothing outside the screen can take the focus before full screen has ended.
+      if (lost) Promise.resolve(left).then(() => move(frame));
+    };
     video.removeAttribute("src");
     video.load();
-    // With YouTube's script the chapters and the transcript follow its player too. Without it, a tap on a time loads the
-    // player again from there.
-    window.onYouTubeIframeAPIReady = () => {
-      const player = new YT.Player(frame, {
-        events: {
-          onReady() {
-            if (video.muted) player.mute();
-            tube = () => {
-              jumped = performance.now();
-              player.seekTo(onTape(time), true);
-              player.playVideo();
-            };
-            setInterval(() => {
-              if (player.getPlayerState() !== 1 || performance.now() - jumped < 1000) return;
-              const now = player.getCurrentTime();
-              time = Math.min(fromTape(now), end);
-              // It has reached a blank stretch, or the one after the end.
-              if (onTape(time) - now > 1) tube();
-              if (now > onTape(end)) player.pauseVideo();
-              draw();
-              keep(time);
-            }, 250);
-          },
-          onStateChange: ({ data }) => data === 1 && root.classList.add("youtube"),
-          onError: () => root.classList.remove("youtube"),
+    connect();
+  };
+  const again = () => {
+    frame.remove();
+    frame = undefined;
+    tube = embed;
+    root.classList.remove("elsewhere", "failed");
+    $(".told").textContent = "";
+    video.src = file;
+    play();
+  };
+  // With YouTube's script the chapters and the transcript follow its player too. Without it, a tap on a time loads the
+  // player again from there.
+  const attach = () => {
+    const mine = frame;
+    if (!mine) return;
+    const player = new YT.Player(mine, {
+      events: {
+        onReady() {
+          if (video.muted) player.mute();
+          tube = () => {
+            jumped = performance.now();
+            player.seekTo(onTape(time), true);
+            player.playVideo();
+          };
+          const timer = setInterval(() => {
+            if (frame !== mine) return clearInterval(timer);
+            if (player.getPlayerState() !== 1 || performance.now() - jumped < 1000) return;
+            const now = player.getCurrentTime();
+            time = Math.min(fromTape(now), end);
+            // It has reached a blank stretch, or the one after the end.
+            if (onTape(time) - now > 1) tube();
+            if (now > onTape(end)) player.pauseVideo();
+            draw();
+            keep(time);
+          }, 250);
         },
-      });
-    };
+        onStateChange: ({ data }) => data === 1 && root.classList.add("youtube"),
+        onError: () => root.classList.remove("youtube"),
+      },
+    });
+  };
+  const connect = () => {
+    if (window.YT?.Player) return attach();
+    window.onYouTubeIframeAPIReady = attach;
     const script = document.createElement("script");
     script.src = "https://www.youtube.com/iframe_api";
+    // Without its script, YouTube's player only speaks when asked.
+    script.onerror = () => {
+      script.remove();
+      const ask = () => frame?.contentWindow?.postMessage('{"event":"listening","id":1,"channel":"widget"}', "*");
+      frame.addEventListener("load", ask);
+      ask();
+    };
     document.head.append(script);
   };
   video.addEventListener("error", () => video.hasAttribute("src") && broken());
@@ -458,7 +506,7 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
     video.pause();
   });
   addEventListener("pageshow", (e) => {
-    if (!e.persisted || screen.hidden) return;
+    if (!e.persisted || frame) return;
     root.classList.remove("started", "playing", "waiting");
     root.classList.add("idle");
     sent = false;
@@ -478,6 +526,7 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
       focus();
     };
   start.onclick = () => {
+    if (frame) return again();
     video.addEventListener("play", focus, { once: true });
     play();
   };

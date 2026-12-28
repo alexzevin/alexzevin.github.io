@@ -1080,18 +1080,29 @@
 /* The browser's own controls bring its own subtitles, which it keeps clear of them. Sizes and colors someone has chosen
    for subtitles in the phone's settings come before these. */
 .native :is(.sub, .controls),
-.native:not(.later) .start {
+.native:not(.later, .failed) .start,
+.elsewhere :is(.sub, .controls) {
   display: none;
 }
 .native video::cue {
   background: rgb(22 22 24 / 0.74);
   font-size: min(4cqw, 5.3cqmin, max(1.5rem, 4.5cqmin));
 }
-.native .screen::after {
+.native:not(.elsewhere) .screen::after {
   content: none;
+}
+.elsewhere .stage {
+  position: relative;
 }
 .stage iframe {
   height: 100%;
+}
+.stage iframe + .screen {
+  position: absolute;
+  inset: 0;
+}
+.elsewhere .screen video {
+  pointer-events: none;
 }
 /* YouTube's player brings everything of its own but the chapters and the transcript, and once it plays, the link to it
    has nothing to add. */
@@ -1099,13 +1110,20 @@
 .youtube .tube {
   display: none;
 }
-.told {
+.watch:not(.failed) .told {
   position: absolute;
   width: 1px;
   height: 1px;
   margin: 0;
   overflow: hidden;
   clip-path: inset(50%);
+}
+.failed .told {
+  margin: 1.125rem 0 -0.5rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
 }
 /* On a phone on its side everything is as wide as a picture that fits the screen under the bar. */
 @media (orientation: landscape) {

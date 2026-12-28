@@ -24,6 +24,7 @@
   {%- assign position = "Место в интервью" -%}
   {%- assign close = "Закрыть" -%}
   {%- assign told = "Теперь видео идёт с YouTube." -%}
+  {%- assign failed = "Видео не загружается. Попробуйте ещё раз или посмотрите его на YouTube." -%}
 {%- else -%}
   {%- assign other = "ru" -%}
   {%- assign play = "Play" -%}
@@ -48,6 +49,7 @@
   {%- assign position = "Position in the interview" -%}
   {%- assign close = "Close" -%}
   {%- assign told = "The video now plays from YouTube." -%}
+  {%- assign failed = "The video isn’t loading. Try again, or watch it on YouTube." -%}
 {%- endif -%}
 {%- assign panels = "chapters,transcript" | split: "," -%}
 {%- assign languages = include.lang | append: "," | append: other | split: "," -%}
@@ -162,7 +164,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6.5 13.5 12 19l5.5-5.5" /></svg><span>{{ now }}</span>
     </button>
   </div>
-  <p class="told" role="status" data-text="{{ told }}"></p>
+  <p class="told" role="status" data-text="{{ told }}" data-failed="{{ failed }}"></p>
   <div class="under">
     <div>{{ include.note }}</div>
   </div>
