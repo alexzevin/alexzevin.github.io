@@ -11,13 +11,13 @@ people:
   - path: /dedushka-vili/
     sections: ["", memoir/, history/, subtitles/]
     en:
-      heading: The Boy from Engels Street
+      heading: The Boy Who Survived the Minsk Ghetto
       who: Vili Zevin
       line: July 10, 1931 – June 2, 2020
       label: Pages about Vili
       sections: [Story, Memoir, History, Subtitles]
     ru:
-      heading: Мальчик с улицы Энгельса
+      heading: Мальчик, переживший Минское гетто
       who: Вили Зевин
       line: 10 июля 1931 – 2 июня 2020
       label: Страницы о Вили
