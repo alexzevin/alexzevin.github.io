@@ -1,0 +1,44 @@
+{% assign lang = include.lang %}{% assign text = site.data.memoir.text[lang] %}{% assign total = site.data.memoir.pages.size %}
+<nav class="sheets" aria-label="{{ text.pages }}">
+  {% for leaf in site.data.memoir.pages %}<a href="#page-{{ leaf.number }}" aria-label="{{ text.page }} {{ leaf.number }}"><img src="/documents/grandpa/images/memoir/page-{{ leaf.number }}-small.webp" width="176" height="{{ leaf.height | times: 176 | divided_by: leaf.width }}" alt="" /><span>{{ leaf.number }}</span></a>
+  {% endfor %}
+</nav>
+<div class="view" role="group" aria-label="{{ text.view }}" hidden>
+  <button type="button" data-view="pages">{{ text.handwriting }}</button>
+  <button type="button" data-view="words">{{ text.words }}</button>
+</div>
+<div class="memoir">
+  <div class="rail"></div>
+  <div class="words">
+    {% assign last = "." %}{% assign tag = "h3" %}{% for leaf in site.data.memoir.pages %}{% capture large %}/documents/grandpa/images/memoir/page-{{ leaf.number }}-large.webp{% endcapture %}{% for paragraph in leaf[lang] %}
+    {% if forloop.first %}{% unless last == "." %}{% assign joined = true %}{% else %}{% assign joined = false %}{% endunless %}{% else %}{% assign joined = false %}{% endif %}
+    {% unless joined %}{{ before }}{% if words %}<{{ tag }}>{{ words }}</{{ tag }}>{% assign tag = "p" %}{% endif %}{{ notes }}{{ after }}{% assign before = "" %}{% assign words = "" %}{% assign notes = "" %}{% assign after = "" %}{% endunless %}
+    {% if forloop.first %}
+      {% capture strip %}<a class="strip" href="{{ large }}" data-width="{{ leaf.large[0] }}" data-height="{{ leaf.large[1] }}" aria-label="{{ text.page }} {{ leaf.number }} {{ text.of }} {{ total }}. {{ text.enlarge }}"><img loading="lazy" src="{{ large | remove: "-large" }}" width="{{ leaf.width }}" height="{{ leaf.height }}" alt="" /><span class="number">{{ text.page }} {{ leaf.number }}</span></a>{% endcapture %}
+      {% if leaf.strip == "after" %}{% assign after = after | append: strip %}{% else %}{% assign before = before | append: strip %}{% endif %}
+      {% capture turn %}<span class="turn" id="page-{{ leaf.number }}"><a href="{{ large }}" aria-label="{{ text.page }} {{ leaf.number }}">{{ leaf.number }}</a></span>{% endcapture %}
+      {% if last == "-" %}{% assign size = words | size | minus: 1 %}{% assign words = words | slice: 0, size %}{% elsif joined %}{% assign words = words | append: " " %}{% endif %}
+      {% assign words = words | append: turn %}
+    {% endif %}
+    {% assign last = paragraph | slice: -1 %}
+    {% comment %} The last two words stay on one line. {% endcomment %}{% assign end = paragraph | split: " " | last | prepend: " " %}{% assign size = paragraph | size | minus: end.size %}{% assign end = end | remove: " " | prepend: "&nbsp;" %}
+    {% assign marked = paragraph | slice: 0, size | append: end | replace: "[", '<span class="mark">[' | replace: "]", "]</span>" %}{% assign words = words | append: marked %}
+    {% for note in leaf.notes %}{% if note.after == forloop.parentloop.index and note[lang] %}{% assign notes = notes | append: '<p class="note">' | append: note[lang] | append: "</p>" %}{% endif %}{% endfor %}{% endfor %}{% endfor %}
+    {{ before }}<p>{{ words }}</p>{{ notes }}{{ after }}
+  </div>
+</div>
+<dialog class="reader" aria-label="{{ text.name }}">
+  <div class="reader-bar">
+    <button class="icon" type="button" data-do="zoom" aria-label="{{ text.larger }}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4.5a6 6 0 1 1 0 12 6 6 0 0 1 0-12M15 15l4.5 4.5M7.8 10.5h5.4" /><path class="more" d="M10.5 7.8v5.4" /></svg></button>
+    <div>
+      <button class="icon" type="button" data-do="back" aria-label="{{ text.back }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg></button>
+      <p aria-live="polite">{{ text.page }} <b>1</b> {{ text.of }} {{ total }}</p>
+      <button class="icon" type="button" data-do="on" aria-label="{{ text.forward }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></button>
+    </div>
+    <button class="icon" type="button" data-do="close" aria-label="{{ text.close }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+  </div>
+  <div class="reader-pages" tabindex="-1"></div>
+</dialog>
+<script>
+  {% include vili-memoir.js %}
+</script>

@@ -1,0 +1,32 @@
+/* The room above the line is the footer's alone. */
+main > :last-child,
+main > :last-child > :last-child,
+main > :last-child > :last-child > :last-child {
+  margin-bottom: 0;
+}
+footer {
+  max-width: 924px;
+  margin: 56px auto 0;
+  padding: 0 max(22px, env(safe-area-inset-left), env(safe-area-inset-right)) calc(72px + env(safe-area-inset-bottom));
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+footer::before {
+  content: "";
+  display: block;
+  margin-bottom: 24px;
+  border-top: 1px solid var(--line);
+}
+footer p {
+  margin: 0;
+}
+footer p + p {
+  margin-top: 5px;
+}
+/* Where a line holds a whole sentence, each one stays in one piece. */
+@media (min-width: 801px) {
+  footer span {
+    display: inline-block;
+  }
+}

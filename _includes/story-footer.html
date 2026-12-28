@@ -1,0 +1,6 @@
+{%- assign credit = include.credit | default: site.data.stories[include.lang].closing -%}
+{%- assign lines = credit | append: "|" | append: include.note | split: "|" -%}
+<footer>
+  {% for line in lines %}{% assign sentences = line | split: ". " %}<p>{% for sentence in sentences %}<span>{{ sentence }}{% unless forloop.last %}.{% endunless %}</span>{{ " " }}{% endfor %}</p>
+  {% endfor %}
+</footer>

@@ -43,6 +43,7 @@ redirect_from:
       {% include babushka.css %}
       {% include map-swipe.css %}
       {% include story-header.css %}
+      {% include story-footer.css %}
       {% include accessibility.css %}
       {% include page-crossing.css %}
     </style>
@@ -1648,13 +1649,10 @@ redirect_from:
           </li>
           <li id="s13"><b>Свидетельства, диплом и трудовая книжка Тамары</b><br />1948–1985. Семейный архив.</li>
         </ol>
-        <p class="note">{{ site.data.stories.ru.closing }}</p>
-        <p class="note">
-          Библейский стих приведён по Синодальному переводу. Расстояния измерены по прямой, кроме тех, что назвала сама
-          Тамара.
-        </p>
       </section>
     </main>
+    {% capture note %}Библейский стих приведён по Синодальному переводу. Расстояния измерены по прямой, кроме тех, что назвала сама Тамара.{% endcapture %}
+    {% include story-footer.html lang="ru" note=note %}
     {% include accessibility.html %}
     <aside id="player" hidden aria-label="Первое видео">
       <div></div>

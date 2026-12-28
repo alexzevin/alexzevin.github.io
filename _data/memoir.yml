@@ -1,0 +1,701 @@
+# Vili's handwritten memoir, page by page. The Russian keeps his spelling and punctuation. Square brackets mark what is
+# cut off at the edge of the page or unclear in the handwriting. A word he split between two pages is whole in the English.
+# Where the pictures stand in the text, a page's strip comes before the paragraph it starts in, or after it when that is
+# nearer.
+text:
+  en:
+    name: Vili’s handwritten memoir
+    pages: Pages of the memoir
+    page: Page
+    of: of
+    enlarge: Open the picture
+    view: How to read the memoir
+    handwriting: With his handwriting
+    words: Text only
+    larger: Zoom in
+    back: Previous page
+    forward: Next page
+    close: Close
+  ru:
+    name: Рукопись воспоминаний Вили
+    pages: Страницы воспоминаний
+    page: Страница
+    of: из
+    enlarge: Открыть снимок
+    view: Как читать воспоминания
+    handwriting: С рукописью
+    words: Только текст
+    larger: Увеличить
+    back: Предыдущая страница
+    forward: Следующая страница
+    close: Закрыть
+pages:
+  - number: 1
+    width: 1200
+    height: 1811
+    large: [2000, 3018]
+    ru:
+      - >-
+        Воспоминания бывшего малолетнего узника Минского гетто Зевина Вили
+      - >-
+        Я, Зевин Вили (родные и знакомые зовут меня Виля), родился 10 июля 1931 года в г. Минске (столице
+        республики "Беларусь", бывшей Белорусской ССР). До войны с отцом, мамой и младшей сестрой жил в Минске
+        по ул. Энгельса (дом 32 или 36, точно не помню). Отец работал заведующим военным отделом Кагановичского
+        райкома партии, мама – экономистом планового отдела горисполкома, а в 1939 году, когда родилась сестра,
+        мама оставила работу и стала домохозяйкой. Наша семья занимала две комнаты в коммунальной квартире и по
+        тем временам жила неплохо. Мы были ассимилированными евреями, и до войны я не задумывался о своей
+        национальности. Одинаково хорошо ладили как с еврейскими, так и с русскими соседями по квартире, моим
+        лучшим другом был русский мальчик Сережа – сын соседки тети Нади.
+      - >-
+        Отчетливо сохранился в памяти первый день войны. Было воскресенье, ярко светило солнце, и многие уехали
+        из города на праздник по случаю открытия Комсомольского озера. Утром мама послала меня купить хлеб. Я
+        шел по опустевшему городу, но уже когда возвращался из булочной, стали попадаться группы встревоженных
+        чем-то людей. Дома меня встретили плачущие мама и бабушка, они сказали, что началась война, и очень
+        волновались за папу, который в это время был на военных сборах. Отец появился назавтра, успокоил нас,
+        взял какие-то бумаги и ушел, пообещав, что скоро вернется. После войны он рассказывал мне, что заезжал
+        за нами, чтобы эвакуировать, но никого не застал. А было так. Когда начали бомбить Минск, я, мама и
+        двухлетняя сестричка спустились в подвальное помещение соседнего дома, приспособленное под бомбоубежище.
+        Вечером сквозь окошки хорошо было видно зарево пожаров горящего города. Все покидали бомбоубежище, и
+        мама, охваченная паникой, не имея связи с отцом, схватила нас, и мы тоже ушли из города. Колонны
+        беженцев
+    en:
+      - >-
+        Memories of a former child prisoner of the Minsk ghetto, Vili Zevin
+      - >-
+        I, Vili Zevin (my family and friends call me Vilya), was born on July 10, 1931, in the city of Minsk
+        (the capital of the republic of “Belarus”, formerly the Belorussian SSR). Before the war I lived in
+        Minsk with my father, my mother and my younger sister, on Engels Street (building 32 or 36, I don’t
+        remember exactly). My father worked as head of the military department of the Kaganovich district Party
+        committee. My mother was an economist in the planning department of the city executive committee, but in
+        1939, when my sister was born, my mother left her job and became a housewife. Our family had two rooms
+        in a communal apartment, and by the standards of those times we lived quite well. We were assimilated
+        Jews, and before the war I didn’t think about my nationality. We got along equally well with our Jewish
+        and our Russian neighbors in the apartment, and my best friend was a Russian boy, Seryozha, the son of
+        our neighbor Aunt Nadya.
+      - >-
+        The first day of the war has stayed clearly in my memory. It was a Sunday, the sun was shining brightly,
+        and many people had left the city for the celebration of the opening of Komsomol Lake. In the morning my
+        mother sent me to buy bread. I walked through the emptied city, but when I was already on my way back
+        from the bakery, I began to come across groups of people who were alarmed about something. At home I was
+        met by my mother and Grandmother, both crying. They said that war had begun, and they were very worried
+        about my father, who was away at military training at the time. Father appeared the next day, calmed us,
+        took some papers and left, promising that he would soon be back. After the war he told me that he had
+        come by for us, to evacuate us, but found no one there. This is how it was. When they began bombing
+        Minsk, my mother, my two-year-old little sister and I went down to the basement of the next building,
+        which had been fitted out as a bomb shelter. In the evening, through the little windows, we could
+        clearly see the glow of the fires of the burning city. Everyone was leaving the shelter, and my mother,
+        seized by panic and with no way to reach Father, grabbed us, and we left the city too. Columns of
+        refugees
+  - number: 2
+    strip: after
+    width: 1200
+    height: 1638
+    large: [2000, 2730]
+    ru:
+      - >-
+        шли по Могилевскому шоссе, подвергаясь [...] обстрелам из самолетов на бреющем полете. Во время налетов
+        мама прижимала нас к земле и закрывала собой. Каждый раз после налета многие не поднимались, дорога была
+        устлана трупами. Вместе с несколькими бывшими соседями мы решили не идти дальше, а свернули в ближайшую
+        деревню Опчак, надеясь переждать там бомбежки и вернуться домой. Вскоре стало известно, что немцы вошли
+        в Минск. Несмотря на уговоры тети Нади, что в прошлую войну немцы не уничтожали мирное население, мама
+        боялась возвращаться в оккупированный город. Но куда идти, ведь немцы были уже повсюду... В своей
+        квартире мы встретились с тетей Этей (папиной сестрой), ее сыном Илюшей и бабушкой, они тоже не смогли
+        эвакуироваться и перешли жить к нам, так как их дом по ул. Мясниковой разбомбили.
+      - >-
+        Когда мы возвратились в Минск, магазины уже не работали, все было разграблено, питались тем, что
+        удавалось обменять на оставшиеся вещи. Недалеко от нашего дома расположилась немецкая полевая кухня. Мы,
+        мальчишки, бегали туда, и добрый повар отдавал нам остатки пищи. Здесь я впервые столкнулся с
+        проявлением антисемитизма со стороны своего русского ровесника. Однажды, когда повар наполнял котелки,
+        Славка из соседнего двора закричал, указывая на меня: „Не давай ему, он-юда". У меня комок подкатил к
+        горлу, я ударил по котелку обидчика и убежал.
+      - >-
+        В начале июля появились указания о регистрации евреев, а затем и приказ о создании гетто. Мы вшестером
+        оказались в одной комнате трехкомнатной квартиры по ул. Немига. В квартире поселились еще две семьи –
+        наши довоенные соседи. Жили впроголодь. Запомнилось мне "лакомство" той поры: сосед, работавший на
+        хлебозаводе, приносил дрожжи, и мама жарила их на рыбьем жиру, который удавалось раздобыть другому
+        соседу, работавшему в аптеке. Вонь была неописуемая, но нам эти "грибенес" заменяли все сладости
+        довоенного времени.
+    en:
+      - >-
+        were walking along the Mogilev highway, coming under [...] fire from planes flying low over the ground.
+        During the raids my mother pressed us to the ground and covered us with her body. Each time, after a
+        raid, many did not get up. The road was strewn with corpses. Together with several of our former
+        neighbors we decided not to go any farther and turned off to the nearest village, Obchak, hoping to wait
+        out the bombing there and return home. Soon it became known that the Germans had entered Minsk. Despite
+        Aunt Nadya’s arguments that in the last war the Germans had not exterminated the civilian population, my
+        mother was afraid to return to the occupied city. But where could we go, when the Germans were already
+        everywhere... In our own apartment we met Aunt Etya (my father’s sister), her son Ilyusha and
+        Grandmother. They had not managed to evacuate either, and had moved in with us, because their building
+        on Myasnikov Street had been bombed out.
+      - >-
+        When we returned to Minsk, the stores were no longer working. Everything had been looted, and we ate
+        whatever we could get in exchange for the things we had left. Not far from our building there was a
+        German field kitchen. We boys used to run over there, and the kind cook gave us what was left of the
+        food. It was here that I first met with antisemitism, from a Russian boy my own age. Once, when the cook
+        was filling the mess tins, Slavka from the next courtyard shouted, pointing at me: “Don’t give him any,
+        he’s a Jude.” A lump rose in my throat. I struck the mess tin of the boy who had insulted me and ran
+        away.
+      - >-
+        At the beginning of July there came instructions about the registration of Jews, and then an order to
+        create a ghetto. The six of us ended up in one room of a three-room apartment on Nemiga Street. Two more
+        families, our neighbors from before the war, moved into the apartment. We lived half-starved. I remember
+        a “delicacy” of that time: a neighbor who worked at the bread factory would bring home yeast, and my
+        mother fried it in cod-liver oil, which another neighbor, who worked in a pharmacy, was able to get hold
+        of. The stench was indescribable, but for us these “gribenes” took the place of all the sweets of the
+        years before the war.
+    notes:
+      - after: 1
+        en: Square brackets mark words that are cut off or hard to read.
+        ru: В квадратных скобках стоит то, что обрезано или неразборчиво.
+      - after: 2
+        en: “Jude” is German for “Jew”.
+        ru: «Юда» — от немецкого «Jude», «еврей».
+      - after: 3
+        en: “Gribenes” is Yiddish for crisp fried poultry skin.
+        ru: «Грибенес» на идише — хрустящие шкварки из птичьей кожи.
+  - number: 3
+    width: 1200
+    height: 1775
+    large: [2000, 2959]
+    ru:
+      - >-
+        Хорошо помню первый погром, который был 7 ноября 1941 года. Рано утром (было еще темно) мы услышали шум
+        на улице, настойчиво стучали в ворота, требуя их открыть. Выглянули в окно – гетто оцеплено немцами и
+        полицаями. Ворвавшись во двор, они стали выгонять всех из домов. Гнали по улице Некрасова в сторону
+        хлебозавода. Я с мамой и сестрой попали во двор хлебозавода. Там набилось много людей, раздавались
+        выстрелы, крики, стоны... Мама старалась теснее прижать нас к себе, чтобы мы не видели и не слышали
+        этого кошмара. Бабушку и тетю с сыном мы потеряли. Они, очевидно, оказались среди тех, [кого], как потом
+        стало известно, погрузили на машины и отправили в Тростенец, где их уничтожили. Поздно вечером
+        оставшихся в живых разогнали по домам. В эту ночь никто уже не ложился спать. Соседи по дому собрались в
+        нашей квартире и, понимая, что участь быть уничтоженным может постигнуть каждого, решили написать о
+        случившемся. Письмо поместили в консервную банку и закопали под балкой на чердаке. Последующие тяготы и
+        страдания вычеркнули из моей памяти это событие, и я вдруг вспомнил о тайнике, когда увидал, как сносили
+        дома по ул. Немига. К сожалению, слишком запоздалые воспоминания...
+      - >-
+        Вскоре после погрома нас перегнали в другой район, поближе к Юбилейной площади. Мы поселились в
+        небольшом деревянном домике по ул. Танковой. В маленькой комнатке очень близко стояли две кровати и на
+        каждой располагалась семья. Обитатели домика были лишены элементарных человеческих условий
+        существования. Примерно через две недели после первого был второй погром, в котором погибло много людей.
+        Нам удалось спастись благодаря тому, что мама, работавшая в то время в "Красном Урочище", взяла нас с
+        собой, и мы не были в гетто несколько дней. По возвращении снова пришлось переселяться, что повторялось
+        потом неоднократно, так как после каждого погрома зона гетто суживалась.
+      - >-
+        Облавы и погромы были постоянно: в одни дни хватали
+    en:
+      - >-
+        I remember well the first pogrom, which was on November 7, 1941. Early in the morning (it was still
+        dark) we heard noise in the street. They were pounding insistently on the gates, demanding that they be
+        opened. We looked out of the window: the ghetto was surrounded by Germans and policemen. They burst into
+        the courtyard and began driving everyone out of the buildings. They drove us along Nekrasov Street
+        toward the bread factory. My mother, my sister and I ended up in the yard of the bread factory. It was
+        packed with people. There were shots, screams, groans... My mother tried to press us closer to her, so
+        that we would not see or hear this nightmare. We lost Grandmother, and my aunt and her son. Evidently
+        they were among those who, as became known later, were loaded onto trucks and sent to Trostenets, where
+        they were exterminated. Late in the evening those still alive were driven back to their homes. That
+        night no one went to bed. The neighbors from our building gathered in our apartment and, understanding
+        that the fate of being exterminated could befall anyone, decided to write about what had happened. The
+        letter was put in a tin can and buried under a beam in the attic. The hardships and suffering that
+        followed crossed this event out of my memory, and I suddenly remembered the hiding place when I saw the
+        buildings on Nemiga Street being torn down. Unfortunately, the memory came too late...
+      - >-
+        Soon after the pogrom we were driven to another area, closer to Jubilee Square. We settled in a small
+        wooden house on Tankovaya Street. In a tiny room, two beds stood very close together, and on each of
+        them was a family. The people in the little house were deprived of the most basic human conditions of
+        life. About two weeks after the first pogrom there was a second, in which many people perished. We were
+        able to survive because my mother, who was working at “Krasnoye Urochishche” at that time, took us with
+        her, and we were not in the ghetto for several days. When we came back we had to move again, and that
+        was repeated many times afterward, because after every pogrom the ghetto zone was made smaller.
+      - >-
+        There were roundups and pogroms constantly: on some days they seized
+  - number: 4
+    width: 1200
+    height: 1702
+    large: [2000, 2836]
+    ru:
+      - >-
+        только мужчин, в другие – женщин, а иногда – исключительно детей. Никогда не забыть мне погром зимой
+        1942 года, в котором погибла моя младшая сестра Валя. Утром я вышел на улицу в туалет. Вижу,
+        приближается группа карателей в шинелях горчичного цвета (это была форма литовских полицаев). Я успел
+        забежать в уборную и, пробравшись сквозь кучи замерзшего кала, спрятался в дальней кабине. Заглянувшие в
+        уборную полицаи выругались, что грязно, и ушли. Дрожа от страха и холода, я просидел в туалете до
+        вечера. Когда стемнело, люди стали выходить из укрытий. Мама бросилась ко мне и, рыдая, рассказала, что
+        стояла у печи, когда в комнату внезапно ворвался полицай. Он схватил игравшую на полу сестренку и сразу
+        вышел. Больше мы ее не видели...
+      - >-
+        Свои кровавые операции по истреблению евреев фашисты часто осуществляли по ночам. В гетто заезжала
+        машина с карателями, которые хватали и убивали жителей какого-нибудь дома или отдельных квартир. Ночи
+        были напряженные, в ожидании очередных облав. Заслышав малейший шум или шорох, люди прятались в
+        "малинах": обычно это был, как у нас, погреб под полом, подвал или чердак, но были и очень хитроумные
+        тайники с запасом воды и пищи – кому что удавалось сделать. Наутро после таких погромов боялись выходить
+        на улицу, зрелище было ужасное: повсюду трупы, разбросаны куски человеческих тел... Эти страшные картины
+        и сейчас, спустя много лет, у меня перед глазами.
+      - >-
+        Маму вместе с другими узниками гетто гоняли на работу, где давали хоть какую-то похлебку. Но примерно
+        через месяц после гибели сестры на нас свалилась новая беда: мама упала и сломала руку. В условиях гетто
+        сращение шло очень медленно, и мама долго не могла работать. Мы лишились даже той скудной пищи, которую
+        имели раньше. Голодали страшно, ели шелуху от картошки, лебеду, крапиву – что попадалось. Наша соседка
+        Гита работала
+    en:
+      - >-
+        only men, on others women, and sometimes only children. I will never forget the pogrom in the winter of
+        1942 in which my younger sister Valya perished. In the morning I went outside to the toilet. I see a
+        group of men from the punitive squads coming closer, in mustard-colored greatcoats (this was the uniform
+        of the Lithuanian policemen). I managed to run into the outhouse and, making my way through piles of
+        frozen excrement, hid in the farthest stall. The policemen looked into the outhouse, cursed at how dirty
+        it was, and left. Shaking with fear and cold, I sat in the toilet until evening. When it got dark,
+        people began to come out of their hiding places. My mother rushed to me and, sobbing, told me that she
+        had been standing at the stove when a policeman suddenly burst into the room. He seized my little
+        sister, who was playing on the floor, and went straight out. We never saw her again...
+      - >-
+        The fascists often carried out their bloody operations to exterminate the Jews at night. A vehicle would
+        drive into the ghetto with men from the punitive squads, who seized and killed the people living in one
+        building or another, or in particular apartments. The nights were tense, spent waiting for the next
+        roundup. At the slightest noise or rustle, people hid in “malinas”: usually this was a cellar under the
+        floor, as we had, or a basement or an attic, but there were also very ingenious hiding places, with a
+        supply of water and food, whatever each person managed to make. The morning after such pogroms people
+        were afraid to go out into the street. The sight was horrible: corpses everywhere, pieces of human
+        bodies scattered about... These terrible pictures are before my eyes even now, many years later.
+      - >-
+        My mother, along with other prisoners of the ghetto, was driven out to work, where they were given at
+        least some kind of thin soup. But about a month after my sister’s death a new misfortune fell on us: my
+        mother fell and broke her arm. In the conditions of the ghetto it healed very slowly, and for a long
+        time my mother could not work. We lost even the meager food we had had before. We starved terribly. We
+        ate potato peels, goosefoot, nettles, whatever we came across. Our neighbor Gita worked
+  - number: 5
+    strip: after
+    width: 1200
+    height: 1664
+    large: [2000, 2773]
+    ru:
+      - >-
+        на товарной станции в фирме "Фишер", занимавшейся расширением железной дороги. Ей удалось устроить меня
+        на работу, прибавив к моему возрасту три года. Я был довольно рослый мальчик, и обман тети Гиты не
+        вызвал подозрений.
+      - >-
+        Вначале меня послали на земляные работы. В районе товарной станции на небольшом холме находилось
+        кладбище, в котором были и захоронения первых лет войны. Через это место предполагалось проложить новые
+        пути, для чего необходимо было снести кладбище. Я работал с группой евреев, депортированных из Германии.
+        Мы раскапывали могилы, вытаскивали и увозили на тачках трупы. К огромной физической нагрузке добавлялся
+        стойкий запах разложившихся трупов. Среди работавших я был единственный подросток, и взрослые всячески
+        меня оберегали. В памяти сохранился образ пожилого еврея из Гамбурга, который ласково называл меня "майн
+        голделе кинд". А дело в том, что в гетто я числился по фамилии мамы – Рейнгольд (мама всячески старалась
+        скрыть, что мы семья партийного работника).
+      - >-
+        Через некоторое время меня поставили подсобным на экскаватор, работавший на каменном угле. Приходилось
+        подносить и бросать на площадку экскаватора глыбы угля, залезать в ковш и киркой отбивать налипшуюся в
+        нем землю. Выполнял я и такелажную работу. В период, когда экскаватор использовался как подъемный кран,
+        переставляя рельсы для своего продвижения, я должен был цеплять к ковшу тяжелые крюки с цепями, поднимая
+        их на вытянутых руках. Для 12-летнего ребенка это был непосильный труд. Из-за постоянной работы с углем
+        слезились глаза, и я не мог смотреть на свет. Тетя Гита уговорила перевести меня в мастерскую, но пробыл
+        я там недолго, так как заменивший меня подросток, хотя и старший по возрасту, не справился с работой на
+        экскаваторе. Несмотря на слезящиеся глаза, я был возвращен на прежнее
+    en:
+      - >-
+        at the freight station, for the firm “Fischer”, which was expanding the railway. She managed to get me a
+        job there, by adding three years to my age. I was a fairly tall boy, and Aunt Gita’s deception didn’t
+        arouse suspicion.
+      - >-
+        At first I was sent to do digging work. Near the freight station, on a small hill, there was a cemetery,
+        which also had burials from the first years of the war. New tracks were to be laid through this place,
+        and for that the cemetery had to be cleared away. I worked with a group of Jews deported from Germany.
+        We dug up the graves, pulled out the corpses and carted them away in wheelbarrows. Added to the enormous
+        physical strain was the constant smell of decomposed corpses. I was the only youngster among the
+        workers, and the adults protected me in every way they could. The image of an elderly Jew from Hamburg
+        has stayed in my memory. He affectionately called me “mayn goldele kind”. The reason was that in the
+        ghetto I was registered under my mother’s surname, Reingold (she did everything she could to hide
+        that we were the family of a Party worker).
+      - >-
+        After some time I was made a helper on an excavator that ran on coal. I had to carry lumps of coal and
+        throw them onto the platform of the excavator, climb into the bucket, and use a pickaxe to knock off the
+        earth stuck inside it. I also did rigging work. At times when the excavator was used as a crane, moving the rails so that it could go forward, I had to attach heavy hooks with chains to the bucket, lifting them
+        on outstretched arms. For a 12-year-old child this was labor beyond his strength. From constantly
+        working with coal my eyes streamed, and I could not look at the light. Aunt Gita persuaded them to move
+        me to the workshop, but I was not there long, because the boy who replaced me, although he was older,
+        could not manage the work on the excavator. Despite my streaming eyes, I was sent back to my former
+    notes:
+      - after: 2
+        en: “Mayn goldele kind” is Yiddish for “my golden child”.
+        ru: «Майн голделе кинд» на идише — «моё золотое дитя».
+  - number: 6
+    strip: after
+    width: 1200
+    height: 1751
+    large: [2000, 2918]
+    ru:
+      - >-
+        место. Как и другие узники гетто, получал за работу пайку хлеба из отрубей и похлебку из неочищенного
+        овса, прозванную нами "кай ун шпай".
+      - >-
+        Работая на экскаваторе, я чуть не погиб из-за нелепого случая. Однажды, когда я чистил ковш,
+        экскаваторщик, забыв обо мне, захлопнул люк и стал черпать землю. Меня засыпало, не передать словами
+        этого ужаса, но, к счастью, вскоре я был выброшен с землей в вагонетку.
+      - >-
+        В фирме "Фишер" проработал до осени сорок третьего. Каждое утро узники гетто собирались на Юбилейной
+        площади, откуда на тракторе с прицепом нас везли на работу – всегда по одному и тому же маршруту. Но
+        как-то раз мы увидели, что трактор свернул в другую сторону. Пока взрослые рассуждали, что это значит,
+        несколько ребят, и я в их числе, соскочили с прицепа и убежали. Так нам удалось спастись. Никто из
+        остальных, ехавших в тот день на работу, в гетто не вернулся... Фирме "Фишер" мы были больше не нужны.
+      - >-
+        За время работы в фирме я познакомился с ровесниками, которые "промышляли" на товарной станции, стараясь
+        раздобыть хоть какую-нибудь пищу. Я, конечно, присоединился к ребятам. На станцию прибывало много
+        составов с солдатами Рейха и союзников, были и составы с продуктами. Муки голода вынуждали нас
+        попрошайничать; за кусок хлеба (иногда перепадало еще что-нибудь) чистили обувь солдатам, а если
+        удавалось, то и воровали из товарных вагонов. Это было очень опасно. Нас гоняла железнодорожная
+        жандармерия. Спасались бегством, петляя между составами. Мы приловчились, убегая от преследователей,
+        прыгнуть позади передних колес начинающего движение вагона, с тем чтобы успеть выскочить на другой
+        стороне перед его задними колесами. Для одного из наших ребят такая "игра" закончилась трагически:
+        споткнувшись, он попал под колеса и погиб.
+      - >-
+        Добирались до товарной станции с огромным риском для жизни. Ведь зона гетто была ограждена колючей
+    en:
+      - >-
+        place. Like the other prisoners of the ghetto, for my work I got a ration of bread made from bran, and a
+        thin soup of unhusked oats, which we nicknamed “kay un shpay”.
+      - >-
+        While working on the excavator, I nearly died because of an absurd accident. Once, when I was cleaning
+        the bucket, the excavator operator forgot about me, slammed the hatch shut and began scooping up earth.
+        I was buried. Words can’t convey the horror of it, but, luckily, I was soon thrown out with the earth
+        into a wagon.
+      - >-
+        I worked at the firm “Fischer” until the autumn of forty-three. Every morning the prisoners of the
+        ghetto gathered on Jubilee Square, and from there a tractor with a trailer took us to work, always by
+        the same route. But one day we saw that the tractor had turned in a different direction. While the
+        adults were discussing what this meant, several of us kids, and I was one of them, jumped off the
+        trailer and ran. That is how we were able to survive. None of the others who were riding to work that
+        day came back to the ghetto... The firm “Fischer” no longer needed us.
+      - >-
+        During my time at the firm I had got to know some boys my age who “foraged” at the freight station,
+        trying to get hold of at least some kind of food. I, of course, joined them. Many trains came into the
+        station with soldiers of the Reich and its allies, and there were also trains with food. The torments of
+        hunger forced us to beg. For a piece of bread (sometimes something else came our way too) we cleaned the
+        soldiers’ shoes, and when we could, we also stole from the freight cars. It was very dangerous. The
+        railway gendarmerie chased us. We saved ourselves by running, dodging between the trains. When running from our pursuers, we got the knack of jumping in behind the front wheels of a railroad car that was just starting to move, in time to jump out on the other side ahead of its rear wheels. For one
+        of our boys this “game” ended tragically: he stumbled, fell under the wheels and was killed.
+      - >-
+        We got to the freight station at enormous risk to our lives. The ghetto zone was, after all, fenced off
+        with barbed
+    notes:
+      - after: 1
+        en: In the interview Vili explained “kay un shpay” as “chew and spit”.
+        ru: В интервью Вили объяснил, что «кай ун шпай» значит «жуй‑плюй».
+  - number: 7
+    width: 1200
+    height: 1684
+    large: [2000, 2807]
+    ru:
+      - >-
+        проволокой и охранялась. Евреям запрещалось выходить из гетто, за нарушение грозил расстрел. Чтобы
+        выбраться за пределы гетто, надо было, уловив подходящий момент, проскочить под проволокой пока патруль
+        находится в другой стороне. Дальше предстоял длительный и не менее опасный путь по улицам города, где в
+        любую минуту ты мог быть задержан полицаями или кем-либо из жителей, которые, в отличие от немцев, легко
+        распознавали еврейских детей. Как-то меня остановила группа русских ребят: задирались, требовали, чтобы
+        я дал им золото, угрожая в противном случае сдать полиции. Я чуть отбился и больше той дорогой не ходил.
+      - >-
+        Осенью сорок третьего благодаря очередной "вылазке" на товарную станцию мне удалось избежать погрома, в
+        котором погибли последние обитатели Минского гетто и среди них моя мама. Я возвращался с товарной
+        станции и увидал двух бегущих со стороны гетто ребят – Ёсю с сестричкой Майей. Мгновенно пронеслась
+        мысль: снова погром, где спрятаться? Я вспомнил о находившейся на станции цистерне, в которой
+        приходилось иногда ночевать. Мы пробрались к цистерне, туда прибежали еще ребята – всего человек десять.
+        Цистерна была нам убежищем в течение нескольких дней.
+      - >-
+        Сейчас, по прошествии многих лет, я понимаю, почему мама не препятствовала, а даже молчаливо поощряла
+        мои хождения на товарную станцию, сопряженные с риском быть пойманным и расстрелянным. Материнское чутье
+        подсказало ей, что это дает мне хоть какой-то шанс на спасение. И она не ошиблась, ведь находись я в
+        гетто во время последнего погрома, не избежать бы мне общей участи.
+      - >-
+        Когда мы, спасшиеся от последнего погрома ребята убедились, что в гетто все уничтожены, решили искать
+        партизан[.] Это было очень непросто, особенно для нас, городских, плохо ориентировавшихся в лесу, где,
+        как мы догадывались, должны находиться партизаны. Нашу задачу облегчало то, что Ёся, часто
+        „промышлявший" по деревням, знал, в каком направлении надо идти. Поскольку пробираться предстояло по
+        окку-
+    en:
+      - >-
+        wire and guarded. Jews were forbidden to leave the ghetto. The punishment for breaking this was to be
+        shot. To get outside the ghetto, you had to catch the right moment and slip under the wire while the
+        patrol was on the other side. After that came a long and no less dangerous way through the streets of
+        the city, where at any minute you could be stopped by policemen or by any of the residents, who, unlike
+        the Germans, easily recognized Jewish children. Once I was stopped by a group of Russian boys. They
+        picked on me and demanded that I give them gold, threatening otherwise to hand me over to the police. I
+        barely fought them off, and never went that way again.
+      - >-
+        In the autumn of forty-three, thanks to one more “sortie” to the freight station, I managed to escape
+        the pogrom in which the last inhabitants of the Minsk ghetto perished, and among them my mother. I was
+        on my way back from the freight station and saw two children running from the direction of the ghetto:
+        Yosya with his little sister Maya. A thought flashed through my mind: another pogrom, where can we hide?
+        I remembered a tank at the station where one sometimes had to spend the night. We made our way to the
+        tank. More children came running there, about ten of us in all. The tank was our shelter for several
+        days.
+      - >-
+        Now, after many years, I understand why my mother did not stop me, and even silently encouraged my trips
+        to the freight station, with their risk of being caught and shot. A mother’s instinct told her that this
+        gave me at least some chance of being saved. And she was not wrong: if I had been in the ghetto during
+        the last pogrom, I would not have escaped the fate of all the others.
+      - >-
+        When we, the children who had survived the last pogrom, became certain that everyone in the ghetto had
+        been exterminated, we decided to look for the partisans. This was not at all simple, especially for us,
+        city children, who did not find our way well in the forest, where, as we guessed, the partisans must be.
+        Our task was made easier by the fact that Yosya, who often “foraged” around the villages, knew which
+        direction to go. Since we had to make our way through country occupied
+  - number: 8
+    width: 1200
+    height: 1706
+    large: [2000, 2843]
+    ru:
+      - >-
+        пированной немцами местности, мы разбились по парам, которые следовали одна за другой на расстоянии
+        видимости. Была договоренность, что если останавливают первую пару, по цепочке подается знак остальным.
+        Вначале шли по Слуцкому шоссе, стараясь поскорее углубиться в лес. Избегали любых встреч и бесед,
+        опасаясь, что нас могут выдать немцам. Ночевали в стогах, питались тем, что находили в поле и лесу.
+        Когда свернули на проселочную дорогу, встретили двух вооруженных людей. Мелькнула тревожная мысль:
+        наткнулись, видно, на полицаев. Испугавшись, остановились, но передние подали знак, чтобы все подошли.
+        Мы очень обрадовались; это оказались шедшие на задание партизаны. На наш вопрос, как найти партизанский
+        отряд, они не ответили, сказали только, что идти еще долго. Считая, что мы уже среди своих, расслабились
+        и дальше двинулись гурьбой, забыв о предосторожности. А тут как раз джип с немцами. Нас задержали,
+        обыскали... Спасло, что попались недалеко от деревни, название которой, благодаря отличной памяти Ёси,
+        мы знали. Удалось убедить немцев, что мы из этой деревни, и нас отпустили. Этот инцидент послужил нам
+        хорошим уроком, мы больше не забывали об опасностях. Так, в страхе попасть "в лапы" немцев, прошли около
+        80 км, пока добрались до деревни Поречье, находившейся в партизанской зоне. Приняли нас тепло. По
+        распоряжению руководства отряда, контролировавшего деревню, поселили вначале в пустой избе, приставили
+        женщину, которая готовила еду (продуктами снабжали партизаны). Спустя несколько дней нас распределили по
+        домам крестьян. Я попал в дом деда Савы, стоявший на берегу реки недалеко от леса. Это была очень бедная
+        семья, но меня приютили и относились как к родному. Дед Сава любил и хорошо знал лес. Я многому у него
+        научился. Для освещения в деревне в основном пользовались лучиной; об электричестве не имели понятия, а
+        керосиновые лампы были у немногих. Я помогал деду в заготовке лучин: выбирали прямую сосну, распиливали
+        ее и кололи на поленья, а затем
+    en:
+      - >-
+        by the Germans, we split up into pairs, which followed one another at a distance where each could see
+        the next. It was agreed that if the first pair was stopped, a sign would be passed along the chain to
+        the rest. At first we walked along the Slutsk highway, trying to get deeper into the forest as soon as
+        we could. We avoided meeting or talking with anyone, fearing that we might be given away to the Germans.
+        We spent the nights in haystacks and ate what we found in the fields and the forest. When we turned onto
+        a country road, we met two armed men. An alarming thought flashed by: we must have run into policemen.
+        Frightened, we stopped, but the ones in front gave a sign for everyone to come up. We were overjoyed:
+        these turned out to be partisans on their way to a mission. To our question of how to find a partisan
+        detachment they gave no answer, and said only that there was still a long way to go. Thinking that we
+        were already among our own, we relaxed and went on all in a bunch, forgetting to be careful. And just
+        then came a jeep with Germans. They detained us, searched us... What saved us was that we were caught
+        not far from a village whose name we knew, thanks to Yosya’s excellent memory. We managed to convince
+        the Germans that we were from that village, and they let us go. This incident was a good lesson to us,
+        and we no longer forgot about the dangers. And so, in fear of falling “into the clutches” of the
+        Germans, we walked about 80 km before we reached the village of Porechye, which was in the partisan
+        zone. We were received warmly. By order of the command of the detachment that controlled the village, we
+        were first put in an empty peasant house, and a woman was assigned to us who cooked our food (the
+        partisans supplied it). After several days we were divided up among the peasants’ homes. I came to the
+        home of Old Savva, which stood on the bank of the river, not far from the forest. It was a very poor
+        family, but they took me in and treated me like one of their own. Old Savva loved the forest and knew it
+        well. I learned a great deal from him. For light, the village mostly used burning splints of wood. They
+        had no idea of electricity, and only a few had kerosene lamps. I helped the old man make the splints: we
+        picked out a straight pine, sawed it up and chopped it into logs, and then
+  - number: 9
+    strip: after
+    width: 1200
+    height: 1696
+    large: [2000, 2827]
+    ru:
+      - >-
+        после сушки расщепляли на лучины. Так как спичек тоже не было, для поддержания огня добывали кусочки
+        смолистых старых пней, которые постоянно горели в печи.
+      - >-
+        Научился я у деда Савы и умению плести лапти, большинство жителей деревни носили их круглый год: в этой
+        далекой от цивилизации местности другой обуви не знали. Дед Сава считался лучшим мастером деревни, и
+        хотя почти каждый крестьянин мог сплести себе лапти сам, многие обращались к нему. Я приобрел неплохую
+        сноровку в этом деле и обеспечивал лаптями всех наших ребят, чем и запомнился. Спустя много лет,
+        встречаясь, мы с трудом узнавали друг в друге ребят, бежавших из гетто в Поречье. [Но] стоило только
+        сказать, что я жил у деда Савы, как все сразу вспоминали "Вильку, который плел лапти."
+      - >-
+        Не все партизаны с сочувствием и состраданием относились к еврейским детям. Как-то в деревне на
+        несколько дней расположилась рейдовая партизанская бригада. В отличие от местных партизан, они были
+        хорошо вооружены и обмундированы. В составе бригады находились и молодые женщины. Вдруг у одной из них
+        пропали часы. Заподозрили почему-то наших ребят. Партизаны из этой бригады собрали нас к бане, которая
+        стояла на окраине деревни, построили в шеренгу и приказали раздеться до пояса, хотя была зима. Обыскали,
+        требовали сознаться и вернуть часы, угрожая в противном случае всех расстрелять. Мы не знали, что
+        делать, клялись, что не воровали, но никакие мольбы и слезы не помогали. К счастью, кто-то из жителей
+        деревни стал свидетелем происходившего и оповестил об этом партизанское руководство. Только тогда
+        издевательства над нами прекратились.
+      - >-
+        Наша относительно спокойная жизнь в деревне Поречье длилась недолго. Весной сорок четвертого стали
+        доходить тревожные слухи, что немцы готовятся устроить блокаду партизанской зоны. А вскоре начались
+        бомбежки, обычно ранним утром. Кольцо окружения сжималось, немцы приближались к деревне. Реакция на это
+        известие была разной. Многие крестьяне, прежде не видавшие немцев, и
+    en:
+      - >-
+        after drying we split them into splints. As there were no matches either, to keep the fire going we
+        gathered little pieces of old, resinous stumps, which burned constantly in the stove.
+      - >-
+        From Old Savva I also learned how to weave lapti. Most of the people of the village wore them all year
+        round: in this place, far from civilization, they knew no other footwear. Old Savva was considered the
+        best craftsman in the village, and although almost every peasant could weave lapti for himself, many
+        came to him. I became quite skilled at it and kept all our children supplied with lapti, and that is
+        what I was remembered for. Many years later, when we met, we had trouble recognizing in one another the
+        children who had fled from the ghetto to Porechye. But I only had to say that I had lived with Old
+        Savva, and everyone at once remembered “Vilka, who wove lapti”.
+      - >-
+        Not all the partisans treated the Jewish children with sympathy and compassion. Once a raiding partisan
+        brigade stopped in the village for several days. Unlike the local partisans, they were well armed and
+        well uniformed. There were also young women in the brigade. Suddenly one of them found that her watch
+        was gone. For some reason they suspected our children. Partisans from this brigade gathered us at the
+        bathhouse that stood at the edge of the village, lined us up and ordered us to strip to the waist,
+        although it was winter. They searched us and demanded that we confess and return the watch, threatening
+        otherwise to shoot us all. We did not know what to do. We swore that we had not stolen it, but no
+        pleading and no tears helped. Luckily, one of the villagers saw what was happening and told the partisan
+        command. Only then did this tormenting of us stop.
+      - >-
+        Our relatively peaceful life in the village of Porechye did not last long. In the spring of forty-four
+        alarming rumors began to reach us that the Germans were preparing a blockade of the partisan zone. And
+        soon the bombing began, usually early in the morning. The ring around us was tightening, the Germans
+        were getting closer to the village. People reacted to this news in different ways. Many of the peasants,
+        who had never seen Germans before, and
+    notes:
+      - after: 2
+        en: Lapti are shoes woven from bark. Vilka is a pet form of Vili’s name.
+  - number: 10
+    width: 1200
+    height: 1658
+    large: [2000, 2764]
+    ru:
+      - >-
+        полагая, что их не тронут, остались в деревне. В лес бежали главным образом семьи партизан и, конечно,
+        мы, еврейские дети, уже столкнувшиеся с бесчеловечностью фашистов. Я убежал в лес один, Сава и три его
+        дочери не захотели покинуть дом. Наш лес был болотистый, но благодаря деду Саве я хорошо ориентировался,
+        знал в болоте каждую тропку. Бродя по болоту, встречал группы людей, расположившихся на сухих опушках.
+        Подходил то к одной, то к другой группе и, видя, как я голоден, мне иногда давали поесть.
+      - >-
+        Немцы прочесывали лес, они были совсем близко, но войти в топкое болото не решались. Слышались выстрелы,
+        немецкая речь... Просидел в болоте несколько дней, пока не закончилась блокада. Мне снова удалось
+        спастись. Когда я возвратился в деревню, в доме деда застал только одну из его дочерей. Самого деда Саву
+        с двумя дочерьми, как и многих других жителей деревни, немцы угнали в Германию. Среди угнанных оказался
+        и наш проводник Ёся, который не успел убежать в лес, а спрятался со своей хозяйкой в погребе.
+      - >-
+        К счастью, Ёся остался жив, и когда спустя почти полвека мы наконец-то встретились, рассказал о тяжких
+        страданиях, выпавших на его долю в изгнании.
+      - >-
+        В начале июля 1944 года через деревню Поречье проходили боевые подразделения Красной Армии. Хорошо
+        помню, как в деревню вошел первый советский танк. Местные жители радостно приветствовали танкистов, а
+        мы, спасшиеся еврейские ребята, радовались больше всех, понимая, что самое страшное уже позади. Узнав,
+        что войска направляются в Минск, с горячностью молодости последовали за ними, не задумываясь, кто и как
+        нас там встретит. Только бы поскорее домой! Добирались два дня – пешком и на попутных машинах.
+        Договорились о скорой встрече и разбежались...
+      - >-
+        Город был в руинах, но наш дом уцелел. У парадного подъезда стоял солдат, не позволявший входить, так
+        как
+    en:
+      - >-
+        thought that they would not be touched, stayed in the village. Those who fled to the forest were mainly
+        the families of partisans and, of course, we, the Jewish children, who had already met with the
+        inhumanity of the fascists. I fled to the forest alone. Savva and his three daughters did not want to
+        leave their home. Our forest was swampy, but thanks to Old Savva I found my way well and knew every path
+        in the swamp. Wandering through the swamp, I came across groups of people who had settled on dry patches
+        at the forest’s edge. I would go up to one group, then another, and, seeing how hungry I was, they
+        sometimes gave me something to eat.
+      - >-
+        The Germans combed the forest. They were very close, but did not dare to enter the boggy swamp. Shots could be heard, German speech... I stayed in the swamp for several days, until the blockade was over. Once again
+        I had managed to survive. When I returned to the village, in the old man’s house I found only one of his
+        daughters. Old Savva himself, with two of his daughters, like many others from the village, had been
+        driven off to Germany by the Germans. Among those taken was also our guide Yosya, who had not had time
+        to run to the forest, but had hidden in a cellar with the woman whose home he lived in.
+      - >-
+        Luckily, Yosya stayed alive, and when we finally met, almost half a century later, he told me about the heavy suffering he had gone through in exile.
+      - >-
+        At the beginning of July 1944 fighting units of the Red Army passed through the village of Porechye. I
+        remember well how the first Soviet tank came into the village. The local people greeted the tank crews
+        with joy, but we, the Jewish children who had survived, were happier than anyone, understanding that the
+        most terrible part was already behind us. When we learned that the troops were heading for Minsk, we
+        followed them with the hot-headedness of youth, without thinking about who would meet us there, or how.
+        If only we could get home soon! It took us two days, on foot and in passing vehicles. We agreed to meet
+        again soon and ran off in different directions...
+      - >-
+        The city was in ruins, but our building had survived. At the front entrance stood a soldier who let no
+        one in, because
+  - number: 11
+    width: 1200
+    height: 1685
+    large: [2000, 2809]
+    ru:
+      - >-
+        дом был заминирован. Я знал, что со двора есть "черный вход", пошел туда. Поднялся в свою квартиру (на
+        третьем этаже) – никого. Одно окно было замуровано, повсюду валялись оставленные немцами вещи (в годы
+        оккупации в нашем доме располагалась немецкая часть). Походил по пустым квартирам, потом спустился на
+        первый этаж и вышел через парадный подъезд, чем очень удивил патрулировавшего солдата, ведь он не видел,
+        чтобы я входил в дом. Побродил немного по двору и из разговоров с довоенными знакомыми узнал, что жива
+        наша бывшая соседка по квартире тетя Надя. Мне дали ее адрес по ул. Замковой (она пересилась туда, когда
+        немцы заняли наш дом). Тетю Надю я нашел быстро, она радостно встретила меня, сочувственно выслушала
+        рассказ о пережитом в гетто и, понимая, что мне некуда идти, оставила у себя. Эта русская женщина,
+        жившая впроголодь с двумя детьми, делилась со мной всем, что имела, и я благодарно храню в своем сердце
+        память о ней.
+      - >-
+        В Минск постепенно возвращались эвакуированные организации и уцелевшие граждане, налаживалась мирная
+        жизнь. Тетя Надя узнала, что возвратился и поселился в своей прежней квартире наш сосед Фадеев, который
+        работал в системе народного образования. Она обратилась к Фадееву с просьбой устроить меня в детский
+        дом. Это было не просто, ведь я не имел никаких документов, но Фадеев, лично знавший моих родителей,
+        сумел договориться. Меня приняли в детский дом по ул. Широкой (к сожалению, не помню его номер).
+        Постройки детдома располагались за оперным театром приблизительно в том месте, где сейчас находится
+        радиозавод "Горизонт". В детдоме я пробыл месяца полтора – два. Меня забрал муж маминой сестры – дядя
+        Шура, который в годы войны работал в штабе партизанского движе-
+    en:
+      - >-
+        the building was mined. I knew that there was a “back entrance” from the courtyard, and went there. I
+        went up to our apartment (on the third floor): no one. One window had been bricked up, and things left
+        by the Germans were lying everywhere (during the occupation a German unit had been stationed in our
+        building). I walked around the empty apartments, then went down to the first floor and came out through
+        the front entrance, which greatly surprised the soldier on patrol, since he had not seen me go into the
+        building. I wandered around the courtyard a little, and from talking with people I knew from before the
+        war I learned that our former neighbor from the apartment, Aunt Nadya, was alive. I was given her
+        address on Zamkovaya Street (she had moved there when the Germans took over our building). I found Aunt
+        Nadya quickly. She met me with joy, listened with sympathy to my story of what I had lived through in
+        the ghetto and, understanding that I had nowhere to go, kept me with her. This Russian woman, who was
+        living half-starved with two children, shared with me everything she had, and I gratefully keep her
+        memory in my heart.
+      - >-
+        Evacuated organizations and the citizens who had survived gradually returned to Minsk, and peaceful life
+        was being restored. Aunt Nadya learned that our neighbor Fadeev, who worked in public education, had
+        returned and settled in his old apartment. She went to Fadeev and asked him to get me into an orphanage.
+        This was not simple, as I had no documents at all, but Fadeev, who had known my parents personally, was
+        able to arrange it. I was accepted into the orphanage on Shirokaya Street (unfortunately, I don’t
+        remember its number). The buildings of the orphanage were behind the opera house, approximately where
+        the “Horizont” radio factory is now. I spent a month and a half or two in the orphanage. I was taken
+        from there by the husband of my mother’s sister, Uncle Shura, who during the war had worked at the
+        headquarters of the partisan movement
+  - number: 12
+    strip: after
+    width: 1200
+    height: 1703
+    large: [2000, 2839]
+    ru:
+      - >-
+        ния Белоруссии и приехал с семьей в Минск вскоре после его освобождения. Тетя Аня (мамина сестра) тут же
+        стала разыскивать оставшихся в живых родных; от соседей по нашей довоенной квартире узнала, что я в
+        детском доме. Не передать словами, какая это была встреча: действительно "радость со слезами на глазах".
+        Закончилась моя беспризорная жизнь. Я в семье близких людей и среди них бабушка Фрида (мамина мама),
+        которая всячески старалась скрасить мое сиротство.
+      - >-
+        Я поступил в третий класс школы N13 г. Минска. Через полгода дядю Шуру перевели работать в Бобруйский
+        облисполком, так что заканчивал учебу в третьем классе я уже в другой школе.
+      - >-
+        Прогремели залпы Победы над фашизмом, вернулся с фронта мой отец, и я переехал к нему, в Красное Урочище
+        (ныне район автозавода г Минска). Отец записал меня сразу в пятый класс средней школы N5, а в 1948 году
+        (по окончании 7 классов) я поступил в Минский энергетический техникум. В дальнейшем моя судьба
+        складывалась как у большинства людей, которым в раннем возрасте пришлось испытать ужасы войны и
+        фашистской оккупации, оставившие глубокий след в душе на всю жизнь.
+    en:
+      - >-
+        of Belorussia, and came to Minsk with his family soon after it was liberated. Aunt Anya (my mother’s
+        sister) immediately began searching for any relatives left alive. From the neighbors at our prewar
+        apartment she learned that I was in an orphanage. Words can’t convey what a meeting it was: truly “joy
+        with tears in our eyes”. My life as a homeless child was over. I was in a family of people close to me,
+        and among them was Grandmother Frida (my mother’s mother), who tried in every way to brighten my life as
+        an orphan.
+      - >-
+        I entered the third grade of School No. 13 in Minsk. Half a year later Uncle Shura was transferred to
+        work in the Bobruisk regional executive committee, so I finished the third grade in a different school.
+      - >-
+        The gun salutes for the Victory over fascism thundered, my father came back from the front, and I moved to
+        live with him in Krasnoye Urochishche (now the auto plant district of Minsk). Father enrolled me
+        straight into the fifth grade of Secondary School No. 5, and in 1948 (after finishing 7 grades) I
+        entered the Minsk power engineering technical school. After that my life went as it did for most people
+        who at an early age had to live through the horrors of war and fascist occupation, which left a deep
+        mark on the soul for the rest of their lives.
+    notes:
+      - after: 1
+        en: Aunt Anya is the aunt called Khana on the Story page. In the interview Vili said that Khana was the name in her passport.
+        ru: Тётя Аня — это тётя Хана, о которой говорится в разделе «О дедушке». В интервью Вили сказал, что по паспорту её звали Хана.

@@ -25,7 +25,7 @@ html.crossing::view-transition-new(root) {
     --arrival: paused;
   }
   @media (prefers-reduced-motion: no-preference) {
-    html[data-arriving]:not(.reduce-motion) main,
+    html[data-arriving]:not(.reduce-motion) :is(main, footer),
     html:is([data-arriving="person"], [data-arriving="site"]):not(.reduce-motion) header > :not(.bar, .stories),
     html[data-arriving="site"]:not(.reduce-motion) .bar {
       animation: arrive 0.3s ease backwards var(--arrival, running);

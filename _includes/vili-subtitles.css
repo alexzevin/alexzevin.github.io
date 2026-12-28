@@ -34,7 +34,7 @@ body {
 main {
   max-width: 924px;
   margin: auto;
-  padding-block: 0 80px;
+  padding-block: 0;
   padding-inline: max(22px, env(safe-area-inset-left), env(safe-area-inset-right));
 }
 h1 {
@@ -120,10 +120,6 @@ section > * {
   max-width: 660px;
   margin-inline: auto;
 }
-main > .note {
-  margin-top: 56px;
-}
-
 .title {
   padding-top: 20px;
 }

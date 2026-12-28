@@ -89,8 +89,8 @@ addEventListener("DOMContentLoaded", () => {
   const sections = document.querySelector(".sections");
   if (!sections) return;
   watch(sections, "gone", 20);
-  // Without container queries the bar can't make room for the tabs, so they stay where they are.
-  if (!CSS.supports("width: 1cqi")) return;
+  // Without :has() the bar can't make room for the tabs, so they stay where they are.
+  if (!CSS.supports("selector(:has(a))")) return;
   // On small screens the bar makes room bit by bit, and is ready just before the tabs reach it. With reduced motion it does
   // so at once, and browsers that can tie animations to scrolling need no help.
   const start = 112;
@@ -112,7 +112,9 @@ addEventListener("DOMContentLoaded", () => {
 });
 // Switching languages keeps the reader at the same paragraph. One version can have a part the other lacks, so paragraphs
 // are counted from the nearest id that both have.
-const blocks = () => [...document.querySelectorAll("main :is(p, h2, h3, h4, li, dt, dd, th, td, figcaption, summary)")];
+const blocks = () => [
+  ...document.querySelectorAll(":is(main, footer) :is(p, h2, h3, h4, li, dt, dd, th, td, figcaption, summary)"),
+];
 const marks = () => [...document.querySelectorAll("main, main [id]")];
 const isAfter = (mark, block) => !!(mark.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_FOLLOWING);
 const barEdge = () => document.querySelector(".bar").offsetHeight;
@@ -171,7 +173,7 @@ addEventListener("keydown", (e) => {
   if (e.key === "Escape") markedSource()?.classList.add("seen");
 });
 addEventListener("click", (e) => {
-  const citation = e.target.closest(".ref a");
+  const citation = e.target.closest('.ref a[href^="#"]');
   if (citation) document.querySelector(citation.hash).classList.remove("seen");
 });
 // Closing a long text from its pinned title returns to the title instead of jumping down the page.

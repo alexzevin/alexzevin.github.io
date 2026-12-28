@@ -46,6 +46,7 @@ redirect_from:
     <style>
       {% include vili-subtitles.css %}
       {% include story-header.css %}
+      {% include story-footer.css %}
       {% include accessibility.css %}
       {% include page-crossing.css %}
     </style>
@@ -56,15 +57,13 @@ redirect_from:
     <main>
       <div class="title">
         <h2>Subtitles</h2>
-        <p class="when">December 2026</p>
+        <p class="when">December&nbsp;2026</p>
         <p class="about">
-          The interview was recorded in Russian. The work ran on two parallel tracks. In the first, two speech recognition
-          models transcribed it. Each misheard village names and some words, so Claude Opus 5.6 corrected the Russian
-          before translating it into English. In the second, GPT-6.3 Astra made its own transcript from the audio, without
-          a speech recognition model, and reviewed the subtitles. Claude then checked its suggestions against new
-          transcripts. I also checked the subtitles by listening to the original Russian. The
-          <a href="#transcript">full transcript</a> is at the end.
+          The interview is in Russian. Two speech recognition models transcribed it. Claude&nbsp;Opus&nbsp;5.6 corrected
+          the text and translated it into English, and GPT-6.3 Astra reviewed the subtitles. I also checked them by
+          listening to the original&nbsp;Russian.
         </p>
+        <p class="about">The <a href="#transcript">full transcript</a> is at the end of this&nbsp;page.</p>
       </div>
       <dl class="stats">
         <div>
@@ -77,7 +76,7 @@ redirect_from:
         </div>
         <div>
           <dt>English words</dt>
-          <dd>10,978</dd>
+          <dd>10,990</dd>
         </div>
         <div>
           <dt>Video</dt>
@@ -217,12 +216,12 @@ redirect_from:
           <p>
             Audio was extracted with ffmpeg as 16 kHz mono PCM. RMS energy was computed per 10 ms frame and smoothed
             over 250 ms. Each cut was placed at the energy minimum between 14 and 24 seconds after the previous one.
-            Both models decoded the same segments.
+            Both models decoded the same&nbsp;segments.
           </p>
         </div>
       </section>
       <section class="spec">
-        <h2 id="speech-recognition">Speech recognition</h2>
+        <h2 id="speech-recognition">Speech&nbsp;recognition</h2>
         <div>
           <table>
             <thead>
@@ -286,7 +285,7 @@ redirect_from:
               </tr>
             </tbody>
           </table>
-          <p>Both models ran on a MacBook Pro, limited to 4 CPU cores and about 4 GB of memory.</p>
+          <p>Both models ran on a MacBook Pro, limited to 4 CPU cores and about 4 GB of&nbsp;memory.</p>
         </div>
       </section>
       <section class="spec">
@@ -294,7 +293,7 @@ redirect_from:
         <div>
           <p>
             In the first track, Claude Opus 5.6 merged the two speech recognition transcripts into one Russian text, using
-            the surrounding testimony for context and the USC Shoah Foundation index for names.
+            the surrounding testimony for context and the USC Shoah Foundation index for&nbsp;names.
           </p>
           <div class="scroll" tabindex="0" role="region" aria-label="Sample disagreements">
             <table class="hear">
@@ -332,12 +331,11 @@ redirect_from:
           </div>
           <p>
             About 60 unresolved passages were cut at new boundaries, peak-normalized to 0.8 and decoded again with the
-            <code>e2e-rnnt</code> and <code>e2e-ctc</code> variants of GigaAM-v3. Some were also decoded again with
-            Whisper.
+            <code>e2e-rnnt</code> and <code>e2e-ctc</code> variants of GigaAM-v3. Some were also decoded again with&nbsp;Whisper.
           </p>
           <p>
             Passing the family names to Whisper as <code>initial_prompt</code> made it output the list itself in two
-            segments. The prompt was removed and both segments were decoded again.
+            segments. The prompt was removed and both segments were decoded&nbsp;again.
           </p>
         </div>
       </section>
@@ -346,7 +344,7 @@ redirect_from:
         <div>
           <p>
             In the same track, Claude Opus 5.6 translated the reconciled Russian with the full transcript of each tape in context.
-            Most false starts were removed, slips of the tongue were kept, and added glosses are in square brackets.
+            Most false starts were removed, slips of the tongue were kept, and added glosses are in square&nbsp;brackets.
           </p>
         </div>
       </section>
@@ -356,8 +354,7 @@ redirect_from:
           <p>
             Reconciliation changes the text, so the words no longer map one-to-one to the GigaAM-v3 timestamps. The
             final Russian was aligned to the GigaAM-v3 words with Needleman–Wunsch global alignment, in a band of ±260
-            words. Words were lowercased and stripped of punctuation, with <span lang="ru">ё</span> mapped to
-            <span lang="ru">е</span>.
+            words. Words were lowercased and stripped of punctuation, with <span lang="ru">ё</span> mapped to&nbsp;<span lang="ru">е</span>.
           </p>
           <pre tabindex="0" role="region" aria-label="Scoring function">
 score(a, b)
@@ -367,11 +364,11 @@ score(a, b)
 
 gap = −0.35
 r   = SequenceMatcher(None, a, b).ratio()</pre>
-          <p>Unmatched words at the edge of a subtitle were extrapolated at 0.3 seconds per word.</p>
+          <p>Unmatched words at the edge of a subtitle were extrapolated at 0.3 seconds per&nbsp;word.</p>
         </div>
       </section>
       <section class="spec">
-        <h2 id="cue-timing">Cue timing</h2>
+        <h2 id="cue-timing">Cue&nbsp;timing</h2>
         <div>
           <table>
             <tbody>
@@ -407,13 +404,13 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
         </div>
       </section>
       <section class="spec">
-        <h2 id="review">Independent audio track</h2>
+        <h2 id="review">Independent audio&nbsp;track</h2>
         <div>
           <p>
-            GPT-6.3 Astra, a model from OpenAI, made its own transcript from the audio, without a separate speech recognition model. It also went through the interview in consecutive windows, transcribed selected passages again and compared them with the subtitles. It suggested 289 changes, counting Russian and English separately.
+            GPT-6.3 Astra, a model from OpenAI, made its own transcript from the audio, without a separate speech recognition model. It also went through the interview in consecutive windows, transcribed selected passages again and compared them with the subtitles. It suggested 289 changes, counting Russian and English&nbsp;separately.
           </p>
           <p>
-            Claude Opus 5.6 checked each suggestion against new full transcripts from GigaAM-v3 and <a href="https://huggingface.co/ai-sage/GigaAM-v4" target="_blank" rel="noopener">GigaAM-v4</a>. Whisper large-v3 decoded 40 disputed passages again. Claude used 177 suggestions and left out 112.
+            Claude Opus 5.6 checked each suggestion against new full transcripts from GigaAM-v3 and <a href="https://huggingface.co/ai-sage/GigaAM-v4" target="_blank" rel="noopener">GigaAM-v4</a>. Whisper large-v3 decoded 40 disputed passages again. Claude used 177 suggestions and left out&nbsp;112.
           </p>
           <table>
             <tbody>
@@ -432,10 +429,10 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
             </tbody>
           </table>
           <p>
-            The corrections include seven missing lines. After that, 24 long subtitles were split in two and the timing was adjusted.
+            The corrections include seven missing lines. After that, 24 long subtitles were split in two and the timing was&nbsp;adjusted.
           </p>
           <p>
-            I listened to a few of the doubtful passages myself. The English was then read again, and lines that were too literal, unclear or weaker than the Russian were reworded.
+            I listened to a few of the doubtful passages myself. The English was then read again, and lines that were too literal, unclear or weaker than the Russian were&nbsp;reworded.
           </p>
         </div>
       </section>
@@ -474,17 +471,17 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
           </table>
           <p>
             A script checked every file for sequential numbering, valid timestamps, no overlapping cues, at most two
-            lines per cue, and identical timing in both languages.
+            lines per cue, and identical timing in both&nbsp;languages.
           </p>
         </div>
       </section>
       <section class="spec" id="transcript">
         <h2>Transcript</h2>
         <div>
-          <p>The full text of the subtitles. The interviewer is in gray. Each time opens the video at that moment.</p>
+          <p>The full text of the subtitles. The interviewer is in gray. Each time opens the video at that&nbsp;moment.</p>
           <details id="tape-1">
             <summary>
-              <span><b>Tape 1</b><small>From childhood in Minsk to life in the ghetto, 27 minutes</small></span>
+              <span><b>Tape 1</b><small>From childhood in Minsk to life in the ghetto, 27&nbsp;minutes</small></span>
             </summary>
             <div class="tr">
               <h3>Introduction</h3>
@@ -802,9 +799,9 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               <p id="t573">
                 <a href="/dedushka-vili/?t=573#interview">8:59</a
                 ><span
-                  >Well, before my little sister was born, Mama worked and my father worked, and I spent my time at my
-                  grandmother’s. That was until 1939. In 1939 my sister was born, and Mama had to quit her job. There was
-                  no one to look after my sister. So then I was with Mama.</span
+                  >Well, before my little sister was born, Mom worked and my father worked, and I spent my time at my
+                  grandmother’s. That was until 1939. In 1939 my sister was born, and Mom had to quit her job. There was
+                  no one to look after my sister. So then I was with Mom.</span
                 >
               </p>
               <p id="t593" class="ask">
@@ -961,7 +958,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="/dedushka-vili/?t=903#interview">14:29</a
                 ><span
                   >The only ones left in the shelter were our family and the neighbor I mentioned, Sergei’s mother, with
-                  Sergei. Aunt Nadya, she was called. Because Mama was waiting for my father. He was supposed to come. But
+                  Sergei. Aunt Nadya, she was called. Because Mom was waiting for my father. He was supposed to come. But
                   he never appeared. He didn’t come. And Aunt Nadya says, “Risya, why sit here? Look, everyone’s leaving.”
                   And it really was terrifying. We’re sitting there, the lights are out, it’s dark, pitch dark. So we came
                   out of that shelter, that basement.</span
@@ -980,7 +977,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="/dedushka-vili/?t=964#interview">15:30</a
                 ><span
                   >That was in the evening. We walked all night. Toward morning, as dawn broke, the Germans began bombing
-                  our column and strafing it from low-flying planes. Mama would grab us, lay us down and press us to the
+                  our column and strafing it from low-flying planes. Mom would grab us, lay us down and press us to the
                   ground during the bombing. After the strafing we’d get up. Some didn’t get up. There were moans. There
                   were bodies. And we kept going. We went a bit farther and decided to turn off to a village and not go
                   on. For one thing, we weren’t sure the Germans would reach Minsk.</span
@@ -1009,7 +1006,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="/dedushka-vili/?t=1042#interview">16:48</a
                 ><span
                   >The father had a stutter, so he wasn’t drafted. He kept us supplied with milk and bread. We were there
-                  three or four days, it seems. Maybe just a couple. And we learned the Germans had taken Minsk. Mama was
+                  three or four days, it seems. Maybe just a couple. And we learned the Germans had taken Minsk. Mom was
                   at a loss: go back or not? She even thought of staying in the village. But Aunt Nadya says, “Risya,
                   remember, the Germans... In the last war the Germans didn’t touch civilians. Come on, let’s go.” And so
                   we went back to Minsk.</span
@@ -1032,7 +1029,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="/dedushka-vili/?t=1102#interview">17:48</a
                 ><span
                   >Some time later, notices went up saying that all Jews had to register, that a ghetto was being set up.
-                  That’s when I found out who I was. I asked Mama, “Who do they mean?” She said, “It means us. We’re Jews.
+                  That’s when I found out who I was. I asked Mom, “Who do they mean?” She said, “It means us. We’re Jews.
                   We have to.” But before long I felt it for myself. I mentioned that the Palace of Pioneers garden was
                   near us. A military unit had set up there, a field unit with a field kitchen.</span
                 >
@@ -1041,7 +1038,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="/dedushka-vili/?t=1132#interview">18:18</a
                 ><span
                   >The cook was a rather decent German. He used to feed us. He gave us any leftover porridge, because when
-                  we got back to Minsk the stores were gone, everything wrecked. We traded what little we could for food.
+                  we got back to Minsk the stores were gone, everything looted. We traded what little we could for food.
                   So the other boys and I used to go there.</span
                 >
               </p>
@@ -1061,7 +1058,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 ><span
                   >So we stayed in the city a little while, and then we began moving to the ghetto. We were housed on
                   Nemiga Street. It was a two-story apartment building. It turned out we were all in one three-room
-                  apartment, all the neighbors from our building in that one apartment. One room was for me, Mama and my
+                  apartment, all the neighbors from our building in that one apartment. One room was for me, Mom and my
                   little sister Valentina, plus my grandmother, Ilyusha and Ilyusha’s mother, my aunt.</span
                 >
               </p>
@@ -1112,7 +1109,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               <p id="t1343">
                 <a href="/dedushka-vili/?t=1343#interview">21:49</a
                 ><span
-                  >As they drove us out, Mama grabbed little Valentina in her arms and me by the hand. But where my
+                  >As they drove us out, Mom grabbed little Valentina in her arms and me by the hand. But where my
                   grandmother went, with Ilyusha and my aunt, I don’t know. We never saw them. We sat in that yard right
                   up until evening. All the while you could hear people talking, moaning. Someone had been killed over
                   there, someone shot.</span
@@ -1165,7 +1162,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               <p id="t1502">
                 <a href="/dedushka-vili/?t=1502#interview">24:28</a
                 ><span
-                  >What a stench that food gave off! But Mama would coax us, “It’s good for you. There’s nothing to eat.
+                  >What a stench that food gave off! But Mom would coax us, “It’s good for you. There’s nothing to eat.
                   It’s vitamins.” It fried up, and we called it gribenes, because it looked like gribenes [fried poultry
                   skin]. But to us it was a treat.</span
                 >
@@ -1241,7 +1238,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <span></span
                 ><span
                   >Not the children. Children had no patches. What else do I remember? After that first pogrom, there was
-                  a second, very large pogrom. But we managed to escape it, because Mama was working in Krasnoye
+                  a second, very large pogrom. But we managed to escape it, because Mom was working in Krasnoye
                   Urochishche then, and she took us with her.</span
                 >
               </p>
@@ -1258,7 +1255,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
           </details>
           <details id="tape-2">
             <summary>
-              <span><b>Tape 2</b><small>From forced labor to the village of Porechye, 29 minutes</small></span>
+              <span><b>Tape 2</b><small>From forced labor to the village of Porechye, 29&nbsp;minutes</small></span>
             </summary>
             <div class="tr">
               <h3>Forced labor</h3>
@@ -1272,7 +1269,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               <p id="t1751">
                 <a href="/dedushka-vili/?t=1751#interview">27:37</a
                 ><span
-                  >Well, Mama did all kinds of work. They forced her to do construction work and digging. But when we were
+                  >Well, Mom did all kinds of work. They forced her to do construction work and digging. But when we were
                   in Krasnoye Urochishche, I don’t even know exactly what she did, but I think she cleaned the buildings.
                   There was a military unit stationed there, and she did the cleaning. Later, too, they kept sending her
                   to building sites and to do menial labor.</span
@@ -1341,8 +1338,8 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               <p id="t1967">
                 <a href="/dedushka-vili/?t=1967#interview">31:13</a
                 ><span
-                  >Some neighbors saw me and said, “Look, it’s Vilik! His mama’s looking for him.” They went and found
-                  Mama. She came with tears of joy that I was alive, and at the same time with tears that my little sister
+                  >Some neighbors saw me and said, “Look, it’s Vilik! His mom’s looking for him.” They went and found
+                  Mom. She came with tears of joy that I was alive, and at the same time with tears that my little sister
                   was gone. She told me it had been early in the morning. She was busy at the stove.</span
                 >
               </p>
@@ -1350,7 +1347,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="/dedushka-vili/?t=1990#interview">31:35</a
                 ><span
                   >Suddenly a policeman walked in, from the punitive squads. My sister was playing, crawling on the floor.
-                  He picked her up and left. Mama was struck dumb. She didn’t know what to do. Rush after her? But Vilya
+                  He picked her up and left. My mother was struck dumb. She didn’t know what to do. Rush after her? But Vilya
                   was out there somewhere... And that’s how it happened. We never saw my little sister again. And I was
                   saved because I sat it out in that outhouse.</span
                 >
@@ -1364,7 +1361,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 ><span
                   >She was born in 1939, so that would make her what? Three years old, about three, right? Born in ’39.
                   They took her. We learned that in that pogrom they were taking small children, all children. I’m getting
-                  to how I ended up working. Why? Because after that we had more grief. Mama broke her arm. She’d been
+                  to how I ended up working. Why? Because after that we had more grief. Mom broke her arm. She’d been
                   working somewhere, and then she broke her arm, and in ghetto conditions it healed very badly. For a long
                   time she couldn’t work.</span
                 >
@@ -1411,7 +1408,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="/dedushka-vili/?t=2148#interview">34:14</a
                 ><span
                   >Well, when we were in Obchak, and Aunt Nadya talked us into it: “Let’s go, the Germans won’t touch us,”
-                  Mama said to me, “You know what? From today on, you’re Reingold. Because Zevin is a Party official, and
+                  Mom said to me, “You know what? From today on, you’re Reingold. Because Zevin is a Party official, and
                   I’m very afraid someone might point us out or tell on us. We’d be in trouble.” And from then on, for the
                   whole war, I was Reingold.</span
                 >
@@ -1570,7 +1567,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="/dedushka-vili/?t=2593#interview">41:39</a
                 ><span
                   >And then the German police wouldn’t chase us. Though sometimes it ended tragically. But there was no
-                  other way to escape the Germans. This was just before the last pogrom, the one in which Mama perished.
+                  other way to escape the Germans. This was just before the last pogrom, the one in which my mother perished.
                   Of course, there were pogroms all the time, as I said, taking people sometimes from work, sometimes from
                   the ghetto.</span
                 >
@@ -1583,7 +1580,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                   the next apartment. It was so tense that Mother would get us up at night if she heard a rustle anywhere,
                   and we’d hide in what were called “malinas.” What was a malina? Everyone rigged up whatever they could.
                   Ours was a cellar dug right in the house, with a hidden entrance under the floor mat. And when we heard
-                  something, Mama would lower us down into that malina.</span
+                  something, Mom would lower us down into that malina.</span
                 >
               </p>
               <p id="t2663" class="ask">
@@ -1712,8 +1709,8 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
               <p id="t2974">
                 <a href="/dedushka-vili/?t=2974#interview">47:59</a
                 ><span
-                  >Mama wanted me to find the partisans, because she wanted me, at least, to survive. I’ve strayed a bit.
-                  I came back home, and Mama was so glad I’d come. She thought I’d take her to the partisans now. But I’d
+                  >Mom wanted me to find the partisans, because she wanted me, at least, to survive. I’ve strayed a bit.
+                  I came back home, and Mom was so glad I’d come. She thought I’d take her to the partisans now. But I’d
                   found nothing. So, among us there, in and around that storage tank, was Yosya, the boy I said I’d met.
                   While we scrounged at the freight station, he went around the villages.</span
                 >
@@ -1900,7 +1897,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
           </details>
           <details id="tape-3">
             <summary>
-              <span><b>Tape 3</b><small>From winter in Porechye to the family photographs, 28 minutes</small></span>
+              <span><b>Tape 3</b><small>From winter in Porechye to the family photographs, 28&nbsp;minutes</small></span>
             </summary>
             <div class="tr">
               <h3>Winter in Porechye</h3>
@@ -2067,7 +2064,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                   >1:03:10</a
                 ><span
                   >I wasn’t in that orphanage long, either, because my aunt soon found me. Aunt Khana, I haven’t said, was
-                  Mama’s sister. They lived in the village of Fanipol before the war, and they managed to evacuate. My
+                  my mother’s sister. They lived in the village of Fanipol before the war, and they managed to evacuate. My
                   uncle got a horse, and that’s how they got out.</span
                 >
               </p>
@@ -2191,7 +2188,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                   >1:08:44</a
                 ><span
                   >But once I was taken in, by my aunt, and then my father... First of all, when I got to my aunt’s — I
-                  forgot to say, when I got there, Grandmother was there, Mama’s mother. They’d lived together all along.
+                  forgot to say, when I got there, Grandmother was there, my mother’s mother. They’d lived together all along.
                   So many tears. And the first thing was, they overfed me. I’d been hungry all that time. I got sick from
                   overeating. She’s feeding me with tears in her eyes: “Vilenka, Vilenka...” And of course I ate too
                   much.</span
@@ -2233,9 +2230,9 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="/dedushka-vili/?t=4379#interview"
                   >1:10:24</a
                 ><span
-                  >Yes, many perished. From Papa’s family, two sisters perished during the war. Two sisters and a nephew,
-                  that is, my cousin. On Mama’s side, more were killed in the war, at the front. It so happened that...
-                  Mama had about eleven sisters and brothers, actually, but they all lived in Moscow, in the center. Only
+                  >Yes, many perished. From my father’s family, two sisters perished during the war. Two sisters and a nephew,
+                  that is, my cousin. On my mother’s side, more were killed in the war, at the front. It so happened that...
+                  My mother had about eleven sisters and brothers, actually, but they all lived in Moscow, in the center. Only
                   one lived in Fanipol, and they were evacuated, too. But a great many were killed in the war, in the
                   Battle of Stalingrad. I know they were killed there.</span
                 >
@@ -2244,7 +2241,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="/dedushka-vili/?t=4424#interview"
                   >1:11:08</a
                 ><span
-                  >But in the ghetto, one of Mama’s sisters perished, the youngest. How did she die? Aunt Anya... that’s
+                  >But in the ghetto, one of my mother’s sisters perished, the youngest. How did she die? Aunt Anya... that’s
                   Khana. No. Nadya, was it? Nadya... Nekhama. I get mixed up. Nekhama. She was young, and she left. She
                   walked out of the ghetto. She said, “I won’t stay here. Whatever will be, will be.” And we never saw her
                   again. Aunt Mera perished. She was somewhere in the Baltics. We never saw her again, either. I don’t
@@ -2280,7 +2277,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="/dedushka-vili/?t=4513#interview"
                   >1:12:38</a
                 ><span
-                  >From the ghetto, I want to say: as Mama put it, and I’ve probably mentioned this, I was born lucky.
+                  >From the ghetto, I want to say: as Mom put it, and I’ve probably mentioned this, I was born lucky.
                   There’s one incident I want to recall. Fuel was hard to come by in the ghetto. You needed any stick you
                   could burn. So the men got together to break up an old shed, and I went with them.</span
                 >
@@ -2340,7 +2337,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="/dedushka-vili/?t=4656#interview"
                   >1:15:01</a
                 ><span
-                  >I only know Mama said many people she knew joined the police [for the Germans]: “Look, that one, and
+                  >I only know Mom said many people she knew joined the police [for the Germans]: “Look, that one, and
                   that one.” She was an adult, I was a child. “He worked at such-and-such place, even at the city council,
                   and look, now he’s a policeman.” That I remember.</span
                 >
@@ -2349,9 +2346,9 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="/dedushka-vili/?t=4673#interview"
                   >1:15:18</a
                 ><span
-                  >Mama had another encounter, during the shootings at the Pit. I’m remembering it now. A policeman was
+                  >Mom had another encounter, during the shootings at the Pit. I’m remembering it now. A policeman was
                   pushing her toward the pit, and then he let her go. She said he let her go because he recognized her.
-                  He’d known her before the war. What came over him, I don’t know, but the fact is, he let her go. Mama
+                  He’d known her before the war. What came over him, I don’t know, but the fact is, he let her go. My mother
                   might have perished at that Pit, too, because they shot people right there and buried them right there.
                   That’s something that has stayed with me.</span
                 >
@@ -2543,8 +2540,8 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="/dedushka-vili/?t=5049#interview"
                   >1:21:33</a
                 ><span
-                  >This photograph shows part of Mama’s family. I got this photograph from my aunt, after the war. It’s an
-                  old photograph, from sometime in the 1930s. It shows, on the right in the top row, my mama in her
+                  >This photograph shows part of my mother’s family. I got this photograph from my aunt, after the war. It’s an
+                  old photograph, from sometime in the 1930s. It shows, on the right in the top row, my mother in her
                   youth.</span
                 >
               </p>
@@ -2552,7 +2549,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="/dedushka-vili/?t=5074#interview"
                   >1:21:58</a
                 ><span
-                  >On the left, in the center, my grandmother, Mama’s mother. Top left, in the upper row, is Aunt Anya
+                  >On the left, in the center, my grandmother, my mother’s mother. Top left, in the upper row, is Aunt Anya
                   [Khana] when she was young, the one who took me out of the orphanage. I talked about that. Below her,
                   Aunt Mera. She perished in a ghetto, somewhere in the Baltics. On the right in the front row, Aunt
                   Rakhil. She died of old age.</span
@@ -2562,7 +2559,7 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
                 <a href="/dedushka-vili/?t=5106#interview"
                   >1:22:30</a
                 ><span
-                  >In the second row, at the top, next to Mama, Uncle Dima, her brother. And the little one, also my
+                  >In the second row, at the top, next to my mother, Uncle Dima, her brother. And the little one, also my
                   uncle, Natan. He fought in the war. Next to Grandmother, up in the second row. He fought in the war. He
                   was at the front. And here, between Aunt Rakhil and Grandmother, is Aunt Rakhil’s son, Maika. He was
                   killed in the Battle of Stalingrad. And between Grandmother and Aunt Mera is Roza.</span
@@ -2602,8 +2599,8 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
           </details>
         </div>
       </section>
-      <p class="note">{{ site.data.stories.en.closing }}</p>
     </main>
+    {% include story-footer.html lang="en" %}
     {% include accessibility.html %}
   </body>
 </html>

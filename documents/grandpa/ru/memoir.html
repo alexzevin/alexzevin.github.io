@@ -1,0 +1,76 @@
+---
+permalink: /dedushka-vili/ru/memoir/
+redirect_from:
+  - /grandpa/ru/memoir/
+  - /dedushka/ru/memoir/
+  - /grandpa-vili/ru/memoir/
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Вили Зевин: Воспоминания</title>
+    {% include font-preload.html %}
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#161618" />
+    <meta
+      name="description"
+      content="Рукопись воспоминаний Вили Зевина о Минском гетто: все страницы, русский текст и перевод на английский."
+    />
+    <meta property="og:title" content="Вили Зевин: Воспоминания" />
+    <meta
+      property="og:description"
+      content="Рукопись воспоминаний Вили Зевина о Минском гетто: все страницы, русский текст и перевод на английский."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.alexzevin.com/dedushka-vili/ru/memoir/" />
+    <meta property="og:image" content="https://www.alexzevin.com/documents/grandpa/images/share.jpg" />
+    <meta property="og:image:alt" content="Вили Зевин за столом с внуком" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://www.alexzevin.com/dedushka-vili/ru/memoir/" />
+    <link rel="alternate" hreflang="en" href="https://www.alexzevin.com/dedushka-vili/memoir/" />
+    <link rel="alternate" hreflang="ru" href="https://www.alexzevin.com/dedushka-vili/ru/memoir/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.alexzevin.com/dedushka-vili/memoir/" />
+    <script>
+      try {
+        if (localStorage.getItem("reduceMotion") === "true") document.documentElement.classList.add("reduce-motion");
+      } catch {}
+      {% include story-page.js %}
+      // Have the other page's first photo ready.
+      addEventListener("load", () => {
+        new Image().src = "/documents/grandpa/images/2002-11-05-tea-and-cake.webp";
+      });
+    </script>
+    <style>
+      {% include vili-subtitles.css %}
+      {% include vili-memoir.css %}
+      @font-face {
+        font-family: "Source Sans Pro";
+        src: url("/assets/webfonts/source-sans-pro-light-cyrillic.woff2") format("woff2");
+        font-weight: 300;
+        font-display: swap;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      {% include story-header.css %}
+      {% include story-footer.css %}
+      {% include accessibility.css %}
+      {% include page-crossing.css %}
+    </style>
+    <script type="module" src="/assets/motion.js"></script>
+  </head>
+  <body>
+    {% include story-header.html %}
+    <main>
+      <div class="title">
+        <h2 class="straight">Воспоминания</h2>
+        <p class="about">Мой дедушка Вили написал это от руки и передал нашей&nbsp;семье.</p>
+      </div>
+      {% include vili-memoir.html lang="ru" %}
+    </main>
+    {% capture credit %}Страницу подготовил Алекс Зевин в декабре 2026 года. С расшифровкой, переводом и исследованием помогал Claude&nbsp;Opus&nbsp;5.6, модель&nbsp;ИИ.{% endcapture %}
+    {% include story-footer.html lang="ru" credit=credit %}
+    {% include accessibility.html %}
+  </body>
+</html>

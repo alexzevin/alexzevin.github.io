@@ -36,7 +36,7 @@ body {
 main {
   max-width: 924px;
   margin: auto;
-  padding-block: 0 80px;
+  padding-block: 0;
   padding-inline: max(22px, env(safe-area-inset-left), env(safe-area-inset-right));
 }
 h1 {
@@ -115,6 +115,17 @@ figcaption {
 .credit {
   display: block;
 }
+.credit span {
+  display: inline-block;
+}
+figcaption a[href*="/licenses/"] {
+  white-space: nowrap;
+}
+@media (min-width: 801px) {
+  .last {
+    white-space: nowrap;
+  }
+}
 .pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -153,6 +164,9 @@ blockquote p {
   margin-left: 3px;
   text-decoration: none;
   white-space: nowrap;
+}
+.ref a:not([href^="#"]) {
+  margin-left: 0;
 }
 .ref a:hover {
   text-decoration: underline;
@@ -236,12 +250,6 @@ section > * {
 }
 section > .wide {
   max-width: none;
-}
-section > .note {
-  margin: 40px auto 0;
-}
-section > .note + .note {
-  margin-top: 12px;
 }
 .base {
   position: relative;
@@ -583,8 +591,7 @@ section > .note + .note {
   section {
     margin-top: 30pt;
   }
-  section > *,
-  section > .note {
+  section > * {
     max-width: none;
     margin-inline: 0;
   }

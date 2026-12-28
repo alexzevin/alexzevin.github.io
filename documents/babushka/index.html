@@ -43,6 +43,7 @@ redirect_from:
       {% include babushka.css %}
       {% include map-swipe.css %}
       {% include story-header.css %}
+      {% include story-footer.css %}
       {% include accessibility.css %}
       {% include page-crossing.css %}
     </style>
@@ -1737,13 +1738,10 @@ redirect_from:
             <b>Tamara’s certificates, diploma and work book</b><br />In Russian, 1948–1985. Family papers.
           </li>
         </ol>
-        <p class="note">{{ site.data.stories.en.closing }}</p>
-        <p class="note">
-          The Bible verse is from the King James Version. Distances are measured in a straight line unless they are
-          Tamara’s own.
-        </p>
       </section>
     </main>
+    {% capture note %}The Bible verse is from the King James Version. Distances are measured in a straight line unless they are Tamara’s own.{% endcapture %}
+    {% include story-footer.html lang="en" note=note %}
     {% include accessibility.html %}
     <aside id="player" hidden aria-label="First video">
       <div></div>
