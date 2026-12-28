@@ -239,8 +239,8 @@ const iconParts = [
   [17, 6.7, 14, 2.7],
 ];
 const projects = dialog.querySelector("#projects");
-const grounds = projects.querySelectorAll(".ground");
-const stackCards = () => [...projects.querySelectorAll(".cards > li:not(.spare)")];
+const grounds = projects?.querySelectorAll(".ground") ?? [];
+const stackCards = () => [...(projects?.querySelectorAll(".cards > li:not(.spare)") ?? [])];
 const withShadow = (card) => [card, grounds[stackCards().indexOf(card)]];
 function placeCards(cards) {
   cards.forEach((card, i) => {
@@ -775,7 +775,7 @@ nav.addEventListener("focusin", finishEntrance);
 const emailTrigger = nav.querySelector("[data-panel=email]");
 emailTrigger.hidden = false;
 if (dialog.showModal) {
-  nav.querySelector("[data-panel=projects]").hidden = false;
+  nav.querySelector("[data-panel=projects]")?.removeAttribute("hidden");
   for (const link of nav.querySelectorAll("a[data-panel]")) upgradeLink(link);
   for (const trigger of nav.querySelectorAll("button[data-panel]")) {
     trigger.setAttribute("aria-haspopup", "dialog");

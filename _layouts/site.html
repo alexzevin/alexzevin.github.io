@@ -44,9 +44,6 @@
       // Coming from a story or going back skips the entrance.
       if (isStory(document.referrer) || performance.getEntriesByType("navigation")[0]?.type === "back_forward")
         document.documentElement.classList.add("entered");
-      addEventListener("click", (e) => {
-        if (e.target.closest("[data-panel=projects]")) loadAhead(document.querySelectorAll("#projects a[href^='/']"));
-      });
     </script>
     <link rel="stylesheet" href="/assets/css/home.css" />
     <link rel="stylesheet" href="/assets/css/contact.css?4" />
@@ -56,7 +53,7 @@
     </style>
     <script type="application/json" id="routes">{{ site.data.routes | jsonify }}</script>
     {% comment %} An address that opens a card waits up to 2 seconds for it, so the page doesn’t show without it first. {% endcomment %}
-    <script type="module" src="/assets/contact.js?3"{% if page.url != "/" %} blocking="render"{% endif %}></script>
+    <script type="module" src="/assets/contact.js?4"{% if page.url != "/" %} blocking="render"{% endif %}></script>
     {% if page.url != "/" %}<script>
       setTimeout(() => document.querySelector("[blocking]").removeAttribute("blocking"), 2000);
     </script>{% endif %}
@@ -104,23 +101,6 @@
             </svg>
             <span class="trigger-label">Profile</span>
           </a>
-          <button class="trigger" data-panel="projects" aria-label="Projects" hidden>
-            <svg
-              aria-hidden="true"
-              class="projects-icon"
-              viewBox="0 0 48 48"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.65"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M13 20.5H35Q39 20.5 39 24.5V36Q39 40 35 40H13Q9 40 9 36V24.5Q9 20.5 13 20.5Z" />
-              <path d="M13 14.25H35" />
-              <path d="M17 8H31" />
-            </svg>
-            <span class="trigger-label">Projects</span>
-          </button>
           <a
             class="trigger"
             aria-label="GitHub"
@@ -266,7 +246,6 @@
             <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 14L14 2M4 2H14V12" /></svg>
           </a>
         </section>
-        {% include projects.html %}
         <div id="email" class="stage" hidden>
           <div class="back"></div>
           <div class="flap inner"></div>
