@@ -244,8 +244,8 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
   const name = start.getAttribute("aria-label");
   const wait = () => {
     const on = time > 0 && !start.hidden;
-    root.classList.toggle("later", on);
-    video.controls = native && !on && !frame;
+    root.classList.toggle("later", on || !!video.error);
+    video.controls = native && !on && !frame && !video.error;
     later.hidden = !on;
     later.textContent = (sent ? later.dataset.link : later.dataset.text) + " " + clock(time);
     start.setAttribute("aria-label", !on ? name : sent ? later.textContent : name + ". " + later.textContent);
@@ -304,7 +304,14 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
     seek.setAttribute("aria-valuetext", clock(time) + ", " + chapters[chapter][page]);
   };
 
-  const play = () => video.play().catch(() => {});
+  const play = () => {
+    // It failed before anyone pressed Play.
+    if (video.error) {
+      on = true;
+      return broken();
+    }
+    video.play().catch(() => {});
+  };
   let ready = false;
   video.addEventListener("loadedmetadata", () => {
     ready = true;
@@ -488,7 +495,11 @@ if (window.CSS && CSS.supports("container-type", "size") && [].findLastIndex) {
     };
     document.head.append(script);
   };
-  video.addEventListener("error", () => video.hasAttribute("src") && broken());
+  video.addEventListener("error", () => {
+    if (!video.hasAttribute("src")) return;
+    if (root.classList.contains("started")) broken();
+    else draw();
+  });
   let quiet;
   const listen = () => {
     clearTimeout(quiet);
