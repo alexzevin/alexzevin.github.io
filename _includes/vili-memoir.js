@@ -4,7 +4,7 @@
   const words = memoir.querySelector(".words");
   const rail = memoir.querySelector(".rail");
   const turns = [...words.querySelectorAll(".turn")];
-  const links = [...words.querySelectorAll(".strip")];
+  const links = [...words.querySelectorAll(".scan")];
   const calm = () => root.classList.contains("reduce-motion");
 
   // Beside the text, each page of his handwriting stays in view for as long as its words are being read.
@@ -69,13 +69,12 @@
     if (!calm()) fade([{ opacity: 0 }, {}], { duration: 280, easing: "ease-out" });
   });
 
-  // The small pages lead to the handwriting where it stands just above the page's words.
+  // The small pages lead to the handwriting where it stands between the paragraphs.
   document.querySelector(".sheets").addEventListener("click", (e) => {
     const turn = turns[[...e.currentTarget.children].indexOf(e.target.closest("a"))];
     if (!turn) return;
-    const strip = links[turns.indexOf(turn)].getBoundingClientRect();
-    const above = turn.getBoundingClientRect().top - strip.top;
-    turn.style.scrollMarginTop = strip.height && above > 0 ? above + "px" : "";
+    const scan = links[turns.indexOf(turn)].getBoundingClientRect();
+    turn.style.scrollMarginTop = scan.height ? turn.getBoundingClientRect().top - scan.top + "px" : "";
   });
 
   // The large view: all the pages in one column that scrolls. Without it, a page opens as a picture.

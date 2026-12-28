@@ -1,7 +1,6 @@
 # Vili's handwritten memoir, page by page. The Russian keeps his spelling and punctuation. Square brackets mark what is
 # cut off in the photos. A word he split between two pages is whole in the English.
-# Where the pictures stand in the text, a page's strip comes before the paragraph it starts in, or after it when that is
-# nearer.
+# Where the pictures stand in the text, a page comes before the paragraph it starts in, or after it when that is nearer.
 text:
   en:
     name: Vili’s handwritten memoir
@@ -87,7 +86,7 @@ pages:
         seized by panic and with no way to reach Father, grabbed us, and we left the city too. Columns of
         refugees
   - number: 2
-    strip: after
+    scan: after
     width: 1200
     height: 1638
     large: [2000, 2730]
@@ -262,7 +261,7 @@ pages:
         time my mother could not work. We lost even the meager food we had had before. We starved terribly. We
         ate potato peels, goosefoot, nettles, whatever we came across. Our neighbor Gita worked
   - number: 5
-    strip: after
+    scan: after
     width: 1200
     height: 1664
     large: [2000, 2773]
@@ -317,7 +316,7 @@ pages:
         en: “Mayn goldele kind” is Yiddish for “my golden child”.
         ru: «Майн голделе кинд» на идише — «моё золотое дитя».
   - number: 6
-    strip: after
+    scan: after
     width: 1200
     height: 1751
     large: [2000, 2918]
@@ -488,7 +487,7 @@ pages:
         had no idea of electricity, and only a few had kerosene lamps. I helped the old man make the splints: we
         picked out a straight pine, sawed it up and chopped it into logs, and then
   - number: 9
-    strip: after
+    scan: after
     width: 1200
     height: 1696
     large: [2000, 2827]
@@ -657,7 +656,7 @@ pages:
         from there by the husband of my mother’s sister, Uncle Shura, who during the war had worked at the
         headquarters of the partisan movement
   - number: 12
-    strip: after
+    scan: after
     width: 1200
     height: 1703
     large: [2000, 2839]

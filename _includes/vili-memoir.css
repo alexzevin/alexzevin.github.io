@@ -144,26 +144,24 @@
 .memoir a:hover .number {
   color: var(--text);
 }
-/* Where the text has the whole width, his handwriting shows between the paragraphs, as strips with a page's first lines. */
-.strip {
+/* Where the text has the whole width, his pages stand between the paragraphs. */
+.scan {
   display: block;
-  margin: 0 0 1.3rem;
+  margin: 2.25rem 0;
   text-decoration: none;
 }
-.strip img {
-  height: 7.5rem;
-  object-fit: cover;
-  object-position: 0 3%;
+.scan:first-child {
+  margin-top: 0;
 }
-.strip:is([href*="-1-"], [href*="-2-"]) img {
-  object-position: 0 0;
+.scan img {
+  height: auto;
 }
-.strip .number {
+.scan .number {
   display: block;
   margin-top: 6px;
   line-height: 1.4;
 }
-.words-only .strip,
+.words-only .scan,
 .rail {
   display: none;
 }
@@ -289,7 +287,7 @@ main {
 /* Beyond 18px, large text always gets the full width. A container query on main could leave Safari without a scrollbar
    inside a frame. */
 @media screen and (min-width: 55rem) and (min-width: calc((1em - 18px) * 9999)) {
-  .railed .words .strip,
+  .railed .words .scan,
   .railed:not(.words-only) .turn a {
     display: none;
   }
@@ -314,9 +312,6 @@ main {
     width: min(100%, (100vh - 140px) * 0.66);
     margin: 0;
     cursor: zoom-in;
-  }
-  .rail .strip img {
-    height: auto;
   }
 }
 @media screen and (min-width: 601px) {

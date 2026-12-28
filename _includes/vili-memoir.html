@@ -14,8 +14,8 @@
     {% if forloop.first %}{% unless last == "." %}{% assign joined = true %}{% else %}{% assign joined = false %}{% endunless %}{% else %}{% assign joined = false %}{% endif %}
     {% unless joined %}{{ before }}{% if words %}<{{ tag }}>{{ words }}</{{ tag }}>{% assign tag = "p" %}{% endif %}{{ notes }}{{ after }}{% assign before = "" %}{% assign words = "" %}{% assign notes = "" %}{% assign after = "" %}{% endunless %}
     {% if forloop.first %}
-      {% capture strip %}<a class="strip" href="{{ large }}" data-width="{{ leaf.large[0] }}" data-height="{{ leaf.large[1] }}" aria-label="{{ text.page }} {{ leaf.number }} {{ text.of }} {{ total }}. {{ text.enlarge }}"><img loading="lazy" src="{{ large | remove: "-large" }}" width="{{ leaf.width }}" height="{{ leaf.height }}" alt="" /><span class="number">{{ text.page }} {{ leaf.number }}</span></a>{% endcapture %}
-      {% if leaf.strip == "after" %}{% assign after = after | append: strip %}{% else %}{% assign before = before | append: strip %}{% endif %}
+      {% capture scan %}<a class="scan" href="{{ large }}" data-width="{{ leaf.large[0] }}" data-height="{{ leaf.large[1] }}" aria-label="{{ text.page }} {{ leaf.number }} {{ text.of }} {{ total }}. {{ text.enlarge }}"><img loading="lazy" src="{{ large | remove: "-large" }}" width="{{ leaf.width }}" height="{{ leaf.height }}" alt="" /><span class="number">{{ text.page }} {{ leaf.number }}</span></a>{% endcapture %}
+      {% if leaf.scan == "after" %}{% assign after = after | append: scan %}{% else %}{% assign before = before | append: scan %}{% endif %}
       {% capture turn %}<span class="turn" id="page-{{ leaf.number }}"><a href="{{ large }}" aria-label="{{ text.page }} {{ leaf.number }}">{{ leaf.number }}</a></span>{% endcapture %}
       {% if last == "-" %}{% assign size = words | size | minus: 1 %}{% assign words = words | slice: 0, size %}{% elsif joined %}{% assign words = words | append: " " %}{% endif %}
       {% assign words = words | append: turn %}
