@@ -68,15 +68,15 @@ redirect_from:
       <dl class="stats">
         <div>
           <dt>Subtitles</dt>
-          <dd>1,142</dd>
+          <dd>1,143</dd>
         </div>
         <div>
           <dt>Russian words</dt>
-          <dd>9,424</dd>
+          <dd>9,454</dd>
         </div>
         <div>
           <dt>English words</dt>
-          <dd>10,990</dd>
+          <dd>11,013</dd>
         </div>
         <div>
           <dt>Video</dt>
@@ -88,7 +88,7 @@ redirect_from:
           class="long"
           viewBox="0 0 880 426"
           role="img"
-          aria-label="Data flow: three MP4 files are segmented, transcribed by Whisper large-v3 and GigaAM-v3, reconciled into one Russian text and translated into English by Claude Opus 5.6. The Russian text is aligned to the GigaAM-v3 word timestamps, which sets the timing of the subtitles. On a parallel track, GPT-6.3 Astra makes its own transcript from the audio of the source, without speech recognition, and reviews the subtitles. Both tracks meet in the final review by Claude Opus 5.6, before the Russian and English SRT files are written."
+          aria-label="Data flow: three MP4 files are segmented, transcribed by Whisper large-v3 and GigaAM-v3, reconciled into one Russian text and translated into English by Claude Opus 5.6. The Russian text is aligned to the GigaAM-v3 word timestamps, which sets the timing of the subtitles. GPT-6.3 Astra reviews the subtitles against the audio of the source. Claude Opus 5.6 checks its suggestions in a final review, before the Russian and English SRT files are written."
         >
           <defs>
             <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
@@ -123,8 +123,8 @@ redirect_from:
           <text x="623" y="289">Final review</text>
           <text class="d" x="623" y="307">Claude Opus 5.6</text>
           <rect x="184" y="370" width="329" height="54" rx="4" class="m" />
-          <text x="348.5" y="393">Independent transcript and review</text>
-          <text class="d" x="348.5" y="411">GPT-6.3 Astra, no speech recognition model</text>
+          <text x="348.5" y="393">Review against the audio</text>
+          <text class="d" x="348.5" y="411">GPT-6.3 Astra</text>
           <rect x="733" y="266" width="146" height="54" rx="4" />
           <text x="806" y="289">Output</text>
           <text class="d" x="806" y="307">.ru.srt, .en.srt</text>
@@ -153,7 +153,7 @@ redirect_from:
           class="tall"
           viewBox="-32 0 378 826"
           role="img"
-          aria-label="Data flow: three MP4 files are segmented, transcribed by Whisper large-v3 and GigaAM-v3, reconciled into one Russian text and translated into English by Claude Opus 5.6. The Russian text is aligned to the GigaAM-v3 word timestamps, which sets the timing of the subtitles. On a parallel track, GPT-6.3 Astra makes its own transcript from the audio of the source, without speech recognition, and reviews the subtitles. Both tracks meet in the final review by Claude Opus 5.6, before the Russian and English SRT files are written."
+          aria-label="Data flow: three MP4 files are segmented, transcribed by Whisper large-v3 and GigaAM-v3, reconciled into one Russian text and translated into English by Claude Opus 5.6. The Russian text is aligned to the GigaAM-v3 word timestamps, which sets the timing of the subtitles. GPT-6.3 Astra reviews the subtitles against the audio of the source. Claude Opus 5.6 checks its suggestions in a final review, before the Russian and English SRT files are written."
         >
           <defs>
             <marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
@@ -185,8 +185,8 @@ redirect_from:
           <text x="151" y="544">Cue timing</text>
           <text class="d" x="151" y="562">Shared by both files</text>
           <rect x="1" y="604" width="300" height="54" rx="4" class="m" />
-          <text x="151" y="627">Independent transcript and review</text>
-          <text class="d" x="151" y="645">GPT-6.3 Astra, no speech recognition model</text>
+          <text x="151" y="627">Review against the audio</text>
+          <text class="d" x="151" y="645">GPT-6.3 Astra</text>
           <rect x="1" y="687" width="300" height="54" rx="4" class="m" />
           <text x="151" y="710">Final review</text>
           <text class="d" x="151" y="728">Claude Opus 5.6</text>
@@ -292,7 +292,7 @@ redirect_from:
         <h2 id="reconciliation">Reconciliation</h2>
         <div>
           <p>
-            In the first track, Claude Opus 5.6 merged the two speech recognition transcripts into one Russian text, using
+            Claude Opus 5.6 merged the two speech recognition transcripts into one Russian text, using
             the surrounding testimony for context and the USC Shoah Foundation index for&nbsp;names.
           </p>
           <div class="scroll" tabindex="0" role="region" aria-label="Sample disagreements">
@@ -343,7 +343,7 @@ redirect_from:
         <h2 id="translation">Translation</h2>
         <div>
           <p>
-            In the same track, Claude Opus 5.6 translated the reconciled Russian with the full transcript of each tape in context.
+            Claude Opus 5.6 translated the reconciled Russian with the full transcript of each tape in context.
             Most false starts were removed, slips of the tongue were kept, and added glosses are in square&nbsp;brackets.
           </p>
         </div>
@@ -404,13 +404,13 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
         </div>
       </section>
       <section class="spec">
-        <h2 id="review">Independent audio&nbsp;track</h2>
+        <h2 id="review">Review against the&nbsp;audio</h2>
         <div>
           <p>
-            GPT-6.3 Astra, a model from OpenAI, made its own transcript from the audio, without a separate speech recognition model. It also went through the interview in consecutive windows, transcribed selected passages again and compared them with the subtitles. It suggested 289 changes, counting Russian and English&nbsp;separately.
+            GPT-6.3 Astra, a model from OpenAI, reviewed the first version of the subtitles. It transcribed selected passages again from the audio and compared them with the subtitles. It suggested 289 changes, counting Russian and English&nbsp;separately.
           </p>
           <p>
-            Claude Opus 5.6 checked each suggestion against new full transcripts from GigaAM-v3 and <a href="https://huggingface.co/ai-sage/GigaAM-v4" target="_blank" rel="noopener">GigaAM-v4</a>. Whisper large-v3 decoded 40 disputed passages again. Claude used 177 suggestions and left out&nbsp;112.
+            Claude Opus 5.6 went through every suggestion and compared changes to the words with new full transcripts from GigaAM-v3 and <a href="https://huggingface.co/ai-sage/GigaAM-v4" target="_blank" rel="noopener">GigaAM-v4</a>. Whisper large-v3 decoded 40 disputed passages again. Claude first used 177 suggestions and left out&nbsp;112.
           </p>
           <table>
             <tbody>
@@ -433,6 +433,9 @@ r   = SequenceMatcher(None, a, b).ratio()</pre>
           </p>
           <p>
             I listened to a few of the doubtful passages myself. The English was then read again, and lines that were too literal, unclear or weaker than the Russian were&nbsp;reworded.
+          </p>
+          <p>
+            After that, Astra transcribed the whole interview in Russian from the audio alone. Claude compared this transcript with the subtitles and checked about 50 differences again with GigaAM-v3, GigaAM-v4 and Whisper large-v3. This led to 13 more&nbsp;corrections.
           </p>
         </div>
       </section>
