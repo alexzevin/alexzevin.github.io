@@ -982,6 +982,12 @@
 .watch:not(.on) .under .note {
   margin-top: 0.75rem;
 }
+.watch .under .note + .note {
+  margin-top: 0.25rem;
+}
+.under .note span {
+  display: inline-block;
+}
 @media (hover: hover) {
   .chapter:not([aria-current]):hover {
     background: #ffffff0f;
