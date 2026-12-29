@@ -307,8 +307,6 @@ dialog button.close:focus-visible {
   mix-blend-mode: screen;
 }
 .utc {
-  background: var(--paper);
-  border: 0;
   color: #21368c;
 }
 .utc::before {
@@ -407,9 +405,12 @@ dialog button.close:focus-visible {
   .oak svg {
     color: #f2f5fa;
   }
+  .uconn {
+    background: #14366f;
+  }
   .utc {
+    background: #21368c;
     color: #abb8ef;
-    box-shadow: none;
   }
   .linkedin .close svg {
     background: #24272b;
