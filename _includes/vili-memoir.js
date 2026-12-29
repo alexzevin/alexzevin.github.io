@@ -186,6 +186,8 @@
     e.preventDefault();
     open(links.findIndex(({ href }) => href === link.href));
   });
+  let pressed;
+  reader.addEventListener("pointerdown", (e) => (pressed = e));
   reader.addEventListener("click", (e) => {
     const action = e.target.closest("button")?.dataset.do;
     const zoomed = reader.classList.contains("zoomed");
@@ -197,6 +199,11 @@
       aim = null;
       show(pages.indexOf(e.target));
       setZoom(!zoomed, e.clientX, e.clientY);
+    } else if (e.target === column && pressed?.target === column && pressed.pointerType === "mouse" && e.detail < 2) {
+      // With a mouse, the empty space beside the pages closes the view too. The end of a drag doesn't.
+      const { left, right } = pages[0].getBoundingClientRect();
+      const moved = Math.hypot(e.clientX - pressed.clientX, e.clientY - pressed.clientY);
+      if (moved < 10 && (e.clientX < left || e.clientX > right)) close();
     }
   });
   reader.addEventListener("keydown", (e) => {
