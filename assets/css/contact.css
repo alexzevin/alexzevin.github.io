@@ -281,13 +281,14 @@ dialog button.close:focus-visible {
     0 0 0 1px #16396114;
 }
 .badge + .badge {
-  margin-left: -3px;
+  margin-left: -2px;
 }
 .amazon {
   background: #ff6700;
 }
 .amazon img {
   width: 28px;
+  transform: translateY(-0.5px);
 }
 .uconn {
   background: #071934;
@@ -313,7 +314,7 @@ dialog button.close:focus-visible {
   content: "";
   width: 24px;
   height: 24px;
-  transform: scale(0.95833333);
+  transform: scale(0.91666667);
   background: currentColor;
   -webkit-mask: url("../contact/utc.svg") center / contain no-repeat;
   mask: url("../contact/utc.svg") center / contain no-repeat;
