@@ -162,6 +162,7 @@ blockquote {
   .pair {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
+    margin-bottom: 32px;
   }
 }
 
