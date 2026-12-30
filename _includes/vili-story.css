@@ -108,6 +108,9 @@ iframe {
   display: flow-root;
   margin: 56px 0;
 }
+.story > :last-child {
+  margin-bottom: 0;
+}
 .aside {
   float: right;
   width: 400px;
@@ -133,6 +136,9 @@ iframe {
 .story .quote {
   margin-block: 36px;
 }
+.quote figcaption {
+  margin-top: 8px;
+}
 blockquote {
   margin: 0;
   font:
@@ -149,20 +155,25 @@ blockquote {
   blockquote {
     font-size: 1.5rem;
   }
-  .text,
-  .story {
+  .text {
     margin-block: 36px;
+  }
+  .story {
+    margin-top: 36px;
   }
   .aside,
   .aside.left {
     float: none;
     width: auto;
-    margin: 32px 0;
+    margin: 36px 0;
+  }
+  .aside:first-child {
+    margin-top: 0;
   }
   .pair {
     grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-    margin-bottom: 32px;
+    gap: 36px;
+    margin-bottom: 36px;
   }
 }
 

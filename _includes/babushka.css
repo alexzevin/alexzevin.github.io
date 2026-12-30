@@ -125,6 +125,9 @@ blockquote p {
 .quote figcaption {
   margin-top: 8px;
 }
+.quote img + figcaption {
+  margin-top: 12px;
+}
 .ref {
   font-size: 0.75rem;
   line-height: 0;
@@ -441,6 +444,9 @@ section > .wide {
   section {
     margin-top: 64px;
   }
+  figure {
+    margin-block: 36px;
+  }
   .map .scroll {
     overflow-x: auto;
   }
@@ -615,6 +621,9 @@ section > .wide {
 .lead figure {
   margin: 6px 0 0;
 }
+.lead p:last-child {
+  margin-bottom: 0;
+}
 .lead + section,
 .videos + section {
   margin-top: 72px;
@@ -634,7 +643,7 @@ img.back {
   display: flex;
   gap: 24px;
   align-items: flex-start;
-  margin-block: 44px;
+  margin-block: 40px;
 }
 .row figure {
   flex: var(--r) 1 0;
@@ -791,7 +800,7 @@ img.back {
   .tree {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
-    margin-block: 44px;
+    margin-block: 40px;
     text-align: center;
   }
   .tree ul,
@@ -1018,6 +1027,11 @@ h4 {
   text-underline-offset: 3px;
 }
 
+@media screen and (min-width: 22.5em) and (max-width: 800px) {
+  .tree {
+    margin-block: 36px;
+  }
+}
 @media screen and (max-width: 800px) {
   .lead {
     grid-template-columns: minmax(0, 1fr);
@@ -1028,11 +1042,12 @@ h4 {
     margin: 0;
   }
   .lead + section {
-    margin-top: 56px;
+    margin-top: 64px;
   }
   .row {
     flex-direction: column;
     gap: 36px;
+    margin-block: 36px;
   }
   .row figure {
     flex: none;

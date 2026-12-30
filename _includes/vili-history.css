@@ -475,6 +475,9 @@ section > .wide {
   display: none;
 }
 @media screen {
+  h2 + .print + .map {
+    margin-top: 0;
+  }
   .base img {
     filter: invert(0.91) hue-rotate(180deg) saturate(0.35);
   }
@@ -496,12 +499,16 @@ section > .wide {
   section {
     margin-top: 64px;
   }
+  figure {
+    margin-block: 36px;
+  }
   .lead {
     margin-top: 36px;
   }
   .pair {
     grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+    gap: 36px;
+    margin-block: 36px;
   }
   .map .scroll {
     overflow-x: auto;
