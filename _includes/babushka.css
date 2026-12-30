@@ -603,6 +603,7 @@ section > .wide {
   --coast: #55565c;
   --river: #41606e;
   --water: #8fb0be;
+  --branch: #5f6066;
 }
 
 .lead {
@@ -751,6 +752,117 @@ img.back {
 }
 .family th {
   width: 34%;
+}
+
+.tree,
+.tree ul {
+  padding: 0;
+  list-style: none;
+}
+.tree ul {
+  margin: 0;
+  padding-left: 1.25em;
+}
+.tree li {
+  margin: 0;
+}
+.tree p {
+  margin: 0 0 12px;
+  font:
+    300 1.375rem/1.25 "Source Sans Pro",
+    Helvetica,
+    Arial,
+    sans-serif;
+  text-wrap: balance;
+}
+.tree small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font:
+    0.875rem/1.4 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+}
+@media (min-width: 22.5em) {
+  .tree {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    margin-block: 44px;
+    text-align: center;
+  }
+  .tree ul,
+  .tree li {
+    display: contents;
+  }
+  .tree p {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding: 34px 8px 0;
+  }
+  .tree > li > p {
+    grid-area: 1 / 1 / auto / -1;
+    padding-top: 0;
+  }
+  .tree li li > p:only-child {
+    padding-bottom: 14px;
+  }
+  .tree li li > p {
+    grid-area: 2 / 3 / auto / span 2;
+  }
+  .tree li li li > p {
+    grid-row: 3;
+  }
+  .tree li li:first-child > p {
+    grid-column-start: 1;
+  }
+  .tree li li:last-child > p {
+    grid-column-start: 5;
+  }
+  .tree li li li li > p {
+    grid-row: 4;
+  }
+  .tree li li li li:first-child > p {
+    grid-column-start: 2;
+  }
+  .tree li li li li:last-child > p {
+    grid-column-start: 4;
+  }
+  .tree li li li li > p:only-child {
+    padding-bottom: 0;
+  }
+  .tree p:not(:only-child)::after {
+    content: "";
+    flex: 1 0 22px;
+    margin-top: 12px;
+    border-left: 1px solid var(--branch);
+  }
+  .tree li li > p::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 22px;
+    border-top: 1px solid var(--branch);
+    background: linear-gradient(var(--branch) 0 0) center / 1px 100% no-repeat;
+  }
+  .tree li li:first-child > p::before {
+    left: 50%;
+    border-left: 1px solid var(--branch);
+    border-top-left-radius: 10px;
+    background: none;
+  }
+  .tree li li:last-child > p::before {
+    right: 50%;
+    border-right: 1px solid var(--branch);
+    border-top-right-radius: 10px;
+    background: none;
+  }
 }
 
 .at {
@@ -941,6 +1053,9 @@ h4 {
   .family th {
     width: 36%;
   }
+  .tree p {
+    font-size: 1.1875rem;
+  }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
   html:not(.reduce-motion) [open] > .tr {
@@ -965,6 +1080,7 @@ h4 {
     --coast: #999;
     --river: #8db6c5;
     --water: #3c7389;
+    --branch: #999;
   }
   .dates {
     margin-bottom: 20pt;
@@ -978,6 +1094,7 @@ h4 {
     grid-template-columns: minmax(0, 1fr) 180pt;
   }
   .row,
+  .tree,
   ul.print {
     break-inside: avoid;
   }
