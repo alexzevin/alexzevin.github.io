@@ -193,6 +193,11 @@ section > * {
 .spec tbody th {
   white-space: nowrap;
 }
+@media not all and (min-width: 381px) and (max-width: 600px) {
+  .spec th br {
+    display: none;
+  }
+}
 .spec table:last-child tbody tr:last-child > * {
   border-bottom: 0;
   padding-bottom: 0;
